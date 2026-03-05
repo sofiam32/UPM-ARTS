@@ -219,35 +219,44 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
 <div class="sc" id="sc-reg-s2">
   <div class="card">
     <div class="steps"><div class="st done"></div><div class="st now"></div><div class="st"></div></div>
-    <div class="ey">Paso 2 de 3 · Datos específicos</div>
+    <div class="ey" id="s2-eyebrow">Paso 2 de 3 · Datos específicos</div>
     <h2 class="tt">Información adicional</h2>
-    <p class="sub">Completa los datos requeridos para tu cuenta.</p>
-    <div class="row2">
-      <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" placeholder="12345678A"></div>
-      <div class="fg"><label class="lb">Tarjeta crédito/débito</label><input type="text" class="fi" placeholder="**** **** **** 1234"><div class="hint">Para el cobro de mensualidades</div></div>
+    <p class="sub" id="s2-sub">Completa los datos requeridos para tu cuenta.</p>
+
+    <!-- ESTUDIANTE UPM -->
+    <div id="s2-est" style="display:none">
+      <div class="al ai on" style="margin-bottom:16px"><span>📚</span><div><strong>Estudiante UPM</strong> — cuenta asignada por tu correo institucional.<div class="asub">Descuento del 25% aplicado automáticamente.</div></div></div>
+      <div class="row2">
+        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" placeholder="12345678A"></div>
+        <div class="fg"><label class="lb">Tarjeta crédito/débito</label><input type="text" class="fi" placeholder="**** **** **** 1234"><div class="hint">Para el cobro de mensualidades</div></div>
+      </div>
+      <div class="fg"><label class="lb">Número de matrícula</label><input type="text" class="fi" placeholder="20xxxxxx"></div>
+      <div class="al ao on"><span>🎉</span><div>Descuento del <strong>25%</strong> aplicado automáticamente.</div></div>
     </div>
-    <div id="upm-sec" style="display:none">
-      <div class="al ai on"><span>🔍</span><div><strong>UPM Authenticator</strong> ha detectado tu cuenta institucional.<div class="asub">Elige el perfil con el que quieres registrarte.</div></div></div>
-      <label class="lb" style="margin-bottom:8px">Tipo de miembro UPM</label>
-      <div class="ug">
-        <div class="ub" id="uest" onclick="selUPM('e')"><span class="ui">📚</span>Estudiante UPM<span class="ud">Descuento fijo 25%</span></div>
-        <div class="ub" id="uper" onclick="selUPM('p')"><span class="ui">👩‍💼</span>Personal UPM<span class="ud">25%+3%/año, máx.50%</span></div>
+
+    <!-- PERSONAL UPM -->
+    <div id="s2-per" style="display:none">
+      <div class="al ai on" style="margin-bottom:16px"><span>👩‍💼</span><div><strong>Personal UPM</strong> — cuenta asignada por tu correo institucional.<div class="asub">Descuento 25%+3% por año de antigüedad, máx. 50%.</div></div></div>
+      <div class="row2">
+        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" placeholder="12345678A"></div>
+        <div class="fg"><label class="lb">Tarjeta crédito/débito</label><input type="text" class="fi" placeholder="**** **** **** 1234"><div class="hint">Para el cobro de mensualidades</div></div>
       </div>
-      <div id="ef" style="display:none">
-        <div class="fg"><label class="lb">Número de matrícula</label><input type="text" class="fi" placeholder="20xxxxxx"></div>
-        <div class="al ao on"><span>🎉</span><div>Descuento del <strong>25%</strong> aplicado automáticamente.</div></div>
+      <div class="row2">
+        <div class="fg"><label class="lb">Antigüedad (años)</label><input type="number" class="fi" id="antig" placeholder="0" min="0" max="40" oninput="calcDto(this)"></div>
+        <div class="fg"><label class="lb">IBAN</label><input type="text" class="fi" placeholder="ES91 2100..."><div class="hint">Para pago de honorarios</div></div>
       </div>
-      <div id="pf" style="display:none">
-        <div class="row2">
-          <div class="fg"><label class="lb">Antigüedad (años)</label><input type="number" class="fi" id="antig" placeholder="0" min="0" max="40" oninput="calcDto(this)"></div>
-          <div class="fg"><label class="lb">IBAN</label><input type="text" class="fi" placeholder="ES91 2100..."></div>
-        </div>
-        <div id="dto-p" style="display:none"><div class="al ao on"><span>💰</span><div>Descuento: <strong id="dto-v">--</strong> (25%+3%×años, máx.50%)</div></div></div>
-      </div>
+      <div id="dto-p" style="display:none"><div class="al ao on"><span>💰</span><div>Descuento: <strong id="dto-v">--</strong> (25%+3%×años, máx.50%)</div></div></div>
     </div>
-    <div id="ext-n" style="display:none">
+
+    <!-- EXTERNO -->
+    <div id="s2-ext" style="display:none">
       <div class="al ai on"><span>🌍</span><div>Participante <strong>externo a la UPM</strong>.<div class="asub">Sin descuento en las tarifas.</div></div></div>
+      <div class="row2">
+        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" placeholder="12345678A"></div>
+        <div class="fg"><label class="lb">Tarjeta crédito/débito</label><input type="text" class="fi" placeholder="**** **** **** 1234"><div class="hint">Para el cobro de mensualidades</div></div>
+      </div>
     </div>
+
     <button class="btn bp" style="margin-top:8px" onclick="goS3()">Continuar →</button>
     <button class="btn bgh" onclick="go('reg-s1')">← Atrás</button>
   </div>
@@ -358,6 +367,7 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
   document.getElementById('hlogo').src=LOGO;
   document.getElementById('hlogo2').src=LOGO;
 
+  var NICK_BLOCKLIST=new Set(["about","abuse","access","account","accounts","admin","advertise","advertising","affiliate","affiliates","ajax","alert","alerts","alpha","analytics","apps","assets","auth","authorize","avatar","backup","banner","banners","beta","billing","billings","blog","blogs","board","bookmark","bookmarks","business","cache","calendar","campaign","captcha","careers","cart","category","change","channel","chart","chat","checkout","clear","client","close","cloud","comment","comments","community","compare","compose","config","connect","contact","contest","cookies","copy","copyright","count","cpanel","create","customer","customers","customize","dashboard","deals","debug","delete","desc","destroy","developer","developers","disconnect","discuss","docs","domain","download","downloads","draft","drop","edit","editor","email","enterprise","error","errors","event","events","example","exit","explore","export","extensions","false","family","faqs","features","feed","feedback","feeds","file","files","filter","follow","follower","followers","following","fonts","forgot","form","forms","forum","forums","friend","friends","graphql","group","groups","guest","guidelines","guides","head","header","help","hide","home","host","hosting","hostmaster","http","httpd","https","icons","images","imap","import","index","info","insert","investors","invitations","invite","invites","invoice","issues","jobs","join","json","learn","legal","license","licensing","like","limit","live","load","local","localdomain","localhost","lock","login","logout","mail","marketing","marketplace","master","media","member","members","message","messages","metrics","mobile","moderator","modify","more","network","news","newsletter","newsletters","next","nobody","none","noreply","notification","null","oauth","oauth2","offer","offers","online","openid","order","orders","overview","owner","page","pages","partners","passwd","password","payment","payments","paypal","photo","photos","pixel","plans","plugins","policies","policy","pop3","popular","portal","portfolio","post","postfix","postmaster","poweruser","preferences","premium","press","previous","pricing","print","privacy","private","prod","product","production","profile","profiles","project","projects","promo","public","purchase","quota","redirect","reduce","refund","refunds","register","registration","remove","replies","reply","report","request","reset","response","return","returns","review","reviews","root","rootuser","rules","sales","save","script","search","secure","security","select","services","session","sessions","settings","setup","share","shift","shop","signin","signup","site","sitemap","sites","smtp","sort","source","stage","staging","stat","static","statistics","stats","status","store","style","styles","subscribe","sudo","super","superuser","support","survey","sync","sysadmin","system","tablet","tags","team","telnet","terms","test","today","tools","topic","topics","tour","training","translate","translations","trending","trial","true","unfollow","unlike","unsubscribe","update","upgrade","usenet","user","username","users","verify","video","view","void","vote","webmail","webmaster","website","widget","widgets","wiki","write"]);
   var upmEmail=false, upmType=null, tTimer, adminEmail='';
 
   function go(id){
@@ -380,15 +390,31 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
   };
 
   window.valNick=function(inp){
-    var ok=/^[a-zA-Z0-9]{4,12}$/.test(inp.value);
-    inp.classList.toggle('bad',inp.value.length>0&&!ok);
-    document.getElementById('nick-e').classList.toggle('on',inp.value.length>0&&!ok);
+    var v=inp.value;
+    var fmtOk=/^[a-zA-Z0-9]{4,12}$/.test(v);
+    var blocked=NICK_BLOCKLIST.has(v.toLowerCase());
+    var ok=fmtOk&&!blocked;
+    inp.classList.toggle('bad',v.length>0&&!ok);
+    var errEl=document.getElementById('nick-e');
+    if(v.length>0&&!ok){
+      errEl.textContent=blocked?'Este nick no está permitido':'4–12 caracteres alfanuméricos';
+      errEl.classList.add('on');
+    } else {
+      errEl.classList.remove('on');
+    }
   };
 
   window.onEmail=function(inp){
-    upmEmail=/@upm\.es$/.test(inp.value)||/@alumnos\.upm\.es$/.test(inp.value);
+    var v=inp.value;
+    var isAlumno=/@alumnos\.upm\.es$/.test(v);
+    var isPersonal=!isAlumno&&/@upm\.es$/.test(v);
+    upmEmail=isAlumno||isPersonal;
+    if(isAlumno){ upmType='e'; }
+    else if(isPersonal){ upmType='p'; }
+    else{ upmType=null; }
     var h=document.getElementById('email-h');
-    if(upmEmail){h.textContent='✓ Correo UPM detectado — se validará con UPM Authenticator';h.style.color='#85C1E9';}
+    if(isAlumno){h.textContent='✓ Estudiante UPM — tipo de cuenta asignado automáticamente';h.style.color='#58D68D';}
+    else if(isPersonal){h.textContent='✓ Personal UPM — tipo de cuenta asignado automáticamente';h.style.color='#58D68D';}
     else{h.textContent='Los correos @upm.es se validarán con UPM Authenticator';h.style.color='var(--gray)';}
   };
 
@@ -415,26 +441,17 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
     var pw2=document.getElementById('rpass2').value;
     if(!nick||!nom||!em||!pw){toast('⚠️','Campos vacíos','Rellena todos los campos obligatorios.');return;}
     if(!/^[a-zA-Z0-9]{4,12}$/.test(nick)){toast('⚠️','Nick inválido','4–12 caracteres alfanuméricos.');return;}
+    if(NICK_BLOCKLIST.has(nick.toLowerCase())){toast('⚠️','Nick no permitido','Elige un nick diferente.');return;}
     if(pw.length<12||!/[A-Z]/.test(pw)||!/[a-z]/.test(pw)||!/[0-9]/.test(pw)){toast('⚠️','Contraseña inválida','Mín. 12 car., mayúscula, minúscula y número.');return;}
     if(pw!==pw2){document.getElementById('p2e').classList.add('on');return;}
     document.getElementById('p2e').classList.remove('on');
-    document.getElementById('upm-sec').style.display=upmEmail?'block':'none';
-    document.getElementById('ext-n').style.display=!upmEmail?'block':'none';
-    document.getElementById('ef').style.display='none';
-    document.getElementById('pf').style.display='none';
-    upmType=null;
-    document.getElementById('uest').classList.remove('on');
-    document.getElementById('uper').classList.remove('on');
+    document.getElementById('s2-est').style.display=upmType==='e'?'block':'none';
+    document.getElementById('s2-per').style.display=upmType==='p'?'block':'none';
+    document.getElementById('s2-ext').style.display=(!upmType)?'block':'none';
     go('reg-s2');
   };
 
-  window.selUPM=function(t){
-    upmType=t;
-    document.getElementById('uest').classList.toggle('on',t==='e');
-    document.getElementById('uper').classList.toggle('on',t==='p');
-    document.getElementById('ef').style.display=t==='e'?'block':'none';
-    document.getElementById('pf').style.display=t==='p'?'block':'none';
-  };
+
 
   window.calcDto=function(inp){
     var a=parseInt(inp.value)||0;
@@ -444,7 +461,6 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
   };
 
   window.goS3=function(){
-    if(upmEmail&&!upmType){toast('⚠️','Selección requerida','Elige tu tipo de miembro UPM.');return;}
     go('reg-s3');
   };
 
