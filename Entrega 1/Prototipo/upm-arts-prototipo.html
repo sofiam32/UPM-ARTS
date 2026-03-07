@@ -158,9 +158,28 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
     <div class="al aw on"><span>🔐</span><div>Área restringida. Solo personal autorizado.</div></div>
     <div class="al ae" id="admin-err"><span>⚠️</span><div>Credenciales incorrectas.</div></div>
     <div class="fg"><label class="lb">Correo corporativo</label><input type="email" class="fi" id="ale" placeholder="admin@upm.es"></div>
-    <div class="fg"><label class="lb">Contraseña</label><input type="password" class="fi" id="alp" placeholder="••••••••••••"></div>
+    <div class="fg"><label class="lb">Contraseña</label><input type="password" class="fi" id="alp" placeholder="Mín. 12 caracteres" oninput="chkPwAdmin(this)"><div class="pwb"><div class="pwf" id="pwf-admin"></div></div><div class="pwl" id="pwl-admin">Escribe una contraseña</div><div class="hint">Mín. 12 caracteres, 1 mayúscula, 1 minúscula y 1 número</div><div class="er" id="alp-e">Contraseña inválida: mín. 12 car., mayúscula, minúscula y número.</div></div>
     <button class="btn bg2" style="margin-top:6px" onclick="doAdminLogin()">Acceder como administrador</button>
     <button class="btn bgh" onclick="go('home')">← Volver</button>
+  </div>
+</div>
+
+<!-- ADMIN TLF (primera vez) -->
+<div class="sc" id="sc-admin-tlf">
+  <div class="card">
+    <div class="ey">Acceso restringido · Primer acceso</div>
+    <h2 class="tt">Verifica tu identidad</h2>
+    <p class="sub">Es tu primera vez accediendo como administrador. Introduce tu número de teléfono de contacto para continuar.</p>
+    <div class="al aw on" style="margin-bottom:20px"><span>📱</span><div>Este número quedará registrado en el sistema vinculado a tu cuenta.</div></div>
+    <div class="al ae" id="tlf-err" style="display:none"><span>⚠️</span><div id="tlf-err-msg">Número de teléfono inválido.</div></div>
+    <div class="fg">
+      <label class="lb">Teléfono de contacto</label>
+      <input type="tel" class="fi" id="admin-tlf" placeholder="+1 555 000 0000" oninput="chkTlf(this)">
+      <div class="hint">Incluye el prefijo internacional si es necesario, ej. +1, +44, +34…</div>
+      <div class="er" id="tlf-fmt-e">Introduce un número de teléfono válido (mín. 6 dígitos).</div>
+    </div>
+    <button class="btn bg2" style="margin-top:6px" onclick="doAdminTlf()">Continuar al panel →</button>
+    <button class="btn bgh" onclick="go('admin-login')">← Volver</button>
   </div>
 </div>
 
@@ -227,7 +246,7 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
     <div id="s2-est" style="display:none">
       <div class="al ai on" style="margin-bottom:16px"><span>📚</span><div><strong>Estudiante UPM</strong> — cuenta asignada por tu correo institucional.<div class="asub">Descuento del 25% aplicado automáticamente.</div></div></div>
       <div class="row2">
-        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" placeholder="12345678A"></div>
+        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" id="dni-est" placeholder="12345678A" oninput="valDni(this,'dni-est-e')"><div class="er" id="dni-est-e">DNI inválido. Formato: 8 dígitos + letra (ej. 12345678Z)</div></div>
         <div class="fg"><label class="lb">Tarjeta crédito/débito</label><input type="text" class="fi" placeholder="**** **** **** 1234"><div class="hint">Para el cobro de mensualidades</div></div>
       </div>
       <div class="fg"><label class="lb">Número de matrícula</label><input type="text" class="fi" placeholder="20xxxxxx"></div>
@@ -238,12 +257,12 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
     <div id="s2-per" style="display:none">
       <div class="al ai on" style="margin-bottom:16px"><span>👩‍💼</span><div><strong>Personal UPM</strong> — cuenta asignada por tu correo institucional.<div class="asub">Descuento 25%+3% por año de antigüedad, máx. 50%.</div></div></div>
       <div class="row2">
-        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" placeholder="12345678A"></div>
+        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" id="dni-per" placeholder="12345678A" oninput="valDni(this,'dni-per-e')"><div class="er" id="dni-per-e">DNI inválido. Formato: 8 dígitos + letra (ej. 12345678Z)</div></div>
         <div class="fg"><label class="lb">Tarjeta crédito/débito</label><input type="text" class="fi" placeholder="**** **** **** 1234"><div class="hint">Para el cobro de mensualidades</div></div>
       </div>
       <div class="row2">
         <div class="fg"><label class="lb">Antigüedad (años)</label><input type="number" class="fi" id="antig" placeholder="0" min="0" max="40" oninput="calcDto(this)"></div>
-        <div class="fg"><label class="lb">IBAN</label><input type="text" class="fi" placeholder="ES91 2100..."><div class="hint">Para pago de honorarios</div></div>
+        <div class="fg"><label class="lb">IBAN</label><input type="text" class="fi" id="iban-per" placeholder="ES91 2100 0418 4502 0005 1332" oninput="valIban(this,'iban-per-e')"><div class="er" id="iban-per-e">IBAN inválido. Formato ES + 22 dígitos (ej. ES91 2100 0418 4502 0005 1332)</div><div class="hint">Para pago de honorarios</div></div>
       </div>
       <div id="dto-p" style="display:none"><div class="al ao on"><span>💰</span><div>Descuento: <strong id="dto-v">--</strong> (25%+3%×años, máx.50%)</div></div></div>
     </div>
@@ -252,7 +271,7 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
     <div id="s2-ext" style="display:none">
       <div class="al ai on"><span>🌍</span><div>Participante <strong>externo a la UPM</strong>.<div class="asub">Sin descuento en las tarifas.</div></div></div>
       <div class="row2">
-        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" placeholder="12345678A"></div>
+        <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" id="dni-ext" placeholder="12345678A" oninput="valDni(this,'dni-ext-e')"><div class="er" id="dni-ext-e">DNI inválido. Formato: 8 dígitos + letra (ej. 12345678Z)</div></div>
         <div class="fg"><label class="lb">Tarjeta crédito/débito</label><input type="text" class="fi" placeholder="**** **** **** 1234"><div class="hint">Para el cobro de mensualidades</div></div>
       </div>
     </div>
@@ -299,14 +318,14 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
     <p class="sub">Registro de un nuevo instructor en el sistema.</p>
     <div class="abox"><span style="font-size:20px">⚙️</span><div><div style="color:var(--accent);font-size:12px;font-weight:600">Sesión activa</div><div style="color:var(--gray);font-size:12px" id="alta-lbl"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="debfbab3b7b09eabaeb3f0bbad">[email&#160;protected]</a></div></div></div>
     <div class="row2">
-      <div class="fg"><label class="lb">Nick</label><input type="text" class="fi" placeholder="instructor01"></div>
-      <div class="fg"><label class="lb">Nombre completo</label><input type="text" class="fi" placeholder="Ana Martínez Ruiz"></div>
+      <div class="fg"><label class="lb">Nick</label><input type="text" class="fi" id="alta-nick" placeholder="instructor01" oninput="valNickInst(this)"><div class="er" id="alta-nick-e">4–12 caracteres alfanuméricos</div><div class="hint">4–12 caracteres alfanuméricos</div></div>
+      <div class="fg"><label class="lb">Nombre completo</label><input type="text" class="fi" id="alta-nombre" placeholder="Ana Martínez Ruiz"></div>
     </div>
-    <div class="fg"><label class="lb">Correo electrónico</label><input type="email" class="fi" placeholder="ana@email.com"></div>
-    <div class="fg"><label class="lb">Contraseña temporal</label><input type="password" class="fi" placeholder="Mín. 12 caracteres"></div>
+    <div class="fg"><label class="lb">Correo electrónico</label><input type="email" class="fi" id="alta-email" placeholder="ana@email.com" oninput="chkAltaEmail(this)"><div class="er" id="alta-email-e">Este correo ya está registrado como participante.</div></div>
+    <div class="fg"><label class="lb">Contraseña temporal</label><input type="password" class="fi" id="alta-pass" placeholder="Mín. 12 caracteres" oninput="chkPwInst(this)"><div class="pwb"><div class="pwf" id="pwf-inst"></div></div><div class="pwl" id="pwl-inst">Escribe una contraseña</div><div class="hint">Mín. 12 caracteres, 1 mayúscula, 1 minúscula y 1 número</div><div class="er" id="alta-pass-e">Contraseña inválida: mín. 12 car., mayúscula, minúscula y número.</div></div>
     <div class="row2">
-      <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" placeholder="12345678A"></div>
-      <div class="fg"><label class="lb">IBAN</label><input type="text" class="fi" placeholder="ES91 2100..."><div class="hint">Para pago de honorarios</div></div>
+      <div class="fg"><label class="lb">DNI</label><input type="text" class="fi" id="alta-dni" placeholder="12345678A" oninput="valDni(this,'alta-dni-e')"><div class="er" id="alta-dni-e">DNI inválido. Formato: 8 dígitos + letra (ej. 12345678Z)</div></div>
+      <div class="fg"><label class="lb">IBAN</label><input type="text" class="fi" id="alta-iban" placeholder="ES91 2100 0418 4502 0005 1332" oninput="valIban(this,'alta-iban-e')"><div class="er" id="alta-iban-e">IBAN inválido. Formato ES + 22 dígitos</div><div class="hint">Para pago de honorarios</div></div>
     </div>
     <button class="btn bg2" onclick="altaInstructor()">Dar de alta instructor</button>
     <button class="btn bgh" onclick="go('admin-dash')">← Volver al panel</button>
@@ -324,7 +343,7 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
     <div id="baja-preview" style="display:none;margin-bottom:16px">
       <div style="padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;display:flex;align-items:center;gap:12px">
         <div style="width:36px;height:36px;background:var(--light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎓</div>
-        <div><div style="color:white;font-size:14px;font-weight:600">Carlos Ruiz García</div><div style="color:var(--gray);font-size:12px" id="baja-found-email">—</div></div>
+        <div><div style="color:white;font-size:14px;font-weight:600" id="baja-found-name">—</div><div style="color:var(--gray);font-size:12px" id="baja-found-email">—</div></div>
       </div>
     </div>
     <button class="btn bgh" style="margin-top:0;margin-bottom:10px" onclick="buscarInst()">🔍 Buscar instructor</button>
@@ -369,25 +388,104 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
 
   var NICK_BLOCKLIST=new Set(["about","abuse","access","account","accounts","admin","advertise","advertising","affiliate","affiliates","ajax","alert","alerts","alpha","analytics","apps","assets","auth","authorize","avatar","backup","banner","banners","beta","billing","billings","blog","blogs","board","bookmark","bookmarks","business","cache","calendar","campaign","captcha","careers","cart","category","change","channel","chart","chat","checkout","clear","client","close","cloud","comment","comments","community","compare","compose","config","connect","contact","contest","cookies","copy","copyright","count","cpanel","create","customer","customers","customize","dashboard","deals","debug","delete","desc","destroy","developer","developers","disconnect","discuss","docs","domain","download","downloads","draft","drop","edit","editor","email","enterprise","error","errors","event","events","example","exit","explore","export","extensions","false","family","faqs","features","feed","feedback","feeds","file","files","filter","follow","follower","followers","following","fonts","forgot","form","forms","forum","forums","friend","friends","graphql","group","groups","guest","guidelines","guides","head","header","help","hide","home","host","hosting","hostmaster","http","httpd","https","icons","images","imap","import","index","info","insert","investors","invitations","invite","invites","invoice","issues","jobs","join","json","learn","legal","license","licensing","like","limit","live","load","local","localdomain","localhost","lock","login","logout","mail","marketing","marketplace","master","media","member","members","message","messages","metrics","mobile","moderator","modify","more","network","news","newsletter","newsletters","next","nobody","none","noreply","notification","null","oauth","oauth2","offer","offers","online","openid","order","orders","overview","owner","page","pages","partners","passwd","password","payment","payments","paypal","photo","photos","pixel","plans","plugins","policies","policy","pop3","popular","portal","portfolio","post","postfix","postmaster","poweruser","preferences","premium","press","previous","pricing","print","privacy","private","prod","product","production","profile","profiles","project","projects","promo","public","purchase","quota","redirect","reduce","refund","refunds","register","registration","remove","replies","reply","report","request","reset","response","return","returns","review","reviews","root","rootuser","rules","sales","save","script","search","secure","security","select","services","session","sessions","settings","setup","share","shift","shop","signin","signup","site","sitemap","sites","smtp","sort","source","stage","staging","stat","static","statistics","stats","status","store","style","styles","subscribe","sudo","super","superuser","support","survey","sync","sysadmin","system","tablet","tags","team","telnet","terms","test","today","tools","topic","topics","tour","training","translate","translations","trending","trial","true","unfollow","unlike","unsubscribe","update","upgrade","usenet","user","username","users","verify","video","view","void","vote","webmail","webmaster","website","widget","widgets","wiki","write"]);
   var registeredUsers={};
+  var instructorEmails=new Set();
+  var instructorNames={};
+  var adminEmails=new Set();
+  var adminPhones={};
   var upmEmail=false, upmType=null, tTimer, adminEmail='';
+
+  var FORM_RESETS={
+    'reg-s1': ['rnick','rnombre','remail','rpass','rpass2'],
+    'reg-s2': [],
+    'reg-s3': [],
+    'login':  ['le','lp'],
+    'admin-login': ['ale','alp'],
+    'admin-tlf': ['admin-tlf'],
+    'alta-inst': ['alta-nick','alta-nombre','alta-email','alta-pass','alta-dni','alta-iban'],
+    'baja-inst': ['baja-email']
+  };
 
   function go(id){
     document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
     var el=document.getElementById('sc-'+id);
     if(el) el.classList.add('on');
+    // Limpiar campos del formulario destino
+    var fields=FORM_RESETS[id]||[];
+    fields.forEach(function(fid){
+      var f=document.getElementById(fid);
+      if(!f) return;
+      f.value='';
+      f.classList.remove('bad');
+    });
+    // Limpiar mensajes de error del formulario destino
+    if(el) el.querySelectorAll('.er.on').forEach(function(e){e.classList.remove('on');});
+    // Resetear barras de contraseña
+    var pwMap={'reg-s1':['pwf','pwl'],'admin-login':['pwf-admin','pwl-admin'],'alta-inst':['pwf-inst','pwl-inst']};
+    var bars=pwMap[id];
+    if(bars){
+      var bar=document.getElementById(bars[0]);
+      var lbl=document.getElementById(bars[1]);
+      if(bar){bar.style.width='0';bar.style.background='';}
+      if(lbl){lbl.textContent='Escribe una contraseña';}
+    }
+    // Resetear hint de email en reg-s1
+    if(id==='reg-s1'){
+      upmEmail=false; upmType=null;
+      var h=document.getElementById('email-h');
+      if(h){h.textContent='Los correos @upm.es se validarán con UPM Authenticator';h.style.color='var(--gray)';}
+    }
+    // Ocultar preview de baja
+    if(id==='baja-inst'){
+      var prev=document.getElementById('baja-preview');
+      var btn=document.getElementById('btn-baja');
+      if(prev) prev.style.display='none';
+      if(btn) btn.style.display='none';
+    }
+    // Ocultar alerta de admin-err
+    if(id==='admin-login'){
+      var ae=document.getElementById('admin-err');
+      if(ae) ae.classList.remove('on');
+      var ae2=document.getElementById('alp-e');
+      if(ae2) ae2.classList.remove('on');
+    }
   }
   window.go=go;
 
   window.doAdminLogin=function(){
     var em=document.getElementById('ale').value;
     var pw=document.getElementById('alp').value;
-    if(!em||!pw){document.getElementById('admin-err').classList.add('on');return;}
+    if(!em||!pw){
+      document.getElementById('admin-err').querySelector('div').textContent='Credenciales incorrectas.';
+      document.getElementById('admin-err').classList.add('on');
+      return;
+    }
+    // Validar formato de contraseña
+    if(pw.length<12||!/[A-Z]/.test(pw)||!/[a-z]/.test(pw)||!/[0-9]/.test(pw)){
+      document.getElementById('alp-e').classList.add('on');
+      document.getElementById('alp').classList.add('bad');
+      return;
+    }
+    document.getElementById('alp-e').classList.remove('on');
+    document.getElementById('alp').classList.remove('bad');
+    var emLow=em.toLowerCase();
+    if(registeredUsers[emLow]||instructorEmails.has(emLow)){
+      var errEl=document.getElementById('admin-err');
+      errEl.querySelector('div').textContent='Este correo ya está registrado como '+(registeredUsers[emLow]?'participante':'instructor')+'.';
+      errEl.classList.add('on');
+      return;
+    }
     document.getElementById('admin-err').classList.remove('on');
     adminEmail=em;
+    adminEmails.add(em.toLowerCase());
     document.getElementById('admin-lbl').textContent=em+' · Acciones registradas en el log.';
     document.getElementById('alta-lbl').textContent=em+' · Acción registrada en el log.';
-    toast('🔐','Sesión de administrador','Acceso concedido correctamente.');
-    setTimeout(function(){go('admin-dash');},600);
+    // Primera vez: pedir teléfono
+    if(!adminPhones[em.toLowerCase()]){
+      setTimeout(function(){go('admin-tlf');},300);
+    } else {
+      toast('🔐','Sesión de administrador','Acceso concedido correctamente.');
+      setTimeout(function(){go('admin-dash');},600);
+    }
   };
 
   window.valNick=function(inp){
@@ -441,6 +539,8 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
     var pw=document.getElementById('rpass').value;
     var pw2=document.getElementById('rpass2').value;
     if(!nick||!nom||!em||!pw){toast('⚠️','Campos vacíos','Rellena todos los campos obligatorios.');return;}
+    if(registeredUsers[em.toLowerCase()]){toast('⚠️','Correo en uso','Este correo ya tiene una cuenta de participante.');return;}
+    if(adminEmails.has(em.toLowerCase())||instructorEmails.has(em.toLowerCase())){toast('⚠️','Correo no disponible','Este correo ya está registrado como administrador o instructor.');return;}
     if(!/^[a-zA-Z0-9]{4,12}$/.test(nick)){toast('⚠️','Nick inválido','4–12 caracteres alfanuméricos.');return;}
     if(NICK_BLOCKLIST.has(nick.toLowerCase())){toast('⚠️','Nick no permitido','Elige un nick diferente.');return;}
     if(pw.length<12||!/[A-Z]/.test(pw)||!/[a-z]/.test(pw)||!/[0-9]/.test(pw)){toast('⚠️','Contraseña inválida','Mín. 12 car., mayúscula, minúscula y número.');return;}
@@ -468,7 +568,13 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
   window.doReg=function(){
     var nom=document.getElementById('rnombre').value||'Usuario';
     var em=document.getElementById('remail').value||'—';
+    var emLow=em.toLowerCase();
     var pw=document.getElementById('rpass').value;
+    // Verificar que el correo no esté registrado como admin o instructor
+    if(adminEmails.has(emLow)||instructorEmails.has(emLow)){
+      toast('⚠️','Correo no disponible','Este correo ya está registrado como administrador o instructor.');
+      return;
+    }
     var rl,dt,av;
     var isAlumno=/@alumnos\.upm\.es$/.test(em);
     var isPersonal=!isAlumno&&/@upm\.es$/.test(em);
@@ -511,17 +617,181 @@ footer{padding:16px 40px;text-align:center;font-size:12px;color:rgba(255,255,255
   window.buscarInst=function(){
     var em=document.getElementById('baja-email').value;
     if(!em){toast('⚠️','Campo vacío','Introduce el correo del instructor.');return;}
+    document.getElementById('baja-found-name').textContent=instructorNames[em.toLowerCase()]||em;
     document.getElementById('baja-found-email').textContent=em;
     document.getElementById('baja-preview').style.display='block';
     document.getElementById('btn-baja').style.display='block';
   };
 
+  function chkPwStrength(v, pfId, plId){
+    var s=0;
+    if(v.length>=12)s++;
+    if(/[A-Z]/.test(v))s++;
+    if(/[a-z]/.test(v))s++;
+    if(/[0-9]/.test(v))s++;
+    if(/[^a-zA-Z0-9]/.test(v))s++;
+    var f=document.getElementById(pfId),l=document.getElementById(plId);
+    if(!f||!l) return;
+    f.style.width=(s/5*100)+'%';
+    var c=['','#C0392B','#E67E22','#F1C40F','#27AE60','#2ECC71'];
+    var lb=['','Muy débil','Débil','Aceptable','Fuerte','Muy fuerte'];
+    f.style.background=c[s]||c[1];
+    l.textContent=lb[s]||lb[1];
+  }
+
+  window.valDni=function(inp,errId){
+    var v=inp.value.trim().toUpperCase();
+    var ok=/^[0-9]{8}[A-Z]$/.test(v);
+    inp.classList.toggle('bad',v.length>0&&!ok);
+    document.getElementById(errId).classList.toggle('on',v.length>0&&!ok);
+  };
+
+  window.valIban=function(inp,errId){
+    var v=inp.value.replace(/\s/g,'').toUpperCase();
+    // ES + 2 dígitos control + 20 dígitos CCC = 24 caracteres
+    var ok=/^ES\d{22}$/.test(v);
+    inp.classList.toggle('bad',v.length>0&&!ok);
+    document.getElementById(errId).classList.toggle('on',v.length>0&&!ok);
+  };
+
+  window.chkTlf=function(inp){
+    var v=inp.value.trim();
+    var ok=/^\+?[\d\s.\-()]{6,20}$/.test(v);
+    inp.classList.toggle('bad',v.length>0&&!ok);
+    document.getElementById('tlf-fmt-e').classList.toggle('on',v.length>0&&!ok);
+  };
+
+  window.doAdminTlf=function(){
+    var tlf=document.getElementById('admin-tlf').value.trim();
+    if(!tlf){
+      document.getElementById('tlf-fmt-e').classList.add('on');
+      document.getElementById('admin-tlf').classList.add('bad');
+      return;
+    }
+    var ok=/^\+?[\d\s.\-()]{6,20}$/.test(tlf);
+    if(!ok){
+      document.getElementById('tlf-fmt-e').classList.add('on');
+      document.getElementById('admin-tlf').classList.add('bad');
+      return;
+    }
+    adminPhones[adminEmail.toLowerCase()]=tlf;
+    document.getElementById('admin-tlf').value='';
+    document.getElementById('admin-tlf').classList.remove('bad');
+    document.getElementById('tlf-fmt-e').classList.remove('on');
+    toast('🔐','Sesión de administrador','Teléfono registrado. Acceso concedido.');
+    setTimeout(function(){go('admin-dash');},700);
+  };
+
+  window.chkPwAdmin=function(inp){
+    chkPwStrength(inp.value,'pwf-admin','pwl-admin');
+    var ok=inp.value.length>=12&&/[A-Z]/.test(inp.value)&&/[a-z]/.test(inp.value)&&/[0-9]/.test(inp.value);
+    document.getElementById('alp-e').classList.toggle('on',inp.value.length>0&&!ok);
+    inp.classList.toggle('bad',inp.value.length>0&&!ok);
+  };
+
+  window.chkPwInst=function(inp){
+    chkPwStrength(inp.value,'pwf-inst','pwl-inst');
+    var ok=inp.value.length>=12&&/[A-Z]/.test(inp.value)&&/[a-z]/.test(inp.value)&&/[0-9]/.test(inp.value);
+    document.getElementById('alta-pass-e').classList.toggle('on',inp.value.length>0&&!ok);
+    inp.classList.toggle('bad',inp.value.length>0&&!ok);
+  };
+
+  window.valNickInst=function(inp){
+    var v=inp.value;
+    var fmtOk=/^[a-zA-Z0-9]{4,12}$/.test(v);
+    var blocked=NICK_BLOCKLIST.has(v.toLowerCase());
+    var ok=fmtOk&&!blocked;
+    inp.classList.toggle('bad',v.length>0&&!ok);
+    var errEl=document.getElementById('alta-nick-e');
+    if(v.length>0&&!ok){
+      errEl.textContent=blocked?'Este nick no está permitido':'4–12 caracteres alfanuméricos';
+      errEl.classList.add('on');
+    } else {
+      errEl.classList.remove('on');
+    }
+  };
+
+  window.chkAltaEmail=function(inp){
+    var v=inp.value.toLowerCase();
+    var conflict=registeredUsers[v]||adminEmails.has(v);
+    inp.classList.toggle('bad',v.length>0&&conflict);
+    var errEl=document.getElementById('alta-email-e');
+    if(v.length>0&&conflict){
+      errEl.textContent=registeredUsers[v]?'Este correo ya está registrado como participante.':'Este correo ya está registrado como administrador.';
+      errEl.classList.add('on');
+    } else {
+      errEl.classList.remove('on');
+    }
+  };
+
   window.altaInstructor=function(){
+    var nickEl=document.getElementById('alta-nick');
+    var nombreEl=document.getElementById('alta-nombre');
+    var emEl=document.getElementById('alta-email');
+    var passEl=document.getElementById('alta-pass');
+    var dniEl=document.getElementById('alta-dni');
+    var ibanEl=document.getElementById('alta-iban');
+    var nick=(nickEl&&nickEl.value)||'';
+    var nombre=(nombreEl&&nombreEl.value)||'';
+    var em=(emEl&&emEl.value)||'';
+    var pw=(passEl&&passEl.value)||'';
+    var dni=(dniEl&&dniEl.value.trim().toUpperCase())||'';
+    var iban=(ibanEl&&ibanEl.value.replace(/\s/g,'').toUpperCase())||'';
+
+    // Campos obligatorios
+    if(!nick||!nombre||!em||!pw||!dni||!iban){toast('⚠️','Campos vacíos','Rellena todos los campos obligatorios.');return;}
+
+    // Validar nick
+    if(!/^[a-zA-Z0-9]{4,12}$/.test(nick)||NICK_BLOCKLIST.has(nick.toLowerCase())){
+      toast('⚠️','Nick inválido',NICK_BLOCKLIST.has(nick.toLowerCase())?'Este nick no está permitido.':'4–12 caracteres alfanuméricos.');
+      if(nickEl){nickEl.classList.add('bad');}
+      return;
+    }
+
+    // Validar contraseña
+    if(pw.length<12||!/[A-Z]/.test(pw)||!/[a-z]/.test(pw)||!/[0-9]/.test(pw)){
+      toast('⚠️','Contraseña inválida','Mín. 12 car., mayúscula, minúscula y número.');
+      if(passEl){passEl.classList.add('bad');}
+      document.getElementById('alta-pass-e').classList.add('on');
+      return;
+    }
+
+    // Validar DNI
+    if(!/^[0-9]{8}[A-Z]$/.test(dni)){
+      toast('⚠️','DNI inválido','Formato: 8 dígitos seguidos de una letra (ej. 12345678Z).');
+      if(dniEl){dniEl.classList.add('bad');}
+      document.getElementById('alta-dni-e').classList.add('on');
+      return;
+    }
+
+    // Validar IBAN
+    if(!/^ES\d{22}$/.test(iban)){
+      toast('⚠️','IBAN inválido','Formato: ES + 2 dígitos de control + 20 dígitos de cuenta.');
+      if(ibanEl){ibanEl.classList.add('bad');}
+      document.getElementById('alta-iban-e').classList.add('on');
+      return;
+    }
+    // Validar correo no duplicado
+    var emLow=em.toLowerCase();
+    if(registeredUsers[emLow]){
+      toast('⚠️','Correo en uso','Este correo ya está registrado como participante.');
+      if(emEl){emEl.classList.add('bad');}
+      return;
+    }
+    if(adminEmails.has(emLow)){
+      toast('⚠️','Correo no disponible','Este correo ya está registrado como administrador.');
+      if(emEl){emEl.classList.add('bad');}
+      return;
+    }
+    instructorEmails.add(emLow);
+    instructorNames[emLow]=nombre;
     toast('✅','Instructor dado de alta','El instructor ha sido registrado correctamente.');
     setTimeout(function(){go('admin-dash');},900);
   };
 
   window.bajaInstructor=function(){
+    var em=document.getElementById('baja-email').value;
+    if(em) instructorEmails.delete(em.toLowerCase());
     toast('🗑️','Instructor dado de baja','El instructor ha sido eliminado del sistema.');
     setTimeout(function(){go('admin-dash');},900);
   };
