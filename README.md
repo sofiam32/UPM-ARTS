@@ -1,93 +1,133 @@
-# UPMFIS-IWSIM22-10
+# 🎨 UPM Arts — Fundamentos de Ingeniería del Software 2026
 
+> **Grupo:** IWSIM22-10 · E.T.S. de Ingeniería en Sistemas Informáticos · Universidad Politécnica de Madrid
 
+---
 
-## Getting started
+## 📘 Descripción
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Proyecto desarrollado como **Entrega 1 (Requisitos y Análisis)** de la asignatura *Fundamentos de Ingeniería del Software* (Grado en Ingeniería en Sistemas Informáticos, ETSISI-UPM) por el grupo **IWSIM22-10**.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+**UPM Arts** es una aplicación web diseñada para el nuevo **Centro de Creación Cultural del Campus Sur** de la UPM. Bajo el lema *"Ars longa, vita brevis"*, el sistema permite gestionar la actividad cultural de la comunidad universitaria y ciudadanos externos en las disciplinas de **música**, **pintura** y **teatro**.
 
-## Add your files
+Las áreas funcionales del sistema son:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- 👤 **Gestión de Usuarios:** registro y autenticación de participantes (UPM y externos), instructores y administradores, con integración con el servicio externo *UPM Authenticator*.
+- 🏛️ **Gestión de Espacios y Recursos:** administración de aulas, talleres y auditorios, junto con su equipamiento.
+- 🎭 **Gestión de Actividades:** creación y gestión de sesiones de trabajo libre y cursos con inscripción de participantes.
+- 🤝 **Gestión de Asociaciones Culturales:** registro de asociaciones, gestión de miembros y reserva de espacios.
+
+La plataforma es una **aplicación web compatible con HTML5**, con interfaz responsive y cumplimiento estricto de la **LOPD-GDD**.
+
+---
+
+## 📁 Entregables
+
+Para esta entrega se han generado los siguientes recursos, disponibles en el repositorio:
+
+### 🖼️ Prototipo
+Localizado en `Entrega 1/Prototipo/`
+
+- `upm-arts-prototipo.html` — Prototipo interactivo de la interfaz que simula el flujo de **registro de usuarios**.
+- `UPM-ARTS_prototipo.pdf` — Versión PDF del prototipo.
+
+### 📐 Modelado UML
+Localizado en `Entrega 1/Modelado/`
+
+- **`StarUML/UPM_Arts_Analisis.uml`** — Proyecto StarUML con todos los diagramas del sistema.
+- **`Diagramas/Casos_de_Uso/`** — Diagramas de casos de uso por subconjunto de funcionalidades.
+- **`Diagramas/Descripciones_Casos_de_Uso/`** — Descripción extendida de un caso de uso por cada integrante del equipo.
+- **`Diagramas/Diagrama_Clases/`** — Diagrama de clases de análisis completo del sistema.
+- **`PDF Recopilatorio/UPM_Arts_Modelado_Completo.pdf`** — Documento PDF con todos los diagramas recopilados.
+
+### 📋 Requisitos
+Gestionados en la plataforma **Redmine** del proyecto, con requisitos funcionales y no funcionales registrados siguiendo el estándar **IEEE 830**.
+
+---
+
+## 🛠️ Herramientas Utilizadas
+
+| Herramienta | Uso |
+|---|---|
+| [Redmine](https://fis.etsisi.upm.es/projects/upmfis-iwsim22-10) | Gestión de requisitos y seguimiento del proyecto |
+| [GitLab](https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10) | Control de versiones y entrega de artefactos |
+| StarUML | Modelado UML (casos de uso y diagrama de clases) |
+| HTML | Prototipo interactivo de la interfaz (`upm-arts-prototipo.html`, `UPM-ARTS_prototipo.pdf`) |
+| Moodle UPM | Entrega oficial de documentación |
+
+---
+
+## 📁 Estructura del Repositorio
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10.git
-git branch -M main
-git push -uf origin main
+Repositorio-IWSIM22-10/
+├── Entrega 1/
+│   ├── Prototipo/
+│   │   ├── upm-arts-prototipo.html
+│   │   └── UPM-ARTS_prototipo.pdf
+│   │
+│   └── Modelado/
+│       ├── StarUML/
+│       │   └── UPM_Arts_Analisis.uml
+│       ├── Diagramas/
+│       │   ├── Casos_de_Uso/
+│       │   │   ├── CU_Gestion_Usuarios.jpg
+│       │   │   ├── CU_Gestion_Espacios.png
+│       │   │   ├── CU_Gestion_Actividades.png
+│       │   │   └── CU_Asociaciones_Culturales.png
+│       │   ├── Descripciones_Casos_de_Uso/
+│       │   │   ├── CU01_Descripcion_SofiaMerino.pdf
+│       │   │   ├── CU02_Descripcion_YifeiZheng.pdf
+│       │   │   ├── CU03_Descripcion_AliciaSanz.pdf
+│       │   │   ├── CU04_Descripcion_JilingLi.pdf
+│       │   │   └── CU05_Descripcion_DavidFidalgo.pdf
+│       │   └── Diagrama_Clases/
+│       │       └── Diagrama_Clases_Analisis.png
+│       └── PDF Recopilatorio/
+│           └── UPM_Arts_Modelado_Completo.pdf
+│
+└── README.md
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10/-/settings/integrations)
+## ⚙️ Instrucciones de Acceso
 
-## Collaborate with your team
+### Acceso a Redmine
+1. Accede al proyecto: [https://fis.etsisi.upm.es/projects/upmfis-iwsim22-10](https://fis.etsisi.upm.es/projects/upmfis-iwsim22-10)
+2. Consulta la wiki para ver la especificación de requisitos completa (IEEE 830).
+3. Los requisitos funcionales y no funcionales están registrados como *issues*.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### Acceso al Repositorio GitLab
+1. Clona el repositorio:
+   ```bash
+   git clone https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10.git
+   ```
+2. Los diagramas UML se encuentran en `Entrega 1/Modelado/Diagramas/`.
+3. El proyecto StarUML puede abrirse con [StarUML](https://staruml.io/) desde `Entrega 1/Modelado/StarUML/UPM_Arts_Analisis.uml`.
+4. El prototipo HTML puede abrirse directamente en cualquier navegador desde `Entrega 1/Prototipo/upm-arts-prototipo.html`.
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+## 👥 Equipo de Desarrollo
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+| Nombre | Nº Matrícula | Líder de fase |
+|---|---|---|
+| Sofia Merino Fernández | @bv0143 | Especificación de Requisitos |
+| Yifei Zheng | @bv0077 | Análisis |
+| Alicia Sanz Lafuente | @bv0195 | Diseño |
+| Jiling Li | @bv0393 | Implementación |
+| David Fidalgo Jiménez | @bu0090 | Pruebas |
 
-***
+---
 
-# Editing this README
+## 🔗 Enlaces de Interés
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- 📌 Redmine del proyecto: [https://fis.etsisi.upm.es/projects/upmfis-iwsim22-10](https://fis.etsisi.upm.es/projects/upmfis-iwsim22-10)
+- 📌 GitLab del proyecto: [https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10](https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10
 
-## Suggestions for a good README
+---
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+🗓️ **Versión:** v1.0.0 — Primera entrega (E1, 2025-2026). Especificación de Requisitos (IEEE 830), prototipo HTML y modelado UML completo.
 
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+*© 2026 ETSISI-UPM — Proyecto académico de Fundamentos de Ingeniería del Software.*
