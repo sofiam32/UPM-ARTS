@@ -124,10 +124,10 @@ Repositorio-IWSIM22-10/
 ## 🔗 Enlaces de Interés
 
 - 📌 Redmine del proyecto: [https://fis.etsisi.upm.es/projects/upmfis-iwsim22-10](https://fis.etsisi.upm.es/projects/upmfis-iwsim22-10)
-- 📌 GitLab del proyecto: [https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10](https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10
+- 📌 GitLab del proyecto: [https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10](https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10)
 
 ---
 
-🗓️ **Versión:** v1.0.0 — Primera entrega (E1, 2025-2026). Especificación de Requisitos (IEEE 830), prototipo HTML y modelado UML completo.
+🗓️ **Versión:** v1.0.0 — Primera entrega (E1, 2025-2026). Especificación de Requisitos (IEEE), prototipo HTML y modelado UML completo.
 
 *© 2026 ETSISI-UPM — Proyecto académico de Fundamentos de Ingeniería del Software.*
