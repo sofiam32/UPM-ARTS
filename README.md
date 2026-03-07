@@ -29,7 +29,7 @@ Para esta entrega se han generado los siguientes recursos, disponibles en el rep
 Localizado en `Entrega 1/Prototipo/`
 
 - `upm-arts-prototipo.html` — Prototipo interactivo de la interfaz que simula el flujo de **registro de usuarios**.
-- `UPM-ARTS_prototipo.pdf` — Versión PDF del prototipo.
+- `UPM-ARTS_prototipo.pdf` — Versión PDF de casos de prueba del prototipo.
 
 ### 📐 Modelado UML
 Localizado en `Entrega 1/Modelado/`
@@ -41,7 +41,7 @@ Localizado en `Entrega 1/Modelado/`
 - **`PDF Recopilatorio/UPM_Arts_Modelado_Completo.pdf`** — Documento PDF con todos los diagramas recopilados.
 
 ### 📋 Requisitos
-Gestionados en la plataforma **Redmine** del proyecto, con requisitos funcionales y no funcionales registrados siguiendo el estándar **IEEE 830**.
+Gestionados en la plataforma **Redmine** del proyecto, con features, requisitos funcionales y no funcionales registrados siguiendo el estándar **IEEE**.
 
 ---
 
@@ -53,7 +53,7 @@ Gestionados en la plataforma **Redmine** del proyecto, con requisitos funcionale
 | [GitLab](https://gitlab.etsisi.upm.es/bv0143/upmfis-iwsim22-10) | Control de versiones y entrega de artefactos |
 | StarUML | Modelado UML (casos de uso y diagrama de clases) |
 | HTML | Prototipo interactivo de la interfaz (`upm-arts-prototipo.html`, `UPM-ARTS_prototipo.pdf`) |
-| Moodle UPM | Entrega oficial de documentación |
+| Moodle UPM | Entrega oficial de la documentación |
 
 ---
 
@@ -78,7 +78,7 @@ Repositorio-IWSIM22-10/
 │       │   ├── Descripciones_Casos_de_Uso/
 │       │   │   ├── CU01_Descripcion_SofiaMerino.pdf
 │       │   │   ├── CU02_Descripcion_YifeiZheng.pdf
-│       │   │   ├── CU03_Descripcion_AliciaSanz.pdf
+│       │   │   ├── CU03_Descripcion_AliciaLafuente.pdf
 │       │   │   ├── CU04_Descripcion_JilingLi.pdf
 │       │   │   └── CU05_Descripcion_DavidFidalgo.pdf
 │       │   └── Diagrama_Clases/
@@ -115,7 +115,7 @@ Repositorio-IWSIM22-10/
 |---|---|---|
 | Sofia Merino Fernández | @bv0143 | Especificación de Requisitos |
 | Yifei Zheng | @bv0077 | Análisis |
-| Alicia Sanz Lafuente | @bv0195 | Diseño |
+| Alicia Lafuente Sanz | @bv0195 | Diseño |
 | Jiling Li | @bv0393 | Implementación |
 | David Fidalgo Jiménez | @bu0090 | Pruebas |
 
