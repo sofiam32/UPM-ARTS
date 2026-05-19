@@ -11,37 +11,32 @@ package es.upm.fis2026.negocio.repositorio;//
 
 
 import es.upm.fis2026.negocio.model.IAdministrador;
+import es.upm.fis2026.persistencia.ICSVListaAdministradores;
 
+import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.List;
 
 /** */
 public interface IListaAdministradores
 {
-    /** */
-    public boolean actualizarTelefonoCoorporativo(String correo, String telefono);
+    public List<IAdministrador> getAdministradores();
 
-    /** */
-    public boolean actualizarNick(String correo, String nick);
+    public void setAdministradores(List<IAdministrador> list);
 
-    /** */
-    public boolean actualizarContrasenia(String correo, String contrasenia);
+    public ICSVListaAdministradores getCsvAdministradores();
 
-    /** */
-    public boolean actualizarNombre(String correo, String nombre);
+    public void setCsvAdministradores(ICSVListaAdministradores csvAdministradores);
 
-    
-    /** */
     public void grabar(FileWriter fw);
 
+    public void cargar(FileReader fr);
 
-    /** */
-    public void cargar(FileWriter fw);
+    public void aniadirAdministrador(IAdministrador administrador);
 
+    public void eliminarAdministrador(String correo);
 
-    /** */
     public String listaAdministradores();
 
-
-    /** */
     public IAdministrador getAdministrador(String correo);
 }

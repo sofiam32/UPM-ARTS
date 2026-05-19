@@ -14,7 +14,9 @@ package es.upm.fis2026.negocio.repositorio;
 import es.upm.fis2026.negocio.model.IAdministrador;
 import es.upm.fis2026.persistencia.ICSVListaAdministradores;
 
+import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.ArrayList;
 import java.util.List;
 
 /** */
@@ -24,52 +26,101 @@ public class ListaAdministradores implements IListaAdministradores
 
     /** */
     private ICSVListaAdministradores csvAdministradores;
-    
-    /** */
-    public boolean actualizarTelefonoCoorporativo(String correo, String telefono)
+
+    public ListaAdministradores(List<IAdministrador> administradores,ICSVListaAdministradores csvAdministradores){
+        if(administradores==null)
+            throw new NullPointerException("La lista de administradores esta vacia");
+        this.administradores=administradores;
+
+        if(csvAdministradores==null)
+            throw new NullPointerException("El csvAdministradores esta vacio");
+        this.csvAdministradores=csvAdministradores;
+    }
+
+    public ListaAdministradores(ICSVListaAdministradores csvAdministradores){
+        if(csvAdministradores==null)
+            throw new NullPointerException("El csvAdministradores esta vacio");
+        this.csvAdministradores=csvAdministradores;
+        this.administradores=new ArrayList<IAdministrador>();
+
+    }
+
+    public List<IAdministrador> getAdministradores()
     {
-    
+        return this.administradores;
+    }
+
+    public void setAdministradores(List<IAdministrador> list)
+    {
+        if (list == null)
+            throw new IllegalArgumentException("La lista de administradores no puede ser null");
+        this.administradores = list;
+    }
+
+    public ICSVListaAdministradores getCsvAdministradores()
+    {
+        return this.csvAdministradores;
+    }
+
+    public void setCsvAdministradores(ICSVListaAdministradores csvAdministradores)
+    {
+        if (csvAdministradores == null)
+            throw new IllegalArgumentException("El csvAdministradores no puede ser null");
+
+        this.csvAdministradores = csvAdministradores;
+    }
+
+    public void aniadirAdministrador(IAdministrador administrador){
+        if(administrador == null)
+            throw new IllegalArgumentException("La lista de administradores no puede ser null");
+
+        this.getAdministradores().add(administrador);
+    }
+
+    public void eliminarAdministrador(String correo){
+        if(correo == null)
+            throw new IllegalArgumentException("El correo no puede ser null");
+
+        IAdministrador admin = getAdministrador(correo);
+        this.getAdministradores().remove(admin);
     }
     
-    /** */
-    public boolean actualizarNick(String correo, String nick)
-    {
-    
-    }
-    
-    /** */
-    public boolean actualizarContrasenia(String correo, String contrasenia)
-    {
-    
-    }
-    
-    /** */
-    public boolean actualizarNombre(String correo, String nombre)
-    {
-    
-    }
     
     /** */
     public void grabar(FileWriter fw)
     {
-    
+        csvAdministradores.grabar(this.getAdministradores(),fw);
     }
     
     /** */
-    public void cargar(FileWriter fw)
+    public void cargar(FileReader fr)
     {
-    
+        this.setAdministradores(csvAdministradores.cargar(fr));
     }
     
     /** */
     public String listaAdministradores()
     {
-    
+        StringBuilder linea = new StringBuilder();
+        for(IAdministrador administrador : this.getAdministradores()){
+            linea.append(administrador.mostrar()).append("\n ");
+        }
+        return linea.toString();
     }
     
     /** */
     public IAdministrador getAdministrador(String correo)
     {
-    
+        if (correo == null)
+            throw new IllegalArgumentException("El correo no puede ser null");
+
+        if (this.administradores == null)
+            throw new IllegalStateException("La lista de administradores no ha sido inicializada");
+
+        for (IAdministrador admin : this.administradores)
+            if (admin.getCorreo().equals(correo))
+                return admin;
+
+        throw new IllegalArgumentException("No existe ningún administrador con el correo: " + correo);
     }
 }
