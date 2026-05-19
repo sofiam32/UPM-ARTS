@@ -19,6 +19,6 @@ public class GUIListaAdministradores
     /** */
     public void listaAdministradores(IListaAdministradores a)
     {
-    
+        System.out.println(a.listaAdministradores());
     }
 }
