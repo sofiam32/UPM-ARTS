@@ -13,36 +13,21 @@ package es.upm.fis2026.presentacion;//
 import es.upm.fis2026.negocio.model.IAdministrador;
 
 /** */
-public class GUIAdministrador
+public class GUIAdministrador extends GUIUsuario
 {
     
     /** */
     public void mostrarInformacion(IAdministrador a)
     {
-
+        System.out.println(a.mostrar());
     }
     
     /** */
-    public boolean actualizarTelefonoCoorporativo(String correo, String telefono)
+    public String pedirTelefonoCoorporativo()
     {
-
+        System.out.print("Introduce el teléfono corporativo (9 dígitos): ");
+        return sc.nextLine();
     }
 
-    /** */
-    public boolean actualizarContrasenia(String correo, String contrasenia)
-    {
-    
-    }
-    
-    /** */
-    public boolean actualizarNombre(String correo, String nombre)
-    {
-    
-    }
-
-    public boolean actualizarNick(String correo, String nick){
-
-
-    }
 
 }

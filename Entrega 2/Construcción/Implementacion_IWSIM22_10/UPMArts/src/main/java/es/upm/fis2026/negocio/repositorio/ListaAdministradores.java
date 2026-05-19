@@ -84,7 +84,7 @@ public class ListaAdministradores implements IListaAdministradores
         IAdministrador admin = getAdministrador(correo);
         this.getAdministradores().remove(admin);
     }
-    
+
     
     /** */
     public void grabar(FileWriter fw)
