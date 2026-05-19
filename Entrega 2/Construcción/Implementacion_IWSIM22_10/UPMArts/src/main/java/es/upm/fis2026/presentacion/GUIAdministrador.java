@@ -12,10 +12,16 @@ package es.upm.fis2026.presentacion;//
 
 import es.upm.fis2026.negocio.model.IAdministrador;
 
+import java.util.Scanner;
+
 /** */
 public class GUIAdministrador extends GUIUsuario
 {
-    
+
+    public GUIAdministrador(Scanner sc) {
+        super(sc);
+    }
+
     /** */
     public void mostrarInformacion(IAdministrador a)
     {
