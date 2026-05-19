@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVAdministrador.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Alicia Lafuente Sanz
 //
 //
 package es.upm.fis2026.persistencia;
@@ -13,6 +13,7 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.Administrador;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 
 /** */
@@ -22,5 +23,5 @@ public interface ICSVAdministrador
     public void grabar(Administrador administrador, FileWriter fw);
     
     /** */
-    public Administrador cargar(FileWriter fw);
+    public Administrador cargar(FileReader fr);
 }

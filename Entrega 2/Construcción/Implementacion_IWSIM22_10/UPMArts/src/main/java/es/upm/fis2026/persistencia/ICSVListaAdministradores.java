@@ -13,6 +13,7 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IAdministrador;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
@@ -23,5 +24,5 @@ public interface ICSVListaAdministradores
     public void grabar(List<IAdministrador> list, FileWriter fw);
     
     /** */
-    public List<IAdministrador> cargar(FileWriter fw);
+    public List<IAdministrador> cargar(FileReader fr);
 }

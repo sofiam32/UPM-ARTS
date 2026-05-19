@@ -5,11 +5,14 @@
 //  @ Project : UPM Arts
 //  @ File Name : IAdministrador.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Alicia Lafuente Sanz
 //
 //
 
 package es.upm.fis2026.negocio.model;
+import es.upm.fis2026.persistencia.ICSVAdministrador;
+
+import java.io.FileReader;
 import java.io.FileWriter;
 
 /** */
@@ -21,10 +24,15 @@ public interface IAdministrador
     
     /** */
     public String getTelefonoCoorporativo();
-    
+
+    public void setCSVAdministrador(ICSVAdministrador csv);
+
+    public ICSVAdministrador getCSVAdministrador();
     /** */
     public void grabar(FileWriter fw);
     
     /** */
-    public void cargar(FileWriter fw);
+    public Administrador cargar(FileReader fr);
+
+    public String mostrar();
 }

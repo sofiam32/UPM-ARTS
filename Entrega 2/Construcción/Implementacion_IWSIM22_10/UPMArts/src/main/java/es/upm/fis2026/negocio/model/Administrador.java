@@ -7,12 +7,12 @@ package es.upm.fis2026.negocio.model;
 //  @ Project : UPM Arts
 //  @ File Name : Administrador.java
 //  @ Date : 18/05/2026
-//  @ Author :
+//  @ Author : Alicia Lafuente Sanz
 //
 //
 
 import es.upm.fis2026.persistencia.ICSVAdministrador;
-
+import java.io.FileReader;
 import java.io.FileWriter;
 
 /** */
@@ -28,30 +28,79 @@ public class Administrador extends Usuario implements IAdministrador
     public Administrador(String nick, String nombre, String correo, String contrasenia, String telefonoCorporativo)
     {
         super(nick,nombre,correo,contrasenia);
+
+        if (telefonoCorporativo == null)
+            throw new IllegalArgumentException("El teléfono corporativo no puede ser null");
+
+        if (telefonoCorporativo.length() != 9)
+            throw new IllegalArgumentException(
+                    "El teléfono corporativo debe tener exactamente " + 9 + " dígitos, " +
+                            "pero se recibieron " + telefonoCorporativo.length()
+            );
+
+        if (!telefonoCorporativo.matches("\\d{9}"))
+            throw new IllegalArgumentException("El teléfono corporativo debe contener solo dígitos");
+
         this.telefonoCorporativo = telefonoCorporativo;
     }
     
     /** */
-    public void setTelefonoCoorporativo(String t)
+    public void setTelefonoCoorporativo(String telefono)
     {
-    
+        if (telefono == null)
+            throw new IllegalArgumentException("El teléfono corporativo no puede ser null");
+
+        if (telefono.length() != 9)
+            throw new IllegalArgumentException(
+                    "El teléfono corporativo debe tener exactamente " + 9 + " dígitos, " + "pero se recibieron " + telefono.length());
+
+        if (!telefono.matches("\\d{9}"))
+            throw new IllegalArgumentException("El teléfono corporativo debe contener solo dígitos");
+
+        this.telefonoCorporativo = telefono;
     }
     
     /** */
     public String getTelefonoCoorporativo()
     {
+        return this.telefonoCorporativo;
+    }
 
+    public void setCSVAdministrador(ICSVAdministrador csv) throws IllegalArgumentException
+    {
+        if (csv == null)
+            throw new IllegalArgumentException("El csvAdministrador no puede ser null");
+
+        this.csvAdministrador = csv;
+    }
+
+    public ICSVAdministrador getCSVAdministrador(){
+        if (this.csvAdministrador == null)
+            throw new IllegalArgumentException("El csvAdministrador es null");
+
+        return this.csvAdministrador;
     }
     
     /** */
     public void grabar(FileWriter fw)
     {
-    
+        if (this.csvAdministrador == null)
+            throw new IllegalStateException("No se ha asignado el csvAdministrador");
+
+        this.csvAdministrador.grabar(this, fw);
     }
     
     /** */
-    public void cargar(FileWriter fw)
+    public Administrador cargar(FileReader fr)
     {
-    
+        if (this.csvAdministrador == null)
+            throw new IllegalStateException("No se ha asignado el csvAdministrador");
+
+        return this.csvAdministrador.cargar(fr);
+    }
+
+    public String mostrar(){
+        return "Nick: " + super.getNick() + " Nombre: " + super.getNombre() + " Correo: " + super.getCorreo()
+                + " Contrasenia: " + super.getContrasenia()+ " Telefono: " + this.telefonoCorporativo;
     }
 }

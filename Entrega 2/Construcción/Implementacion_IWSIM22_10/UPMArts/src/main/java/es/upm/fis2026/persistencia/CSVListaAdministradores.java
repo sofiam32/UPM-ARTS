@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : CSVListaAdministradores.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Alicia Lafuente Sanz
 //
 //
 package es.upm.fis2026.persistencia;
@@ -13,6 +13,7 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IAdministrador;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class CSVListaAdministradores implements ICSVListaAdministradores
     }
     
     /** */
-    public List<IAdministrador> cargar(FileWriter fw)
+    public List<IAdministrador> cargar(FileReader fr)
     {
     
     }

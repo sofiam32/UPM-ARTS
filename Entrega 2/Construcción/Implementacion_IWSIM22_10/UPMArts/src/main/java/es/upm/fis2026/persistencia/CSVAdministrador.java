@@ -5,13 +5,14 @@ package es.upm.fis2026.persistencia;//
 //  @ Project : UPM Arts
 //  @ File Name : CSVAdministrador.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Alicia Lafuente Sanz
 //
 //
 
 
 import es.upm.fis2026.negocio.model.Administrador;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 
 /** */
@@ -25,7 +26,7 @@ public class CSVAdministrador implements ICSVAdministrador
     }
     
     /** */
-    public Administrador cargar(FileWriter fw)
+    public Administrador cargar(FileReader fr)
     {
     
     }
