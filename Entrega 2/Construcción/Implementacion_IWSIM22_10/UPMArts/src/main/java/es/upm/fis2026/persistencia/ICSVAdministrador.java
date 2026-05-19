@@ -13,15 +13,15 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.Administrador;
 
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 
 /** */
 public interface ICSVAdministrador
 {
     /** */
-    public void grabar(Administrador administrador, FileWriter fw);
+    public void grabar(Administrador administrador, BufferedWriter bw);
     
     /** */
-    public Administrador cargar(FileReader fr);
+    public Administrador cargar(BufferedReader br);
 }

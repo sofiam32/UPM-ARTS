@@ -12,6 +12,9 @@ package es.upm.fis2026.negocio.model;
 //
 
 import es.upm.fis2026.persistencia.ICSVAdministrador;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 
@@ -82,21 +85,21 @@ public class Administrador extends Usuario implements IAdministrador
     }
     
     /** */
-    public void grabar(FileWriter fw)
+    public void grabar(BufferedWriter bw)
     {
         if (this.csvAdministrador == null)
             throw new IllegalStateException("No se ha asignado el csvAdministrador");
 
-        this.csvAdministrador.grabar(this, fw);
+        this.csvAdministrador.grabar(this, bw);
     }
     
     /** */
-    public Administrador cargar(FileReader fr)
+    public Administrador cargar(BufferedReader br)
     {
         if (this.csvAdministrador == null)
             throw new IllegalStateException("No se ha asignado el csvAdministrador");
 
-        return this.csvAdministrador.cargar(fr);
+        return this.csvAdministrador.cargar(br);
     }
 
     public String mostrar(){

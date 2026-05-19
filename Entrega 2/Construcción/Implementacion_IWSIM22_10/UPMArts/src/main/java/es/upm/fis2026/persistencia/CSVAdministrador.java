@@ -9,25 +9,55 @@ package es.upm.fis2026.persistencia;//
 //
 //
 
-
 import es.upm.fis2026.negocio.model.Administrador;
-
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.*;
 
 /** */
 public class CSVAdministrador implements ICSVAdministrador
 {
-    
+    private static final String SEPARADOR = ";";
+
     /** */
-    public void grabar(Administrador administrador, FileWriter fw)
+    public void grabar(Administrador administrador, BufferedWriter bw)
     {
-    
+        try {
+            String linea = administrador.getNick() + SEPARADOR
+                    + administrador.getNombre() + SEPARADOR
+                    + administrador.getCorreo() + SEPARADOR
+                    + administrador.getContrasenia() + SEPARADOR
+                    + administrador.getTelefonoCoorporativo();
+
+            bw.write(linea);
+            bw.newLine();
+
+        } catch (IOException e) {
+            throw new RuntimeException("Error al grabar el administrador en CSV", e);
+        }
     }
     
     /** */
-    public Administrador cargar(FileReader fr)
+    public Administrador cargar(BufferedReader br)
     {
-    
+        try {
+            String linea = br.readLine();
+
+            if (linea == null || linea.isBlank())
+                throw new RuntimeException("El fichero CSV está vacío o no contiene datos");
+
+            String[] campos = linea.split(SEPARADOR);
+
+            if (campos.length != 5)
+                throw new RuntimeException("Formato CSV incorrecto, se esperaban 5 campos pero se encontraron " + campos.length);
+
+            String nick = campos[0];
+            String nombre = campos[1];
+            String correo = campos[2];
+            String contrasenia = campos[3];
+            String telefonoCorporativo = campos[4];
+
+            return new Administrador(nick, nombre, correo, contrasenia, telefonoCorporativo);
+        } catch (IOException e) {
+            throw new RuntimeException("Error al cargar el administrador desde CSV", e);
+        }
     }
 }
