@@ -12,23 +12,47 @@ package es.upm.fis2026.persistencia;
 
 
 import es.upm.fis2026.negocio.model.IAdministrador;
-
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 
 /** */
 public class CSVListaAdministradores implements ICSVListaAdministradores
 {
+    private CSVAdministrador csvAdministrador;
+
+    public CSVListaAdministradores(CSVAdministrador csvAdministrador) {
+        if (csvAdministrador == null)
+            throw new IllegalArgumentException("El csvAdministrador no puede ser null");
+
+        this.csvAdministrador = csvAdministrador;
+    }
+
     /** */
     public void grabar(List<IAdministrador> list, FileWriter fw)
     {
-    
+        try (BufferedWriter bw = new BufferedWriter(fw)) {
+            for (IAdministrador admin : list)
+                csvAdministrador.grabar(admin,bw);
+        } catch (IOException e) {
+            throw new RuntimeException("Error al grabar la lista de administradores", e);
+        }
     }
     
     /** */
     public List<IAdministrador> cargar(FileReader fr)
     {
-    
+        List<IAdministrador> lista = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(fr)) {
+            IAdministrador admin;
+            while ((admin = csvAdministrador.cargar(br)) != null) {
+                lista.add(admin);
+            }
+        }catch (IOException e) {
+            throw new RuntimeException("Error al cargar la lista de administradores", e);
+        }
+
+        return lista;
     }
 }

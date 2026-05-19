@@ -13,7 +13,7 @@
 package es.upm.fis2026.negocio.model;
 
 /** */
-public abstract class Usuario {
+public abstract class Usuario implements IUsuario{
     /**
      *
      */

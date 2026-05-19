@@ -11,21 +11,12 @@ package es.upm.fis2026.negocio.model;
 //
 //
 
-import es.upm.fis2026.persistencia.ICSVAdministrador;
-
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-
 /** */
 public class Administrador extends Usuario implements IAdministrador
 {
     /** */
     private String telefonoCorporativo;
 
-    /** */
-    private ICSVAdministrador csvAdministrador;
 
     /** */
     public Administrador(String nick, String nombre, String correo, String contrasenia, String telefonoCorporativo)
@@ -67,39 +58,6 @@ public class Administrador extends Usuario implements IAdministrador
     public String getTelefonoCoorporativo()
     {
         return this.telefonoCorporativo;
-    }
-
-    public void setCSVAdministrador(ICSVAdministrador csv) throws IllegalArgumentException
-    {
-        if (csv == null)
-            throw new IllegalArgumentException("El csvAdministrador no puede ser null");
-
-        this.csvAdministrador = csv;
-    }
-
-    public ICSVAdministrador getCSVAdministrador(){
-        if (this.csvAdministrador == null)
-            throw new IllegalArgumentException("El csvAdministrador es null");
-
-        return this.csvAdministrador;
-    }
-    
-    /** */
-    public void grabar(BufferedWriter bw)
-    {
-        if (this.csvAdministrador == null)
-            throw new IllegalStateException("No se ha asignado el csvAdministrador");
-
-        this.csvAdministrador.grabar(this, bw);
-    }
-    
-    /** */
-    public Administrador cargar(BufferedReader br)
-    {
-        if (this.csvAdministrador == null)
-            throw new IllegalStateException("No se ha asignado el csvAdministrador");
-
-        return this.csvAdministrador.cargar(br);
     }
 
     public String mostrar(){

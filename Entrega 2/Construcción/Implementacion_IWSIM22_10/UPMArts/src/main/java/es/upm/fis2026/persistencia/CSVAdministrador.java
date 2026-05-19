@@ -10,6 +10,8 @@ package es.upm.fis2026.persistencia;//
 //
 
 import es.upm.fis2026.negocio.model.Administrador;
+import es.upm.fis2026.negocio.model.IAdministrador;
+
 import java.io.*;
 
 /** */
@@ -18,7 +20,7 @@ public class CSVAdministrador implements ICSVAdministrador
     private static final String SEPARADOR = ";";
 
     /** */
-    public void grabar(Administrador administrador, BufferedWriter bw)
+    public void grabar(IAdministrador administrador, BufferedWriter bw)
     {
         try {
             String linea = administrador.getNick() + SEPARADOR
@@ -36,13 +38,13 @@ public class CSVAdministrador implements ICSVAdministrador
     }
     
     /** */
-    public Administrador cargar(BufferedReader br)
+    public IAdministrador cargar(BufferedReader br)
     {
         try {
             String linea = br.readLine();
 
             if (linea == null || linea.isBlank())
-                throw new RuntimeException("El fichero CSV está vacío o no contiene datos");
+                return null;
 
             String[] campos = linea.split(SEPARADOR);
 
