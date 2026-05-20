@@ -5,28 +5,56 @@
 //  @ Project : UPM Arts
 //  @ File Name : CSVInstructor.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 package es.upm.fis2026.persistencia;
 
 
+import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.negocio.model.Instructor;
 
-import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
 
 /** */
-public class CSVInstructor implements ICSVInstructor
-{
+public class CSVInstructor implements ICSVInstructor {
     /** */
-    public void grabar(Instructor instructor, FileWriter fw)
+    private static final String SEPARADOR = ";";
+
+    public void grabar(IInstructor instructor, BufferedWriter bw)
     {
-    
+        try {
+            String linea = instructor.getNick() + SEPARADOR
+                    + instructor.getNombre() + SEPARADOR
+                    + instructor.getCorreo() + SEPARADOR
+                    + instructor.getContrasenia() + SEPARADOR
+                    + instructor.getDni() + SEPARADOR
+                    + instructor.getIban();
+            bw.write(linea);
+            bw.newLine();
+        } catch (IOException e) {
+            throw new RuntimeException("Error al grabar el instructor en CSV", e);
+        }
     }
-    
-    /** */
-    public Instructor cargar(FileWriter fw)
+
+    public IInstructor cargar(BufferedReader br)
     {
-    
+        try {
+            String linea = br.readLine();
+
+            if (linea == null || linea.isEmpty())
+                return null;
+
+            String[] campos = linea.split(SEPARADOR);
+
+            if (campos.length != 6)
+                throw new RuntimeException("Formato CSV incorrecto, se esperaban 6 campos pero se encontraron " + campos.length);
+
+            return new Instructor(campos[0], campos[1], campos[2], campos[3], campos[4], campos[5]);
+        } catch (IOException e) {
+            throw new RuntimeException("Error al cargar el instructor desde CSV", e);
+        }
     }
 }
