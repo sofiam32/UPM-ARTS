@@ -5,28 +5,60 @@
 //  @ Project : UPM Arts
 //  @ File Name : CSVExterno.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 package es.upm.fis2026.persistencia;
 
 
 import es.upm.fis2026.negocio.model.Externo;
+import es.upm.fis2026.negocio.model.IExterno;
 
-import java.io.FileWriter;
+import java.io.*;
 
-/** */
-public class CSVExterno implements ICSVExterno
-{
-    /** */
-    public Externo cargar(FileWriter fw)
-    {
-    
+public class CSVExterno implements ICSVExterno {
+
+    private static final String SEPARADOR = ";";
+
+    public IExterno cargar(BufferedReader br) {
+        try {
+            String linea = br.readLine();
+
+            if (linea == null || linea.isBlank())
+                return null;
+
+            String[] campos = linea.split(SEPARADOR);
+
+            if (campos.length != 6)
+                throw new RuntimeException("Formato CSV incorrecto, se esperaban 6 campos pero se encontraron " + campos.length);
+
+            String nick = campos[0];
+            String nombre = campos[1];
+            String correo = campos[2];
+            String contrasenia = campos[3];
+            String dni = campos[4];
+            String tarjeta = campos[5];
+
+            return new Externo(nick, nombre, correo, contrasenia, dni, tarjeta);
+        } catch (IOException e) {
+            throw new RuntimeException("Error al cargar el externo desde CSV", e);
+        }
     }
-    
-    /** */
-    public void grabar(FileWriter fw, Externo e)
-    {
-    
+
+    public void grabar(IExterno externo, BufferedWriter bw) {
+        try {
+            String linea = externo.getNick() + SEPARADOR
+                    + externo.getNombre() + SEPARADOR
+                    + externo.getCorreo() + SEPARADOR
+                    + externo.getContrasenia() + SEPARADOR
+                    + externo.getDni() + SEPARADOR
+                    + externo.getTarjeta();
+
+            bw.write(linea);
+            bw.newLine();
+
+        } catch (IOException e) {
+            throw new RuntimeException("Error al grabar el externo en CSV", e);
+        }
     }
 }
