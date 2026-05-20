@@ -11,24 +11,19 @@
 
 package es.upm.fis2026.negocio.model;
 
-
-import es.upm.fis2026.persistencia.CSVPersonal;
 import es.upm.fis2026.persistencia.ICSVPersonal;
-
-import java.io.FileWriter;
-import java.util.Date;
 
 /** */
 public class Personal extends Miembro_UPM implements IPersonal
 {
     /** */
-    private Date antiguedad;
+    private String antiguedad;
 
     /** */
     private ICSVPersonal csvPersonal;
 
     /** */
-    public Personal(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, Date antiguedad)
+    public Personal(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String antiguedad)
     {
         super(dni,tarjeta,nick,nombre,correo,contrasenia);
         if(antiguedad==null)
@@ -36,9 +31,14 @@ public class Personal extends Miembro_UPM implements IPersonal
         this.antiguedad=antiguedad;
     }
 
+    public Personal(String[] valores){
+        super(valores[0],valores[1],valores[2],valores[3], valores[4], valores[5]);
+        this.setAntiguedad(valores[6]);
+    }
+
     
     @Override()
-    public void setAntiguedad(Date antiguedad)
+    public void setAntiguedad(String antiguedad)
     {
         if(antiguedad==null)
             throw new NullPointerException("antiguedad");
@@ -47,7 +47,7 @@ public class Personal extends Miembro_UPM implements IPersonal
     }
 
     @Override()
-    public Date getAntiguedad()
+    public String getAntiguedad()
     {
         return this.antiguedad;
     }

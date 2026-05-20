@@ -20,10 +20,10 @@ public interface IPersonal extends IMiembroUPM
 {
     
     /** */
-    public void setAntiguedad(Date antiguedad);
+    public void setAntiguedad(String antiguedad);
     
     /** */
-    public Date getAntiguedad();
+    public String getAntiguedad();
     
     /** */
     public String mostrarPersonal();

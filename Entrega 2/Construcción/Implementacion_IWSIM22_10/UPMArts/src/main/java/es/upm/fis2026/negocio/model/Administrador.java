@@ -38,6 +38,11 @@ public class Administrador extends Usuario implements IAdministrador
         this.telefonoCorporativo = telefonoCorporativo;
     }
 
+    public Administrador(String[] valores){
+        super(valores[0],valores[1],valores[2],valores[3]);
+        this.setTelefonoCoorporativo(valores[4]);
+    }
+
     
     /** */
     public void setTelefonoCoorporativo(String telefono)

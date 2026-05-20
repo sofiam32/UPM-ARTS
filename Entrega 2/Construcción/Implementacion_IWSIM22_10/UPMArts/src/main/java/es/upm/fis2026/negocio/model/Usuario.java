@@ -12,6 +12,8 @@
 
 package es.upm.fis2026.negocio.model;
 
+import java.util.ArrayList;
+
 /** */
 public abstract class Usuario implements IUsuario {
     /**
@@ -42,6 +44,14 @@ public abstract class Usuario implements IUsuario {
         this.setNombre(nombre);
         this.setCorreo(correo);
         this.setContrasenia(contrasenia);
+    }
+
+    public Usuario(String[] valores){
+
+        this.setNick(valores[0]);
+        this.setNombre(valores[1]);
+        this.setCorreo(valores[2]);
+        this.setContrasenia(valores[3]);
     }
 
     /**

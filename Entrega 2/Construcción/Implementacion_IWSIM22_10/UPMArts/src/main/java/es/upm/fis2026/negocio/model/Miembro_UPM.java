@@ -16,9 +16,13 @@ package es.upm.fis2026.negocio.model;
 public abstract class Miembro_UPM extends Participante implements IMiembroUPM
 {
 
-    public Miembro_UPM(String dni, String tarjetaDeCredito, String nick, String nombre, String correo, String contrasenia)
-    {
+    public Miembro_UPM(String dni, String tarjetaDeCredito, String nick, String nombre, String correo, String contrasenia) {
         super(dni,tarjetaDeCredito,nick,nombre,correo,contrasenia);
+    }
+
+    public  Miembro_UPM(String[] valores) {
+        super(valores[0],valores[1],valores[2],valores[3], valores[4], valores[5]);
+
     }
 
 

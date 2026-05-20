@@ -21,6 +21,10 @@ public class Externo extends Participante implements IExterno {
         super(nick, nombre, correo, contrasenia, dni, tarjeta);
     }
 
+    public Externo(String[] valores) {
+        super(valores[0],valores[1],valores[2],valores[3], valores[4], valores[5]);
+    }
+
     public String mostrarExterno() {
         return super.mostrar();
     }

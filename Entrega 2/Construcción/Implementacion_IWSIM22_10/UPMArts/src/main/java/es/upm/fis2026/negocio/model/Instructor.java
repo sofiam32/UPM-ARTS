@@ -39,6 +39,12 @@ public class Instructor extends Usuario implements IInstructor
         this.iban = iban;
     }
 
+    public Instructor(String[] valores){
+        super(valores[0],valores[1],valores[2],valores[3]);
+        this.setDni(valores[4]);
+        this.setIban(valores[5]);
+    }
+
     public void setDni(String dni) {
         if (dni == null)
             throw new IllegalArgumentException("El DNI no puede ser null");

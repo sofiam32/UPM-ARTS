@@ -37,6 +37,12 @@ public abstract class Participante extends Usuario implements IParticipante
         this.dni = dni;
         this.tarjetaDeCredito = tarjetaDeCredito;
     }
+
+    public Participante(String[] valores){
+        super(valores[0],valores[1],valores[2],valores[3]);
+        this.setDni(valores[4]);
+        this.setTarjeta(valores[5]);
+    }
     /** */
     public void setDni(String dni)
     {
