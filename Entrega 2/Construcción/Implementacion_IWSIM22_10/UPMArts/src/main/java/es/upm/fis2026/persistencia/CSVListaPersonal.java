@@ -13,21 +13,42 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IPersonal;
 
-import java.io.FileWriter;
+import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 
 /** */
 public class CSVListaPersonal implements ICSVListaPersonal
 {
+
+    private CSVPersonal csvPersonal;
+
     /** */
     public void grabar(List<IPersonal> list, FileWriter fw)
     {
-    
+        try {
+            BufferedWriter bufferedWriter = new BufferedWriter(fw);
+
+            for (IPersonal personal : list) {
+                csvPersonal.grabar(personal, bufferedWriter);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error: error al grabar la lista de personal");
+        }
     }
     
     /** */
-    public List<IPersonal> cargar(FileWriter fw)
+    public List<IPersonal> cargar(FileReader fr)
     {
-    
+        List<IPersonal> resultadoListaPersonal = new ArrayList<>();
+
+        BufferedReader bufferedReader = new BufferedReader(fr);
+        IPersonal personal;
+
+        while ((personal = csvPersonal.cargar(bufferedReader)) != null) {
+            resultadoListaPersonal.add(personal);
+        }
+
+        return resultadoListaPersonal;
     }
 }

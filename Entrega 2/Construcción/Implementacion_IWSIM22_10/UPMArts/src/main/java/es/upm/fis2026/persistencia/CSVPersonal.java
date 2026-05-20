@@ -11,22 +11,69 @@
 package es.upm.fis2026.persistencia;
 
 
+import es.upm.fis2026.negocio.model.IPersonal;
 import es.upm.fis2026.negocio.model.Personal;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Date;
 
 /** */
 public class CSVPersonal implements ICSVPersonal
 {
+
+    private static final String SEPARADOR = ";";
+
     /** */
-    public void grabar(FileWriter fw)
+    public void grabar(IPersonal personal, BufferedWriter bufferedWriter)
     {
-    
+
+        try {
+            String siguienteLinea = personal.getNick() + SEPARADOR +
+                    personal.getNombre() + SEPARADOR +
+                    personal.getCorreo() + SEPARADOR +
+                    personal.getContrasenia() + SEPARADOR +
+                    personal.getTarjeta() + SEPARADOR +
+                    personal.getDni() + SEPARADOR +
+                    personal.getAntiguedad();
+
+            bufferedWriter.write(siguienteLinea);
+            bufferedWriter.newLine();
+        } catch (IOException e) {
+            throw new RuntimeException("ERROR: No se ha podido almacenar el personal en la archivo CSV");
+        }
+
     }
     
     /** */
-    public Personal cargar(FileWriter fw)
+    public IPersonal cargar(BufferedReader bufferedReader)
     {
-    
+        try {
+            String lineaSiguiente = bufferedReader.readLine();
+
+            if(lineaSiguiente == null || lineaSiguiente.isBlank()) {
+                throw new RuntimeException("ERROR: El fichero está vacio o no contienen ningún dato");
+            }
+
+            String[] parametrosPersonal = lineaSiguiente.split(SEPARADOR);
+
+            if(parametrosPersonal.length != 7){
+                throw new RuntimeException(":ERROR: Formato CSV incorrecto");
+            }
+
+            String nick = parametrosPersonal[0];
+            String nombre = parametrosPersonal[1];
+            String correo = parametrosPersonal[2];
+            String contrasenia = parametrosPersonal[3];
+            String tarjeta = parametrosPersonal[4];
+            String dni = parametrosPersonal[5];
+            Date antiguedad = new Date(parametrosPersonal[6]);
+
+            return new Personal(nick, nombre, correo, contrasenia, tarjeta, dni, antiguedad);
+        } catch (Exception e) {
+            throw new RuntimeException("ERROR: Error al cargar los personales desde el archivo CSV");
+        }
     }
 }

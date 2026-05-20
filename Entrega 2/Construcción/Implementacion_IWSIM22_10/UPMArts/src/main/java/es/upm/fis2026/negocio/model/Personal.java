@@ -26,7 +26,7 @@ public class Personal extends Miembro_UPM implements IPersonal
 
     /** */
     private ICSVPersonal csvPersonal;
-    
+
     /** */
     public Personal(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, Date antiguedad)
     {
@@ -35,38 +35,49 @@ public class Personal extends Miembro_UPM implements IPersonal
     }
 
     
-    /** */
+    @Override()
     public void setAntiguedad(Date antiguedad)
     {
-    
+        this.antiguedad = antiguedad;
     }
-    
-    /** */
+
+    @Override()
     public Date getAntiguedad()
     {
-    
+        return this.antiguedad;
     }
 
     @Override
     public double carcularDescuento() {
-        return 0;
+
+        if(this.antiguedad == null) {
+            return 0;
+        }
+
+        Date fechaActual = new Date();
+        long diferenciaEntreHoraActualYAntiguedad = fechaActual.getTime() - this.antiguedad.getTime();
+        int aniosTrabajados = (int) (diferenciaEntreHoraActualYAntiguedad / (1000.0 * 60 * 60 * 24 * 365));
+
+        double descuento = 0.25 + (0.03 * aniosTrabajados);
+
+        if (descuento > 0.50) {
+            descuento = 0.50;
+        }
+
+        return descuento;
+
     }
 
-    /** */
-    public void grabar(FileWriter fw)
-    {
-    
-    }
-    
-    /** */
-    public void cargar(FileWriter fw)
-    {
-    
-    }
-    
-    /** */
-    public String mostrarPersonal()
-    {
-    
+    @Override
+    public String mostrarPersonal() {
+
+        return
+                "Nick: " + super.getNick() +
+                        " Nombre: " + super.getNombre() +
+                        " Correo: " + super.getCorreo() +
+                        " Contrasenia: " + super.getContrasenia() +
+                        " DNI: " + super.getDni() +
+                        " Tarjeta: " + super.getTarjeta() +
+                        " Antigüedad: " + this.antiguedad;
     }
 }

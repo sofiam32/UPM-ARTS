@@ -26,11 +26,5 @@ public interface IPersonal
     public Date getAntiguedad();
     
     /** */
-    public void grabar(FileWriter fw);
-    
-    /** */
-    public void cargar(FileWriter fw);
-    
-    /** */
     public String mostrarPersonal();
 }
