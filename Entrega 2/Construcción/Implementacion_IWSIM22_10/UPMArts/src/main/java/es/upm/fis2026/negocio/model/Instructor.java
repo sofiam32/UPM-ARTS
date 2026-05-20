@@ -32,7 +32,7 @@ public class Instructor extends Usuario implements IInstructor
         if (iban == null)
             throw new IllegalArgumentException("El IBAN no puede ser null");
 
-        if (iban.isBlank())
+        if (iban.isEmpty())
             throw new IllegalArgumentException("El IBAN no puede estar vacío");
 
         this.dni = dni;
