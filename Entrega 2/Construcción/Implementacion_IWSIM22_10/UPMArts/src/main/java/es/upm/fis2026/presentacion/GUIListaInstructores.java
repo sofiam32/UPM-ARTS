@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : GUIListaInstructores.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 package es.upm.fis2026.presentacion;
@@ -14,11 +14,9 @@ package es.upm.fis2026.presentacion;
 import es.upm.fis2026.negocio.repositorio.IListaInstructor;
 
 /** */
-public class GUIListaInstructores
-{
+public class GUIListaInstructores {
     /** */
-    public void mostrarInstructores(IListaInstructor i)
-    {
-    
+    public void listaInstructores(IListaInstructor i) {
+        System.out.println(i.listaInstructores());
     }
 }
