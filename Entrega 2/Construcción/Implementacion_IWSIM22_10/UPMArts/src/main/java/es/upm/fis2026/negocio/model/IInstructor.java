@@ -5,31 +5,27 @@
 //  @ Project : UPM Arts
 //  @ File Name : IInstructor.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 
 package es.upm.fis2026.negocio.model;
 
-
-import java.io.FileWriter;
-
 /** */
-public interface IInstructor
-{
-    
+public interface IInstructor {
+
     /** */
     public void setIban(String iban);
-    
+
     /** */
     public void setDni(String dni);
-    
+
     /** */
     public String getIban();
 
     /** */
-    public void grabar(FileWriter fw);
+    public String getDni();
 
     /** */
-    public void cargar(FileWriter fw);
+    public String mostrar();
 }
