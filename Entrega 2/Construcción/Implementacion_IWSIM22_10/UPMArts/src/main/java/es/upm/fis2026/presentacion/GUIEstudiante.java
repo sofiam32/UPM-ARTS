@@ -5,34 +5,23 @@
 //  @ Project : UPM Arts
 //  @ File Name : GUIEstudiante.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : JiLing Li
 //
 //
 package es.upm.fis2026.presentacion;
 
 
-import es.upm.fis2026.negocio.model.IAdministrador;
 import es.upm.fis2026.negocio.model.IEstudiante;
 
-/** */
-public class GUIEstudiante
-{
 
-    /** */
-    public void mostrarEstudiante(IEstudiante e)
-    {
-    
+public class GUIEstudiante {
+
+    public void mostrarEstudiante(IEstudiante e) {
+        if (e != null) {
+            System.out.println(e.mostrar());
+        } else {
+            System.out.println("Estudiante no encontrado.");
+        }
     }
-    
-    /** */
-    public String crearEstudiante()
-    {
-    
-    }
-    
-    /** */
-    public String borrarEstudiante()
-    {
-    
-    }
+
 }
