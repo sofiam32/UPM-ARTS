@@ -5,22 +5,21 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVExterno.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 package es.upm.fis2026.persistencia;
 
 
 import es.upm.fis2026.negocio.model.Externo;
+import es.upm.fis2026.negocio.model.IExterno;
 
-import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 
-/** */
-public interface ICSVExterno
-{
-    /** */
-    public Externo cargar(FileWriter fw);
-    
-    /** */
-    public void grabar(FileWriter fw, Externo e);
+public interface ICSVExterno {
+
+    IExterno cargar(BufferedReader br);
+
+    void grabar(IExterno e, BufferedWriter bw);
 }
