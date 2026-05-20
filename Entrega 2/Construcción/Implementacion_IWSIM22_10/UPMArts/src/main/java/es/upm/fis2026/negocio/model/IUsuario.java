@@ -18,5 +18,6 @@ public interface IUsuario {
 
     public void setContrasenia(String contrasenia);
 
+    public String mostrar();
 
 }

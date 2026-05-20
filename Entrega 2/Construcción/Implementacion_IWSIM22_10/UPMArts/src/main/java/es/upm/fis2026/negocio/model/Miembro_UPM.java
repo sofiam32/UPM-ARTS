@@ -21,15 +21,9 @@ public abstract class Miembro_UPM extends Participante implements IMiembroUPM
         super(dni,tarjetaDeCredito,nick,nombre,correo,contrasenia);
     }
 
-    /** */
-    public double calcularDescuento()
-    {
-    
-    }
 
     /** */
-    public String mostrarMiembroUPM()
-    {
-    
+    public String mostrar() {
+        return super.mostrar();
     }
 }

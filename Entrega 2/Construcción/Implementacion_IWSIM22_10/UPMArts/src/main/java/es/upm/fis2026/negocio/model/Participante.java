@@ -23,36 +23,57 @@ public abstract class Participante extends Usuario implements IParticipante
 
     public Participante(String dni, String tarjetaDeCredito, String nick, String nombre, String correo, String contrasenia) {
         super(nick,nombre,correo,contrasenia);
+
+        if (dni == null)
+            throw new IllegalArgumentException("El DNI no puede ser null");
+        if (!dni.matches("\\d{8}[A-Za-z]"))
+            throw new IllegalArgumentException("El DNI debe tener 8 dígitos seguidos de una letra");
+
+        if (tarjetaDeCredito == null)
+            throw new IllegalArgumentException("La tarjeta de crédito no puede ser null");
+        if (!tarjetaDeCredito.matches("\\d{16}"))
+            throw new IllegalArgumentException("La tarjeta de crédito debe tener exactamente 16 dígitos");
+
         this.dni = dni;
         this.tarjetaDeCredito = tarjetaDeCredito;
     }
     /** */
     public void setDni(String dni)
     {
-    
+        if (dni == null)
+            throw new IllegalArgumentException("El DNI no puede ser null");
+        if (!dni.matches("\\d{8}[A-Za-z]"))
+            throw new IllegalArgumentException("El DNI debe tener 8 dígitos seguidos de una letra");
+
+        this.dni = dni;
     }
     
     /** */
     public void setTarjeta(String tarjeta)
     {
-    
+        if (tarjeta == null)
+            throw new IllegalArgumentException("La tarjeta de crédito no puede ser null");
+        if (!tarjeta.matches("\\d{16}"))
+            throw new IllegalArgumentException("La tarjeta de crédito debe tener exactamente 16 dígitos");
+
+        this.tarjetaDeCredito = tarjeta;
     }
     
     /** */
     public String getDni()
     {
-    
+        return this.dni;
     }
     
     /** */
     public String getTarjeta()
     {
-    
+        return this.tarjetaDeCredito;
     }
     
     /** */
-    public String mostrarParticipante()
+    public String mostrar()
     {
-    
+        return super.mostrar()+ " DNI: "+ this.dni+ " Tarjeta: "+ this.tarjetaDeCredito;
     }
 }

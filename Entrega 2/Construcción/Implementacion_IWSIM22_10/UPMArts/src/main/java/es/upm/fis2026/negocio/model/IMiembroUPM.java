@@ -13,15 +13,9 @@ package es.upm.fis2026.negocio.model;
 
 
 /** */
-public interface IMiembroUPM
+public interface IMiembroUPM extends IParticipante
 {
-    
     /** */
-    public double carcularDescuento();
-
-    
-    /** */
-    public String mostrarMiembroUPM();
-
+    public String mostrar();
 
 }

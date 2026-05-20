@@ -62,7 +62,6 @@ public class Administrador extends Usuario implements IAdministrador
     }
 
     public String mostrar(){
-        return "Nick: " + super.getNick() + " Nombre: " + super.getNombre() + " Correo: " + super.getCorreo()
-                + " Contrasenia: " + super.getContrasenia()+ " Telefono: " + this.telefonoCorporativo;
+        return super.mostrar()+ " Telefono: " + this.telefonoCorporativo;
     }
 }

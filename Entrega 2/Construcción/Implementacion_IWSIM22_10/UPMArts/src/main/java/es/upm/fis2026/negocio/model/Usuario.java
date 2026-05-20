@@ -116,4 +116,9 @@ public abstract class Usuario implements IUsuario {
 
         this.contrasenia = contrasenia;
     }
+
+    public String mostrar(){
+        return "Nick: " + this.nick + " Nombre: " + this.nombre + " Correo: " + this.correo
+                + " Contrasenia: " + this.contrasenia;
+    }
 }
