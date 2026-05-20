@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : CSVListaInstructores.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 package es.upm.fis2026.persistencia;
@@ -13,21 +13,42 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IInstructor;
 
-import java.io.FileWriter;
+import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 
 /** */
-public class CSVListaInstructores implements ICSVListaInstructores
-{
-    /** */
+public class CSVListaInstructores implements ICSVListaInstructores {
+
+    private CSVInstructor csvInstructor;
+
+    public CSVListaInstructores(CSVInstructor csvInstructor)
+    {
+        if (csvInstructor == null)
+            throw new IllegalArgumentException("El csvInstructor no puede ser null");
+        this.csvInstructor = csvInstructor;
+    }
+
     public void grabar(List<IInstructor> list, FileWriter fw)
     {
-    
+        try (BufferedWriter bw = new BufferedWriter(fw)) {
+            for (IInstructor instructor : list)
+                csvInstructor.grabar(instructor, bw);
+        } catch (IOException e) {
+            throw new RuntimeException("Error al grabar la lista de instructores", e);
+        }
     }
-    
-    /** */
-    public List<IInstructor> cargar(FileWriter fw)
+
+    public List<IInstructor> cargar(FileReader fr)
     {
-    
+        List<IInstructor> lista = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(fr)) {
+            IInstructor instructor;
+            while ((instructor = csvInstructor.cargar(br)) != null)
+                lista.add(instructor);
+        } catch (IOException e) {
+            throw new RuntimeException("Error al cargar la lista de instructores", e);
+        }
+        return lista;
     }
 }

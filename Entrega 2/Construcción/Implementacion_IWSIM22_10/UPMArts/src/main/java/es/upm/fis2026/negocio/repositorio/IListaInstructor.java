@@ -5,43 +5,37 @@
 //  @ Project : UPM Arts
 //  @ File Name : IListaInstructor.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 package es.upm.fis2026.negocio.repositorio;
 
 
 import es.upm.fis2026.negocio.model.IInstructor;
+import es.upm.fis2026.persistencia.ICSVListaInstructores;
 
+import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.List;
 
 /** */
-public interface IListaInstructor
-{
-    /** */
-    public boolean actualizarIban(String dni, String iban);
+public interface IListaInstructor {
 
-    /** */
-    public boolean actualizarContrasenia(String dni, String contrasenia);
-    
-    /** */
-    public boolean actualizarNombre(String dni, String nombre);
-    
-    /** */
-    public IInstructor getInstructor(String dni);
-    
-    /** */
-    public String listaInstructores();
-    
-    /** */
+    public List<IInstructor> getInstructores();
+
+    public void setInstructores(List<IInstructor> list);
+
+    public ICSVListaInstructores getCsvInstructores();
+
+    public void setCsvInstructores(ICSVListaInstructores csvInstructores);
+
     public void grabar(FileWriter fw);
-    
-    /** */
-    public void cargar(FileWriter fw);
-    
-    /** */
-    public void aniadirInstructor(IInstructor i);
-    
-    /** */
-    public void borrarInstructor(String dni);
+
+    public void cargar(FileReader fr);
+
+    public void aniadirInstructor(IInstructor instructor);
+
+    public String listaInstructores();
+
+    public IInstructor getInstructor(String dni);
 }

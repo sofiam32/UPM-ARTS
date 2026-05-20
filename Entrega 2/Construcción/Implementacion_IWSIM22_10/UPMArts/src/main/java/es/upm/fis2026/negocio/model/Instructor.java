@@ -5,47 +5,74 @@
 //  @ Project : UPM Arts
 //  @ File Name : Instructor.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 
 
 package es.upm.fis2026.negocio.model;
-import es.upm.fis2026.persistencia.CSVInstructor;
 
-import java.io.FileWriter;
-
-/** */
 public class Instructor extends Usuario implements IInstructor
 {
-
     private String dni;
-
     private String iban;
-
-    private CSVInstructor csvInstructor;
 
     public Instructor(String nick, String nombre, String correo, String contrasenia, String dni, String iban) {
         super(nick, nombre, correo, contrasenia);
+
+        if (dni == null)
+            throw new IllegalArgumentException("El DNI no puede ser null");
+
+        if (dni.length() != 9)
+            throw new IllegalArgumentException("El DNI debe tener exactamente una longitud de 9, " + "pero se recibió " + dni.length());
+
+        if (!dni.matches("\\d{8}[A-Za-z]"))
+            throw new IllegalArgumentException("El DNI debe tener 8 dígitos seguidos de una letra");
+
+        if (iban == null)
+            throw new IllegalArgumentException("El IBAN no puede ser null");
+
+        if (iban.isEmpty())
+            throw new IllegalArgumentException("El IBAN no puede estar vacío");
+
         this.dni = dni;
         this.iban = iban;
     }
 
     public void setDni(String dni) {
+        if (dni == null)
+            throw new IllegalArgumentException("El DNI no puede ser null");
+
+        if (dni.length() != 9)
+            throw new IllegalArgumentException(
+                    "El DNI debe tener exactamente 9 caracteres, " +
+                            "pero se recibieron " + dni.length());
+
+        if (!dni.matches("\\d{8}[A-Za-z]"))
+            throw new IllegalArgumentException("El DNI debe tener 8 dígitos seguidos de una letra");
+
+        this.dni = dni;
     }
 
     public String getDni() {
+        return this.dni;
     }
 
     public void setIban(String iban) {
+        if (iban == null)
+            throw new IllegalArgumentException("El IBAN no puede ser null");
+
+        if (iban.isEmpty())
+            throw new IllegalArgumentException("El IBAN no puede estar vacío");
+
+        this.iban = iban;
     }
 
     public String getIban() {
+        return this.iban;
     }
 
-    public void grabar(FileWriter fw) {
-    }
-
-    public void cargar(FileWriter fw) {
+    public String mostrar() {
+        return super.mostrar() + " DNI: " + this.dni + " IBAN: " + this.iban;
     }
 }

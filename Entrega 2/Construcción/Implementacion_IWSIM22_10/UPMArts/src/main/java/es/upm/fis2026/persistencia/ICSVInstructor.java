@@ -5,22 +5,23 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVInstructor.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 package es.upm.fis2026.persistencia;
 
 
-import es.upm.fis2026.negocio.model.Instructor;
+import es.upm.fis2026.negocio.model.IInstructor;
 
-import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 
 /** */
 public interface ICSVInstructor
 {
     /** */
-    public void grabar(Instructor instructor, FileWriter fw);
-    
+    public void grabar(IInstructor instructor, BufferedWriter bw);
+
     /** */
-    public Instructor cargar(FileWriter fw);
+    public IInstructor cargar(BufferedReader br);
 }
