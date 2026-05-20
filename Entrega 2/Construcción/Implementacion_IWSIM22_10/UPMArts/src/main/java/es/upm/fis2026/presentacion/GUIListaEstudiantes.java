@@ -14,11 +14,15 @@ package es.upm.fis2026.presentacion;
 import es.upm.fis2026.negocio.repositorio.IListaEstudiante;
 
 /** */
-public class GUIListaEstudiantes
-{
+public class GUIListaEstudiantes {
     /** */
-    public void mostrarEstudiantes(IListaEstudiante e)
-    {
-    
+    public void mostrarEstudiantes(IListaEstudiante lista) {
+        System.out.println("\n=== Lista de Estudiantes Registrados ===");
+        String datos = lista.mostrarEstudiantes();
+        if (datos == null || datos.isEmpty()) {
+            System.out.println("No hay estudiantes registrados.");
+        } else {
+            System.out.println(datos);
+        }
     }
 }
