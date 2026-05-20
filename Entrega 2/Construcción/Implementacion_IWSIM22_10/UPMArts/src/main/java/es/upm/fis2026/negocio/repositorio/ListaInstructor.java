@@ -5,80 +5,105 @@
 //  @ Project : UPM Arts
 //  @ File Name : ListaInstructor.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 package es.upm.fis2026.negocio.repositorio;
 
 
-import es.upm.fis2026.negocio.model.IEstudiante;
 import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.persistencia.ICSVListaInstructores;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
 /** */
-public class ListaInstructor implements IListaInstructor
-{
-    /** */
+public class ListaInstructor implements IListaInstructor {
+
     private List<IInstructor> instructores;
-    
-    /** */
     private ICSVListaInstructores csvInstructores;
-    
-    /** */
-    public boolean actualizarIban(String dni, String iban)
+
+    public ListaInstructor(List<IInstructor> instructores, ICSVListaInstructores csvInstructores)
     {
-    
+        if (instructores == null)
+            throw new NullPointerException("La lista de instructores no puede ser null");
+        this.instructores = instructores;
+
+        if (csvInstructores == null)
+            throw new NullPointerException("El csvInstructores no puede ser null");
+        this.csvInstructores = csvInstructores;
     }
 
-    
-    /** */
-    public boolean actualizarContrasenia(String dni, String contrasenia)
+    public ListaInstructor(ICSVListaInstructores csvInstructores)
     {
-    
+        if (csvInstructores == null)
+            throw new NullPointerException("El csvInstructores no puede ser null");
+        this.csvInstructores = csvInstructores;
+        this.instructores = new ArrayList<>();
     }
-    
-    /** */
-    public boolean actualizarNombre(String dni, String nombre)
+
+    public List<IInstructor> getInstructores()
     {
-    
+        return this.instructores;
     }
-    
-    /** */
-    public IInstructor getInstructor(String dni)
+
+    public void setInstructores(List<IInstructor> list)
     {
-    
+        if (list == null)
+            throw new IllegalArgumentException("La lista de instructores no puede ser null");
+        this.instructores = list;
     }
-    
-    /** */
+
+    public ICSVListaInstructores getCsvInstructores()
+    {
+        return this.csvInstructores;
+    }
+
+    public void setCsvInstructores(ICSVListaInstructores csvInstructores)
+    {
+        if (csvInstructores == null)
+            throw new IllegalArgumentException("El csvInstructores no puede ser null");
+        this.csvInstructores = csvInstructores;
+    }
+
+    public void aniadirInstructor(IInstructor instructor)
+    {
+        if (instructor == null)
+            throw new IllegalArgumentException("El instructor no puede ser null");
+        this.getInstructores().add(instructor);
+    }
+
     public void grabar(FileWriter fw)
     {
-    
+        csvInstructores.grabar(this.getInstructores(), fw);
     }
-    
-    /** */
-    public void cargar(FileWriter fw)
+
+    public void cargar(FileReader fr)
     {
-    
+        this.setInstructores(csvInstructores.cargar(fr));
     }
-    
-    /** */
+
     public String listaInstructores()
     {
-    
+        StringBuilder linea = new StringBuilder();
+        for (IInstructor instructor : this.getInstructores())
+            linea.append(instructor.mostrar()).append("\n ");
+        return linea.toString();
     }
-    
-    /** */
-    public void aniadirInstructor(IInstructor i)
+
+    public IInstructor getInstructor(String dni)
     {
-    
-    }
-    
-    /** */
-    public void borrarInstructor(String dni)
-    {
-    
+        if (dni == null)
+            throw new IllegalArgumentException("El DNI no puede ser null");
+
+        if (this.instructores == null)
+            throw new IllegalStateException("La lista de instructores no ha sido inicializada");
+
+        for (IInstructor instructor : this.instructores)
+            if (instructor.getDni().equals(dni))
+                return instructor;
+
+        throw new IllegalArgumentException("No existe ningún instructor con el DNI: " + dni);
     }
 }
