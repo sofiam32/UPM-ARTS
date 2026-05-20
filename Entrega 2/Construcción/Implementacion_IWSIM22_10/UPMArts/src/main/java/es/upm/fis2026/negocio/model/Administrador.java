@@ -37,6 +37,7 @@ public class Administrador extends Usuario implements IAdministrador
 
         this.telefonoCorporativo = telefonoCorporativo;
     }
+
     
     /** */
     public void setTelefonoCoorporativo(String telefono)

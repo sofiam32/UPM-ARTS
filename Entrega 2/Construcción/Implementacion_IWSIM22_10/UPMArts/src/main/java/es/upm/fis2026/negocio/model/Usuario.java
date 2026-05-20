@@ -13,7 +13,7 @@
 package es.upm.fis2026.negocio.model;
 
 /** */
-public abstract class Usuario implements IUsuario{
+public abstract class Usuario implements IUsuario {
     /**
      *
      */
@@ -34,9 +34,10 @@ public abstract class Usuario implements IUsuario{
      */
     private String contrasenia;
 
-    /** */
-    public Usuario(String nick, String nombre, String correo, String contrasenia)
-    {
+    /**
+     *
+     */
+    public Usuario(String nick, String nombre, String correo, String contrasenia) {
         this.nick = nick;
         this.nombre = nombre;
         this.correo = correo;
@@ -47,55 +48,72 @@ public abstract class Usuario implements IUsuario{
      *
      */
     public String getNick() {
-
+        return this.nick;
     }
 
     /**
      *
      */
     public String getNombre() {
-
+        return this.nombre;
     }
 
     /**
      *
      */
     public String getCorreo() {
-
+        return this.correo;
     }
 
     /**
      *
      */
     public String getContrasenia() {
-
+        return this.contrasenia;
     }
 
     /**
      *
      */
-    public void setNick(String nick) {
+    public void setNick(String nick)
+    {
+        if (nick == null)
+            throw new IllegalArgumentException("El nick no puede ser null");
+        if (nick.isBlank())
+            throw new IllegalArgumentException("El nick no puede estar vacío");
 
+        this.nick = nick;
     }
 
-    /**
-     *
-     */
-    public void setNombre(String nombre) {
+    public void setNombre(String nombre)
+    {
+        if (nombre == null)
+            throw new IllegalArgumentException("El nombre no puede ser null");
+        if (nombre.isBlank())
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
 
+        this.nombre = nombre;
     }
 
-    /**
-     *
-     */
-    public void setCorreo(String correo) {
+    public void setCorreo(String correo)
+    {
+        if (correo == null)
+            throw new IllegalArgumentException("El correo no puede ser null");
+        if (correo.isBlank())
+            throw new IllegalArgumentException("El correo no puede estar vacío");
+        if (!correo.contains("@"))
+            throw new IllegalArgumentException("El correo no tiene un formato válido");
 
+        this.correo = correo;
     }
 
-    /**
-     *
-     */
-    public void setContrasenia(String contrasenia) {
+    public void setContrasenia(String contrasenia)
+    {
+        if (contrasenia == null)
+            throw new IllegalArgumentException("La contraseña no puede ser null");
+        if (contrasenia.isBlank())
+            throw new IllegalArgumentException("La contraseña no puede estar vacía");
 
+        this.contrasenia = contrasenia;
     }
 }
