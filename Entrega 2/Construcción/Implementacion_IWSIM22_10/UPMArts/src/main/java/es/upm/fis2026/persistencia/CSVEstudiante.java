@@ -11,20 +11,63 @@
 package es.upm.fis2026.persistencia;
 
 
-import java.io.FileWriter;
+import es.upm.fis2026.negocio.model.Estudiante;
+import es.upm.fis2026.negocio.model.IEstudiante;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
 
 /** */
-public class CSVEstudiante implements ICSVEstudiante
-{
-    /** */
-    public void grabar(FileWriter fw)
-    {
-    
+public class CSVEstudiante implements ICSVEstudiante {
+    private static final String SEPARADOR = ";";
+
+    @Override
+    public void grabar(IEstudiante estudiante, BufferedWriter bw) {
+        try {
+            String linea = estudiante.getNick() + SEPARADOR
+                    + estudiante.getNombre() + SEPARADOR
+                    + estudiante.getCorreo() + SEPARADOR
+                    + estudiante.getContrasenia() + SEPARADOR
+                    + estudiante.getDni() + SEPARADOR
+                    + estudiante.getTarjeta() + SEPARADOR
+                    + estudiante.getNumMatricula();
+
+            bw.write(linea);
+            bw.newLine();
+
+        } catch (IOException e) {
+            throw new RuntimeException("Error al grabar el estudiante en CSV", e);
+        }
     }
-    
-    /** */
-    public void cargar(FileWriter fw)
-    {
-    
+
+    @Override
+    public IEstudiante cargar(BufferedReader br) {
+        try {
+            String linea = br.readLine();
+
+            if (linea == null || linea.isBlank()) {
+                return null; // Fin de fichero
+            }
+
+            String[] campos = linea.split(SEPARADOR);
+
+            if (campos.length != 7) {
+                throw new RuntimeException("Formato CSV incorrecto para Estudiante.");
+            }
+
+            String nick = campos[0];
+            String nombre = campos[1];
+            String correo = campos[2];
+            String contrasenia = campos[3];
+            String dni = campos[4];
+            String tarjeta = campos[5];
+            String numMatricula = campos[6];
+
+            return new Estudiante(nick, nombre, correo, contrasenia, dni, tarjeta, numMatricula);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Error al cargar el estudiante desde CSV", e);
+        }
     }
 }
