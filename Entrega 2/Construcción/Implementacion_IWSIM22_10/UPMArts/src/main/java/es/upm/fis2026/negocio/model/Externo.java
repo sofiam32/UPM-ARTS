@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : Externo.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 
@@ -14,35 +14,15 @@ package es.upm.fis2026.negocio.model;
 
 import es.upm.fis2026.persistencia.ICSVExterno;
 
-import java.io.FileWriter;
 
-/** */
-public class Externo extends Participante implements IExterno
-{
-    /** */
-    private ICSVExterno csvExterno;
-    
-    /** */
-    public void Externo(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta)
-    {
-    
+public class Externo extends Participante implements IExterno {
+
+    public Externo(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta) {
+        super(nick, nombre, correo, contrasenia, dni, tarjeta);
     }
-    
-    /** */
-    public void grabar(FileWriter fw)
-    {
-    
-    }
-    
-    /** */
-    public void cargar(FileWriter fw)
-    {
-    
-    }
-    
-    /** */
-    public String mostarExterno()
-    {
-    
+
+    public String mostrarExterno() {
+        return "Nick: " + super.getNick() + " Nombre: " + super.getNombre() + " Correo: " + super.getCorreo()
+                + " Contrasenia: " + super.getContrasenia()+ " DNI: " + super.getDni() + " Tarjeta: " + super.getTarjeta();
     }
 }
