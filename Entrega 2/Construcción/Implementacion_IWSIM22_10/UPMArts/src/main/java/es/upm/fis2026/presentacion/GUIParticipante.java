@@ -19,6 +19,9 @@ public class GUIParticipante
     /** */
     public void mostrarParticipante(IParticipante p)
     {
-    
+        if(p == null)
+            throw new NullPointerException("No existe el Participante");
+
+        System.out.println(p.mostrar());
     }
 }

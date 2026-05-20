@@ -17,12 +17,9 @@ import es.upm.fis2026.negocio.repositorio.IListaEstudiante;
 public class GUIListaEstudiantes {
     /** */
     public void mostrarEstudiantes(IListaEstudiante lista) {
+        if(lista == null)
+            throw new NullPointerException("ListaEstudiantes no encontrada");
         System.out.println("\n=== Lista de Estudiantes Registrados ===");
-        String datos = lista.mostrarEstudiantes();
-        if (datos == null || datos.isEmpty()) {
-            System.out.println("No hay estudiantes registrados.");
-        } else {
-            System.out.println(datos);
-        }
+        System.out.println(lista.mostrarEstudiantes());
     }
 }

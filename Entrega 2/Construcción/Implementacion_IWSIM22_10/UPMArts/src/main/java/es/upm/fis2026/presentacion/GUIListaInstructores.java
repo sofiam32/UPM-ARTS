@@ -17,6 +17,9 @@ import es.upm.fis2026.negocio.repositorio.IListaInstructor;
 public class GUIListaInstructores {
     /** */
     public void listaInstructores(IListaInstructor i) {
+        if(i == null)
+            throw new NullPointerException("ListaInstructores no encontrada");
+        System.out.println("\n=== Lista de Instructores Registrados ===");
         System.out.println(i.listaInstructores());
     }
 }

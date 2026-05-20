@@ -31,6 +31,8 @@ public class Personal extends Miembro_UPM implements IPersonal
     public Personal(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, Date antiguedad)
     {
         super(dni,tarjeta,nick,nombre,correo,contrasenia);
+        if(antiguedad==null)
+            throw new NullPointerException("antiguedad");
         this.antiguedad=antiguedad;
     }
 
@@ -38,6 +40,9 @@ public class Personal extends Miembro_UPM implements IPersonal
     @Override()
     public void setAntiguedad(Date antiguedad)
     {
+        if(antiguedad==null)
+            throw new NullPointerException("antiguedad");
+
         this.antiguedad = antiguedad;
     }
 
@@ -47,37 +52,9 @@ public class Personal extends Miembro_UPM implements IPersonal
         return this.antiguedad;
     }
 
-    @Override
-    public double carcularDescuento() {
-
-        if(this.antiguedad == null) {
-            return 0;
-        }
-
-        Date fechaActual = new Date();
-        long diferenciaEntreHoraActualYAntiguedad = fechaActual.getTime() - this.antiguedad.getTime();
-        int aniosTrabajados = (int) (diferenciaEntreHoraActualYAntiguedad / (1000.0 * 60 * 60 * 24 * 365));
-
-        double descuento = 0.25 + (0.03 * aniosTrabajados);
-
-        if (descuento > 0.50) {
-            descuento = 0.50;
-        }
-
-        return descuento;
-
-    }
 
     @Override
     public String mostrarPersonal() {
-
-        return
-                "Nick: " + super.getNick() +
-                        " Nombre: " + super.getNombre() +
-                        " Correo: " + super.getCorreo() +
-                        " Contrasenia: " + super.getContrasenia() +
-                        " DNI: " + super.getDni() +
-                        " Tarjeta: " + super.getTarjeta() +
-                        " Antigüedad: " + this.antiguedad;
+        return super.mostrar()+ " Antigüedad: " + this.antiguedad;
     }
 }

@@ -17,20 +17,12 @@ import es.upm.fis2026.negocio.model.IPersonal;
 public class GUIPersonal
 {
     /** */
-    public void mostrarInformacionSimplificada(IPersonal p)
+    public void mostrarpersonal(IPersonal p)
     {
-    
+        if(p == null)
+            throw new NullPointerException("No existe el Personal");
+
+        System.out.println(p.mostrar());
     }
-    
-    /** */
-    public void mostrarInformacionCompleta(IPersonal p)
-    {
-    
-    }
-    
-    /** */
-    public String aniadirPersonal()
-    {
-    
-    }
+
 }

@@ -17,8 +17,8 @@ import es.upm.fis2026.negocio.model.IExterno;
 public class GUIExterno {
 
     public void mostrarExterno(IExterno externo) {
-        if (externo != null) {
-            System.out.println(externo.mostrarExterno());
-        }
+        if(externo == null)
+            throw new NullPointerException("Externo no encontrado.");
+        System.out.println(externo.mostrar());
     }
 }

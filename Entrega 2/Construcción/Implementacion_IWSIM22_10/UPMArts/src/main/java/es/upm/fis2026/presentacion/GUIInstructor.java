@@ -15,6 +15,8 @@ import es.upm.fis2026.negocio.model.IInstructor;
 
 public class GUIInstructor {
     public void mostrarInformacion(IInstructor i) {
+        if(i == null)
+            throw new NullPointerException("Instructor no encontrado.");
         System.out.println(i.mostrar());
     }
 }

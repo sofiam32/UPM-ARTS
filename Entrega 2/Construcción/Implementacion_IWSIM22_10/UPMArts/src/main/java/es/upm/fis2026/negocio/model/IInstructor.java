@@ -12,7 +12,7 @@
 package es.upm.fis2026.negocio.model;
 
 /** */
-public interface IInstructor {
+public interface IInstructor extends IUsuario {
 
     /** */
     public void setIban(String iban);

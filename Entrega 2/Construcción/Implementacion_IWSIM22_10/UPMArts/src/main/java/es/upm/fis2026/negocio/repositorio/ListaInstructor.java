@@ -93,18 +93,18 @@ public class ListaInstructor implements IListaInstructor {
         return linea.toString();
     }
 
-    public IInstructor getInstructor(String dni)
+    public IInstructor getInstructor(String correo)
     {
-        if (dni == null)
-            throw new IllegalArgumentException("El DNI no puede ser null");
+        if (correo == null)
+            throw new IllegalArgumentException("El correo no puede ser null");
 
         if (this.instructores == null)
             throw new IllegalStateException("La lista de instructores no ha sido inicializada");
 
         for (IInstructor instructor : this.instructores)
-            if (instructor.getDni().equals(dni))
+            if (instructor.getCorreo().equals(correo))
                 return instructor;
 
-        throw new IllegalArgumentException("No existe ningún instructor con el DNI: " + dni);
+        throw new IllegalArgumentException("No existe ningún instructor con correo: " + correo);
     }
 }

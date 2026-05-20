@@ -16,6 +16,9 @@ import es.upm.fis2026.negocio.repositorio.IListaExterno;
 public class GUIListaExterno {
 
     public void listaExternos(IListaExterno e) {
+        if(e == null)
+            throw new NullPointerException("ListaExternos no encontrada");
+        System.out.println("\n=== Lista de Externos Registrados ===");
         System.out.println(e.listaExternos());
     }
 }

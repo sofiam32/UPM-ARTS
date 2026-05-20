@@ -16,11 +16,17 @@ public class Estudiante extends Miembro_UPM implements IEstudiante {
 
     public Estudiante(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String matricula) {
         super(dni,tarjeta,nick,nombre,correo,contrasenia);
+        if(matricula == null){
+            throw new NullPointerException("La matricula no puede ser null");
+        }
         this.numMatricula = matricula;
     }
 
     @Override
     public void setNumMatricula(String num) {
+        if(num == null){
+            throw new NullPointerException("La matricula no puede ser null");
+        }
         this.numMatricula = num;
     }
 
@@ -29,17 +35,10 @@ public class Estudiante extends Miembro_UPM implements IEstudiante {
         return this.numMatricula;
     }
 
-    @Override
-    public double calcularDescuento() {
-        // En el caso de los estudiantes UPM tendrán un descuento fijo del 25% en todas las tarifas.
-        return 0.25;
-    }
 
     @Override
     public String mostrar() {
-        return "Nick: " + super.getNick() + " Nombre: " + super.getNombre() + " Correo: " + super.getCorreo()
-                + " Contrasenia: " + super.getContrasenia() + " DNI: " + super.getDni()
-                + " Tarjeta: " + super.getTarjeta() + " Matricula: " + this.numMatricula;
+        return super.mostrar() + " Matricula: "+this.numMatricula;
     }
 
 }

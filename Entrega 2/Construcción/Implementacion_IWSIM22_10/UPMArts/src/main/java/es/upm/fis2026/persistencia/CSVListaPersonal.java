@@ -11,6 +11,7 @@
 package es.upm.fis2026.persistencia;
 
 
+import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.negocio.model.IPersonal;
 
 import java.io.*;
@@ -42,11 +43,12 @@ public class CSVListaPersonal implements ICSVListaPersonal
     {
         List<IPersonal> resultadoListaPersonal = new ArrayList<>();
 
-        BufferedReader bufferedReader = new BufferedReader(fr);
-        IPersonal personal;
-
-        while ((personal = csvPersonal.cargar(bufferedReader)) != null) {
-            resultadoListaPersonal.add(personal);
+        try (BufferedReader br = new BufferedReader(fr)) {
+            IPersonal personal;
+            while ((personal = csvPersonal.cargar(br)) != null)
+                resultadoListaPersonal.add(personal);
+        } catch (IOException e) {
+            throw new RuntimeException("Error al cargar la lista de personal", e);
         }
 
         return resultadoListaPersonal;

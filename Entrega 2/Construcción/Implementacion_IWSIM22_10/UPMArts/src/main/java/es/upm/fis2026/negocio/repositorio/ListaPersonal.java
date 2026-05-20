@@ -11,9 +11,11 @@
 package es.upm.fis2026.negocio.repositorio;
 
 
+import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.negocio.model.IPersonal;
 import es.upm.fis2026.persistencia.ICSVListaPersonal;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
@@ -25,38 +27,48 @@ public class ListaPersonal implements IListaPersonal
     private ICSVListaPersonal csvListaPersonal;
 
     /** */
-    public IPersonal getPersonal(String nick)
+    public IPersonal getPersonal(String correo)
     {
-    
+        if (correo == null)
+            throw new IllegalArgumentException("El correo no puede ser null");
+
+        if (this.listaPersonal == null)
+            throw new IllegalStateException("La lista de personal no ha sido inicializada");
+
+        for (IPersonal personal : this.listaPersonal)
+            if (personal.getCorreo().equals(correo))
+                return personal;
+
+        throw new IllegalArgumentException("No existe ningún personal con correo: " + correo);
     }
     
     /** */
     public void aniadirPersonal(IPersonal per)
     {
-    
+        if (per == null)
+            throw new IllegalArgumentException("El personal no puede ser null");
+        this.listaPersonal.add(per);
     }
-    
-    /** */
-    public void eliminarPersonal(String dni)
-    {
-    
-    }
+
     
     /** */
     public void grabar(FileWriter fw)
     {
-    
+        this.csvListaPersonal.grabar(this.listaPersonal,fw);
     }
     
     /** */
-    public void cargar(FileWriter fw)
+    public void cargar(FileReader fr)
     {
-    
+        this.listaPersonal = this.csvListaPersonal.cargar(fr);
     }
     
     /** */
     public String mostrarPersonal()
     {
-    
+        StringBuilder linea = new StringBuilder();
+        for (IPersonal personal : this.listaPersonal)
+            linea.append(personal.mostrar()).append("\n ");
+        return linea.toString();
     }
 }

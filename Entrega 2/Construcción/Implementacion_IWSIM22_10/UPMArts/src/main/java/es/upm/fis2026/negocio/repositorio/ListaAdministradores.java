@@ -77,15 +77,7 @@ public class ListaAdministradores implements IListaAdministradores
         this.getAdministradores().add(administrador);
     }
 
-    public void eliminarAdministrador(String correo){
-        if(correo == null)
-            throw new IllegalArgumentException("El correo no puede ser null");
 
-        IAdministrador admin = getAdministrador(correo);
-        this.getAdministradores().remove(admin);
-    }
-
-    
     /** */
     public void grabar(FileWriter fw)
     {

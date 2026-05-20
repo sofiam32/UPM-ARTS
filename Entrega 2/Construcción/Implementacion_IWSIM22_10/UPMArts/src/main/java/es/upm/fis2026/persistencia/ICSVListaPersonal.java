@@ -13,6 +13,7 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IPersonal;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
@@ -27,5 +28,5 @@ public interface ICSVListaPersonal {
     /**
      *
      */
-    public List<IPersonal> cargar(FileWriter fw);
+    public List<IPersonal> cargar(FileReader fr);
 }

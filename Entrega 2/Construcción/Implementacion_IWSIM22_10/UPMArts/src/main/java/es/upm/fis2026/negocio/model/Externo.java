@@ -22,7 +22,6 @@ public class Externo extends Participante implements IExterno {
     }
 
     public String mostrarExterno() {
-        return "Nick: " + super.getNick() + " Nombre: " + super.getNombre() + " Correo: " + super.getCorreo()
-                + " Contrasenia: " + super.getContrasenia()+ " DNI: " + super.getDni() + " Tarjeta: " + super.getTarjeta();
+        return super.mostrar();
     }
 }

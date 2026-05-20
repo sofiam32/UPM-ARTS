@@ -21,13 +21,14 @@ public interface IListaEstudiante {
 
     void aniadirEstudiante(IEstudiante est);
 
-    IEstudiante getEstudiante(String num);
+    IEstudiante getEstudiante(String correo);
 
     String mostrarEstudiantes();
 
     void grabar(FileWriter fw);
 
     void cargar(FileReader fr);
+
     List<IEstudiante> getEstudiantes();
 
 

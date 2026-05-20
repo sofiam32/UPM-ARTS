@@ -11,20 +11,11 @@
 
 package es.upm.fis2026.negocio.model;
 
-public interface IEstudiante {
+public interface IEstudiante extends IMiembroUPM{
     void setNumMatricula(String num);
 
     String getNumMatricula();
 
-    double calcularDescuento();
-
     String mostrar();
 
-    // Métodos heredados lógicamente de Miembro_UPM o Usuario para que el CSV pueda acceder a ellos
-    String getNick();
-    String getNombre();
-    String getCorreo();
-    String getContrasenia();
-    String getDni();
-    String getTarjeta();
 }

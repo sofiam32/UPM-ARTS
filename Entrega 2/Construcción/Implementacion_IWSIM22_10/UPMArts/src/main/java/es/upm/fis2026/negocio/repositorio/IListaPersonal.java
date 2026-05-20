@@ -13,6 +13,7 @@ package es.upm.fis2026.negocio.repositorio;
 
 import es.upm.fis2026.negocio.model.IPersonal;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 
 /** */
@@ -24,15 +25,12 @@ public interface IListaPersonal
     
     /** */
     public void aniadirPersonal(IPersonal per);
-    
-    /** */
-    public void eliminarPersonal(String dni);
-    
+
     /** */
     public void grabar(FileWriter fw);
     
     /** */
-    public void cargar(FileWriter fw);
+    public void cargar(FileReader fr);
     
     /** */
     public String mostrarPersonal();

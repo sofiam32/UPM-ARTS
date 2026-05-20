@@ -48,11 +48,10 @@ public class ListaExterno implements IListaExterno {
     }
 
     public void aniadirExterno(IExterno ex) {
-       if (ex != null) {
-           externos.add(ex);
-       } else {
-           System.out.println("El externo es nulo.");
+       if (ex == null) {
+           throw new NullPointerException("El externo esta vacio");
        }
+        externos.add(ex);
     }
 
     public void grabar(FileWriter fw) {
@@ -60,7 +59,7 @@ public class ListaExterno implements IListaExterno {
     }
 
     public void cargar(FileReader fr) { // ¿public IExterno cargar(BufferedReader br)?
-        externos = csvExternos.cargar(fr);
+        this.externos = csvExternos.cargar(fr);
     }
 
     public String listaExternos() {

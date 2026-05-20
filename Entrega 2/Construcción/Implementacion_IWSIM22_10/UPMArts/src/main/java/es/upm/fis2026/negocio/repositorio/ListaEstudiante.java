@@ -25,9 +25,22 @@ public class ListaEstudiante implements IListaEstudiante {
     private List<IEstudiante> estudiantes;
     private final ICSVListaEstudiante csvListaEstudiante;
 
-    public ListaEstudiante() {
+    public ListaEstudiante(ICSVListaEstudiante csvListaEstudiante) {
+        if(csvListaEstudiante==null)
+            throw new RuntimeException("El CSVListaEstudiante esta vacia");
+
         this.estudiantes = new ArrayList<>();
-        this.csvListaEstudiante = new CSVListaEstudiante(new CSVEstudiante());
+        this.csvListaEstudiante = csvListaEstudiante;
+    }
+
+    public ListaEstudiante(List<IEstudiante> estudiantes, ICSVListaEstudiante csvListaEstudiante) {
+        if(csvListaEstudiante==null)
+            throw new RuntimeException("El CSVListaEstudiante esta vacia");
+        if(estudiantes==null)
+            throw new RuntimeException("La lista de estudiantes esta vacia");
+
+        this.estudiantes = estudiantes;
+        this.csvListaEstudiante = csvListaEstudiante;
     }
 
     @Override
@@ -38,9 +51,9 @@ public class ListaEstudiante implements IListaEstudiante {
     }
 
     @Override
-    public IEstudiante getEstudiante(String num) {
+    public IEstudiante getEstudiante(String correo) {
         for (IEstudiante e : estudiantes) {
-            if (e.getNumMatricula().equals(num)) {
+            if (e.getCorreo().equals(correo)){
                 return e;
             }
         }
@@ -70,4 +83,6 @@ public class ListaEstudiante implements IListaEstudiante {
     public List<IEstudiante> getEstudiantes() {
         return this.estudiantes;
     }
+
+
 }

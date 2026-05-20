@@ -16,7 +16,7 @@ import java.io.FileWriter;
 import java.util.Date;
 
 /** */
-public interface IPersonal
+public interface IPersonal extends IMiembroUPM
 {
     
     /** */

@@ -19,7 +19,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CSVListaExternos implements ICSVListaExternos { // SOFÍA
+public class CSVListaExternos implements ICSVListaExternos {
 
     private CSVExterno csvExterno;
 

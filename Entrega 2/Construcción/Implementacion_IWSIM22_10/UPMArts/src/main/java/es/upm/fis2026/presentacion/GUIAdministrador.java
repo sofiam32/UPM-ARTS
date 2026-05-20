@@ -19,6 +19,9 @@ public class GUIAdministrador
     /** */
     public void mostrarInformacion(IAdministrador a)
     {
+        if(a == null)
+            throw new NullPointerException("No existe el Administrador");
+
         System.out.println(a.mostrar());
     }
     

@@ -17,11 +17,9 @@ import es.upm.fis2026.negocio.model.IEstudiante;
 public class GUIEstudiante {
 
     public void mostrarEstudiante(IEstudiante e) {
-        if (e != null) {
-            System.out.println(e.mostrar());
-        } else {
-            System.out.println("Estudiante no encontrado.");
-        }
+        if(e == null)
+            throw new NullPointerException("Estudiante no encontrado.");
+        System.out.println(e.mostrar());
     }
 
 }

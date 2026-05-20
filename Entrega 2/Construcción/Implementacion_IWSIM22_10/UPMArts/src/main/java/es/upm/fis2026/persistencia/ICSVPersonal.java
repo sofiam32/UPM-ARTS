@@ -11,16 +11,19 @@
 package es.upm.fis2026.persistencia;
 
 
+import es.upm.fis2026.negocio.model.IPersonal;
 import es.upm.fis2026.negocio.model.Personal;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileWriter;
 
 /** */
 public interface ICSVPersonal
 {
     /** */
-    public void grabar(FileWriter fw);
+    public void grabar(IPersonal personal, BufferedWriter bufferedWriter);
     
     /** */
-    public Personal cargar(FileWriter fw);
+    public IPersonal cargar(BufferedReader bufferedReader);
 }

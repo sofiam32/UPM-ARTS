@@ -19,6 +19,9 @@ public class GUIListaPersonal
     /** */
     public void mostrarPersonal(IListaPersonal p)
     {
-    
+        if(p == null)
+            throw new NullPointerException("ListaPersonal no encontrada");
+        System.out.println("\n=== Lista de Personal Registrados ===");
+        System.out.println(p.mostrarPersonal());
     }
 }

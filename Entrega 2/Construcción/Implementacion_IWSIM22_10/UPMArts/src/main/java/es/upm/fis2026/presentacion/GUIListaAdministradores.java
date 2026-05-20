@@ -19,6 +19,9 @@ public class GUIListaAdministradores
     /** */
     public void listaAdministradores(IListaAdministradores a)
     {
+        if(a == null)
+            throw new NullPointerException("ListaAdministradores no encontrada");
+        System.out.println("\n=== Lista de Administradores Registrados ===");
         System.out.println(a.listaAdministradores());
     }
 }
