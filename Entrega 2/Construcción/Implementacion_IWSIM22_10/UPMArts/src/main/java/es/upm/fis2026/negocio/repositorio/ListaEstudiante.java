@@ -5,62 +5,69 @@
 //  @ Project : UPM Arts
 //  @ File Name : ListaEstudiante.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : JiLing Li
 //
 //
 package es.upm.fis2026.negocio.repositorio;
 
 
 import es.upm.fis2026.negocio.model.IEstudiante;
+import es.upm.fis2026.persistencia.CSVEstudiante;
+import es.upm.fis2026.persistencia.CSVListaEstudiante;
 import es.upm.fis2026.persistencia.ICSVListaEstudiante;
 
+import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.ArrayList;
 import java.util.List;
 
-/** */
-public class ListaEstudiante implements IListaEstudiante
-{
-    /** */
+public class ListaEstudiante implements IListaEstudiante {
     private List<IEstudiante> estudiantes;
-    
-    /** */
-    public ICSVListaEstudiante csvListaEstudiante;
-    
-    /** */
-    public void aniadirEstudiante(IEstudiante est)
-    {
-    
-    }
-    
-    /** */
-    public void eliminarEstudiante(String num)
-    {
-    
-    }
-    
-    /** */
-    public IEstudiante getEstudiante(String num)
-    {
-    
-    }
-    
-    /** */
-    public String mostrarEstudiantes()
-    {
-    
-    }
-    
-    /** */
-    public void grabar(FileWriter fw)
-    {
-    
-    }
-    
-    /** */
-    public void cargar(FileWriter fw)
-    {
-    
+    private final ICSVListaEstudiante csvListaEstudiante;
+
+    public ListaEstudiante() {
+        this.estudiantes = new ArrayList<>();
+        this.csvListaEstudiante = new CSVListaEstudiante(new CSVEstudiante());
     }
 
+    @Override
+    public void aniadirEstudiante(IEstudiante est) {
+        if (est != null && getEstudiante(est.getNumMatricula()) == null) {
+            estudiantes.add(est);
+        }
+    }
+
+    @Override
+    public IEstudiante getEstudiante(String num) {
+        for (IEstudiante e : estudiantes) {
+            if (e.getNumMatricula().equals(num)) {
+                return e;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public String mostrarEstudiantes() {
+        StringBuilder sb = new StringBuilder();
+        for (IEstudiante e : estudiantes) {
+            sb.append(e.mostrar()).append("\n");
+        }
+        return sb.toString();
+    }
+
+
+    public void grabar(FileWriter fw) {
+        csvListaEstudiante.grabarFichero(estudiantes, fw);
+    }
+
+
+    public void cargar(FileReader fr) {
+        this.estudiantes = csvListaEstudiante.cargarFichero(fr);
+    }
+
+
+    public List<IEstudiante> getEstudiantes() {
+        return this.estudiantes;
     }
 }

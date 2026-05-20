@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : CSVListaEstudiante.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : JiLing Li
 //
 //
 package es.upm.fis2026.persistencia;
@@ -13,21 +13,42 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IEstudiante;
 
-import java.io.FileWriter;
+import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 
 /** */
-public class CSVListaEstudiante extends ICSVListaEstudiante implements ICSVListaEstudiante
-{
-    /** */
-    public void grabarFichero(List<IEstudiante> list, FileWriter fw)
-    {
-    
+public class CSVListaEstudiante implements ICSVListaEstudiante {
+    private final ICSVEstudiante csvEstudiante;
+
+    public CSVListaEstudiante(ICSVEstudiante csvEstudiante) {
+        if (csvEstudiante == null)
+            throw new IllegalArgumentException("El csvEstudiante no puede ser null");
+        this.csvEstudiante = csvEstudiante;
     }
-    
-    /** */
-    public List<IEstudiante> cargarFichero(FileWriter fw)
-    {
-    
+
+    public void grabarFichero(List<IEstudiante> list, FileWriter fw) {
+        try (BufferedWriter bw = new BufferedWriter(fw)) {
+            for (IEstudiante est : list) {
+                csvEstudiante.grabar(est, bw);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Error al grabar la lista de estudiantes", e);
+        }
+    }
+
+    @Override
+    public List<IEstudiante> cargarFichero (FileReader fr){
+        List<IEstudiante> lista = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(fr)) {
+            IEstudiante est;
+            while ((est = csvEstudiante.cargar(br)) != null) {
+                lista.add(est);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Error al cargar la lista de estudiantes", e);
+        }
+        return lista;
     }
 }

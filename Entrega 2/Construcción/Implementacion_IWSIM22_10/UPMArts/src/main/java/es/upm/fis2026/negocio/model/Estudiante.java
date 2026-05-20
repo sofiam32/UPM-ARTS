@@ -5,65 +5,41 @@
 //  @ Project : UPM Arts
 //  @ File Name : Estudiante.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : JiLing Li
 //
 //
-package es.upm.fis2026.negocio.model;//
+package es.upm.fis2026.negocio.model;
 
+public class Estudiante extends Miembro_UPM implements IEstudiante {
 
-import es.upm.fis2026.persistencia.ICSVEstudiante;
-
-import java.io.FileWriter;
-
-/** */
-public class Estudiante extends Miembro_UPM implements IEstudiante
-{
-    /** */
     private String numMatricula;
 
-    /** */
-    private ICSVEstudiante csvEstudiante;
-    
-    /** */
-    public Estudiante(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String matricula)
-    {
+    public Estudiante(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String matricula) {
         super(dni,tarjeta,nick,nombre,correo,contrasenia);
-        this.numMatricula=matricula;
+        this.numMatricula = matricula;
     }
-    
-    /** */
-    public void setNumMatricula(String num)
-    {
-    
-    }
-    
-    /** */
-    public String getNumMatricula()
-    {
-    
-    }
-
 
     @Override
-    public double carcularDescuento() {
-        return 0;
+    public void setNumMatricula(String num) {
+        this.numMatricula = num;
     }
 
-    /** */
-    public void grabar(FileWriter fw)
-    {
-    
+    @Override
+    public String getNumMatricula() {
+        return this.numMatricula;
     }
-    
-    /** */
-    public void cargar(FileWriter fw)
-    {
-    
+
+    @Override
+    public double calcularDescuento() {
+        // En el caso de los estudiantes UPM tendrán un descuento fijo del 25% en todas las tarifas.
+        return 0.25;
     }
-    
-    /** */
-    public String mostrarEstudiante()
-    {
-    
+
+    @Override
+    public String mostrar() {
+        return "Nick: " + super.getNick() + " Nombre: " + super.getNombre() + " Correo: " + super.getCorreo()
+                + " Contrasenia: " + super.getContrasenia() + " DNI: " + super.getDni()
+                + " Tarjeta: " + super.getTarjeta() + " Matricula: " + this.numMatricula;
     }
+
 }

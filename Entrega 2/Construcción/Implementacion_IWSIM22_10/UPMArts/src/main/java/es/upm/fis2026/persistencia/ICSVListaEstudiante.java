@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVListaEstudiante.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : JiLing Li
 //
 //
 package es.upm.fis2026.persistencia;
@@ -13,6 +13,7 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IEstudiante;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
@@ -23,5 +24,5 @@ public interface ICSVListaEstudiante
     public void grabarFichero(List<IEstudiante> list, FileWriter fw);
     
     /** */
-    public List<IEstudiante> cargarFichero(FileWriter fw);
+    public List<IEstudiante> cargarFichero(FileReader fr);
 }
