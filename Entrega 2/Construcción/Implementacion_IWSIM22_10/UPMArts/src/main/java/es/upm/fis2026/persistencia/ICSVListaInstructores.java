@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVListaInstructores.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Sofía Merino Fernández
 //
 //
 package es.upm.fis2026.persistencia;
@@ -13,6 +13,7 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IInstructor;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
@@ -21,7 +22,7 @@ public interface ICSVListaInstructores
 {
     /** */
     public void grabar(List<IInstructor> list, FileWriter fw);
-    
+
     /** */
-    public List<IInstructor> cargar(FileWriter fw);
+    public List<IInstructor> cargar(FileReader fr);
 }
