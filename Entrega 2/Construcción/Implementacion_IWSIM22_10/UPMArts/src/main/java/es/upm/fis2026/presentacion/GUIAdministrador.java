@@ -12,15 +12,9 @@ package es.upm.fis2026.presentacion;//
 
 import es.upm.fis2026.negocio.model.IAdministrador;
 
-import java.util.Scanner;
-
 /** */
-public class GUIAdministrador extends GUIUsuario
+public class GUIAdministrador
 {
-
-    public GUIAdministrador(Scanner sc) {
-        super(sc);
-    }
 
     /** */
     public void mostrarInformacion(IAdministrador a)
@@ -28,12 +22,5 @@ public class GUIAdministrador extends GUIUsuario
         System.out.println(a.mostrar());
     }
     
-    /** */
-    public String pedirTelefonoCoorporativo()
-    {
-        System.out.print("Introduce el teléfono corporativo (9 dígitos): ");
-        return sc.nextLine();
-    }
-
 
 }

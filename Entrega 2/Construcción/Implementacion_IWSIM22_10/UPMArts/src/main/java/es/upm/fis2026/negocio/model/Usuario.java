@@ -38,10 +38,10 @@ public abstract class Usuario implements IUsuario {
      *
      */
     public Usuario(String nick, String nombre, String correo, String contrasenia) {
-        this.nick = nick;
-        this.nombre = nombre;
-        this.correo = correo;
-        this.contrasenia = contrasenia;
+        this.setNick(nick);
+        this.setNombre(nombre);
+        this.setCorreo(correo);
+        this.setContrasenia(contrasenia);
     }
 
     /**
