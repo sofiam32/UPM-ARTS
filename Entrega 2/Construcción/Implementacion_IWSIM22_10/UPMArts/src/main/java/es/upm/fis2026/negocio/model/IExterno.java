@@ -5,23 +5,25 @@
 //  @ Project : UPM Arts
 //  @ File Name : IExterno.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 
 package es.upm.fis2026.negocio.model;
-import java.io.FileWriter;
 
-/** */
-public interface IExterno
-{
-    
-    /** */
-    public void grabar(FileWriter fw);
+public interface IExterno extends IUsuario {
 
-    /** */
-    public void cargar(FileWriter fw);
-    
-    /** */
-    public String mostarExterno();
+    String getNick();
+
+    String getNombre();
+
+    String getCorreo();
+
+    String getContrasenia();
+
+    String getDni();
+
+    String getTarjeta();
+
+    String mostrarExterno();
 }

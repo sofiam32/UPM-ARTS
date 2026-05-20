@@ -5,47 +5,69 @@
 //  @ Project : UPM Arts
 //  @ File Name : ListaExterno.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 package es.upm.fis2026.negocio.repositorio;
 
 
+import es.upm.fis2026.negocio.model.IAdministrador;
 import es.upm.fis2026.negocio.model.IEstudiante;
 import es.upm.fis2026.negocio.model.IExterno;
+import es.upm.fis2026.persistencia.CSVListaExternos;
+import es.upm.fis2026.persistencia.ICSVListaAdministradores;
 import es.upm.fis2026.persistencia.ICSVListaExternos;
 
+import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.ArrayList;
 import java.util.List;
 
-/** */
-public class ListaExterno implements IListaExterno
-{
-    /** */
+public class ListaExterno implements IListaExterno {
+
     private List<IExterno> externos;
-    /** */
+
     private ICSVListaExternos csvExternos;
-    
-    /** */
-    public void aniadirExterno(IExterno ex)
-    {
-    
-    }
-    
-    /** */
-    public void eliminarExterno(String id)
-    {
-    
-    }
-    
-    /** */
-    public void grabar(FileWriter fw)
-    {
-    
+
+    public ListaExterno(List<IExterno> externos, ICSVListaExternos csvExternos){
+        if(externos==null)
+            throw new NullPointerException("La lista de externos esta vacia");
+        this.externos = externos;
+
+        if(csvExternos==null)
+            throw new NullPointerException("El csvExternos esta vacio");
+        this.csvExternos = csvExternos;
     }
 
-    public IExterno cargar(FileWriter fw) {
-        return null;
+    public ListaExterno(ICSVListaExternos csvExternos){
+        if(csvExternos==null)
+            throw new NullPointerException("El csvExternos esta vacio");
+        this.csvExternos = csvExternos;
+        this.externos = new ArrayList<IExterno>();
+
     }
 
+    public void aniadirExterno(IExterno ex) {
+       if (ex != null) {
+           externos.add(ex);
+       } else {
+           System.out.println("El externo es nulo.");
+       }
+    }
+
+    public void grabar(FileWriter fw) {
+        csvExternos.grabar(externos, fw);
+    }
+
+    public void cargar(FileReader fr) { // ¿public IExterno cargar(BufferedReader br)?
+        externos = csvExternos.cargar(fr);
+    }
+
+    public String listaExternos() {
+        StringBuilder sb = new StringBuilder();
+        for (IExterno ex : externos) {
+            sb.append(ex.mostrarExterno()).append("\n");
+        }
+        return sb.toString();
+    }
 }

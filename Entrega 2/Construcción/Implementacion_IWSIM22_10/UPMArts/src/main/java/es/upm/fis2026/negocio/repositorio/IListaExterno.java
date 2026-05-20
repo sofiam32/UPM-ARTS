@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : IListaExterno.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 package es.upm.fis2026.negocio.repositorio;
@@ -13,20 +13,17 @@ package es.upm.fis2026.negocio.repositorio;
 
 import es.upm.fis2026.negocio.model.IExterno;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 
-/** */
-public interface IListaExterno
-{
-    /** */
-    public void aniadirExterno(IExterno ex);
-    
-    /** */
-    public void eliminarExterno(String id);
+public interface IListaExterno {
 
-    /** */
-    public void grabar(FileWriter fw);
+    void aniadirExterno(IExterno ex);
 
-    /** */
-    public IExterno cargar(FileWriter fw);
+    void grabar(FileWriter fw);
+
+    void cargar(FileReader fr);
+
+    String listaExternos();
+
 }

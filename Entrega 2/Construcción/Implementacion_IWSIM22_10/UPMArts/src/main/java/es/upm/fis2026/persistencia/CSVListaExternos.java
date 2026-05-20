@@ -5,29 +5,52 @@
 //  @ Project : UPM Arts
 //  @ File Name : CSVListaExternos.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 package es.upm.fis2026.persistencia;
 
 
+import es.upm.fis2026.negocio.model.Externo;
+import es.upm.fis2026.negocio.model.IAdministrador;
 import es.upm.fis2026.negocio.model.IExterno;
 
-import java.io.FileWriter;
+import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 
-/** */
-public class CSVListaExternos implements ICSVListaExternos
-{
-    /** */
-    public void grabar(List<IExterno> list, FileWriter fw)
-    {
-    
+public class CSVListaExternos implements ICSVListaExternos { // SOFÍA
+
+    private CSVExterno csvExterno;
+
+    public CSVListaExternos(CSVExterno csvExterno) {
+        if (csvExterno == null) {
+            throw new IllegalArgumentException("El csvExterno no puede ser null");
+        }
+        this.csvExterno = csvExterno;
     }
-    
-    /** */
-    public List<IExterno> cargar(FileWriter fw)
-    {
-    
+
+    public void grabar(List<IExterno> list, FileWriter fw) {
+        try (BufferedWriter bw = new BufferedWriter(fw)) {
+            for (IExterno externo : list)
+                csvExterno.grabar(externo,bw);
+        } catch (IOException e) {
+            throw new RuntimeException("Error al grabar la lista de externos", e);
+        }
+    }
+
+    public List<IExterno> cargar(FileReader fr) {
+        List<IExterno> lista = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(fr)) {
+            IExterno externo;
+            while ((externo = csvExterno.cargar(br)) != null) {
+                lista.add(externo);
+            }
+        }catch (IOException e) {
+            throw new RuntimeException("Error al cargar la lista de externos", e);
+        }
+
+        return lista;
     }
 }

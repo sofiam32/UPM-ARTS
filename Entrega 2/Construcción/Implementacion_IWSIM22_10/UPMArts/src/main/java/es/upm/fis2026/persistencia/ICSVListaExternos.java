@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVListaExternos.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 package es.upm.fis2026.persistencia;
@@ -13,15 +13,12 @@ package es.upm.fis2026.persistencia;
 
 import es.upm.fis2026.negocio.model.IExterno;
 
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
-/** */
-public interface ICSVListaExternos
-{
-    /** */
-    public void grabar(List<IExterno> list, FileWriter fw);
-    
-    /** */
-    public List<IExterno> cargar(FileWriter fw);
+public interface ICSVListaExternos {
+    void grabar(List<IExterno> list, FileWriter fw);
+
+    List<IExterno> cargar(FileReader fr);
 }

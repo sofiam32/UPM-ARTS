@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : GUIExterno.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 package es.upm.fis2026.presentacion;
@@ -13,24 +13,12 @@ package es.upm.fis2026.presentacion;
 
 import es.upm.fis2026.negocio.model.IExterno;
 
-/** */
-public class GUIExterno
-{
-    /** */
-    public void mostrarExterno(IExterno e)
-    {
-    
-    }
-    
-    /** */
-    public String crearExterno()
-    {
-    
-    }
-    
-    /** */
-    public String borrarExterno()
-    {
-    
+
+public class GUIExterno {
+
+    public void mostrarExterno(IExterno externo) {
+        if (externo != null) {
+            System.out.println(externo.mostrarExterno());
+        }
     }
 }
