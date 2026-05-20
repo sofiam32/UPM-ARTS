@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : GUIListaExterno.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : Yifei Zheng
 //
 //
 package es.upm.fis2026.presentacion;
@@ -13,12 +13,9 @@ package es.upm.fis2026.presentacion;
 
 import es.upm.fis2026.negocio.repositorio.IListaExterno;
 
-/** */
-public class GUIListaExterno
-{
-    /** */
-    public void listaExternos(IListaExterno e)
-    {
-    
+public class GUIListaExterno {
+
+    public void listaExternos(IListaExterno e) {
+        System.out.println(e.listaExternos());
     }
 }
