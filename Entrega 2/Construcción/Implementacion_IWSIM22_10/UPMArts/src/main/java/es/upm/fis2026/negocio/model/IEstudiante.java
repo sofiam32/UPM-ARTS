@@ -5,35 +5,26 @@
 //  @ Project : UPM Arts
 //  @ File Name : IEstudiante.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : JiLing Li
 //
 //
 
 package es.upm.fis2026.negocio.model;
 
+public interface IEstudiante {
+    void setNumMatricula(String num);
 
-import java.io.FileWriter;
+    String getNumMatricula();
 
-/** */
-public interface IEstudiante
-{
-    /** */
-    
-    /** */
-    public void setNumMatricula(String num);
-    
-    /** */
-    public String getNumMatricula();
-    
-    /** */
-    public double calcularDescuento();
-    
-    /** */
-    public void grabar(FileWriter fw);
-    
-    /** */
-    public void cargar(FileWriter fw);
-    
-    /** */
-    public String mostrarEstudiante();
+    double calcularDescuento();
+
+    String mostrar();
+
+    // Métodos heredados lógicamente de Miembro_UPM o Usuario para que el CSV pueda acceder a ellos
+    String getNick();
+    String getNombre();
+    String getCorreo();
+    String getContrasenia();
+    String getDni();
+    String getTarjeta();
 }

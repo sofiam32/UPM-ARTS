@@ -5,20 +5,19 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVEstudiante.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : JiLing Li
 //
 //
 package es.upm.fis2026.persistencia;
 
 
-import java.io.FileWriter;
+import es.upm.fis2026.negocio.model.IEstudiante;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 
 /** */
-public interface ICSVEstudiante
-{
-    /** */
-    public void grabar(FileWriter fw);
-    
-    /** */
-    public void cargar(FileWriter fw);
+public interface ICSVEstudiante {
+    public void grabar(IEstudiante estudiante, BufferedWriter bw);
+    public IEstudiante cargar(BufferedReader br);
 }

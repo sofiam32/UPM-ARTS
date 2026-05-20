@@ -5,38 +5,30 @@
 //  @ Project : UPM Arts
 //  @ File Name : IListaEstudiante.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : JiLing Li
 //
 //
 package es.upm.fis2026.negocio.repositorio;
 
 
 import es.upm.fis2026.negocio.model.IEstudiante;
-import es.upm.fis2026.persistencia.ICSVListaEstudiante;
 
+import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.List;
 
-/** */
-public interface IListaEstudiante
-{
-    
-    /** */
-    public void aniadirEstudiante(IEstudiante est);
-    
-    /** */
-    public void eliminarEstudiante(String num);
-    
-    /** */
-    public IEstudiante getEstudiante(String num);
-    
-    /** */
-    public String mostrarEstudiantes();
-    
-    /** */
-    public void grabar(FileWriter fw);
-    
-    /** */
-    public void cargar(FileWriter fw);
+public interface IListaEstudiante {
+
+    void aniadirEstudiante(IEstudiante est);
+
+    IEstudiante getEstudiante(String num);
+
+    String mostrarEstudiantes();
+
+    void grabar(FileWriter fw);
+
+    void cargar(FileReader fr);
+    List<IEstudiante> getEstudiantes();
 
 
 }
