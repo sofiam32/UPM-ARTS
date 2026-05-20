@@ -32,11 +32,12 @@ public class Sistema {
     private GUIParticipante guiParticipante;
     public GUIListaExterno guiExternos;
     private GUIExterno guiExterno;
-
+    private GUISistema guiSistema;
     private Scanner sc;
 
     public void start() {
-
+        guiSistema = new GUISistema();
+        guiSistema.runCommands();
     }
     
     /** */
