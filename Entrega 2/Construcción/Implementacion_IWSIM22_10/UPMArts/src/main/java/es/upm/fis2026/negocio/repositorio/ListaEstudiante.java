@@ -33,6 +33,11 @@ public class ListaEstudiante implements IListaEstudiante {
         this.csvListaEstudiante = csvListaEstudiante;
     }
 
+    public ListaEstudiante() {
+        this.estudiantes = new ArrayList<>();
+        this.csvListaEstudiante = new CSVListaEstudiante();
+    }
+
     public ListaEstudiante(List<IEstudiante> estudiantes, ICSVListaEstudiante csvListaEstudiante) {
         if(csvListaEstudiante==null)
             throw new RuntimeException("El CSVListaEstudiante esta vacia");
@@ -57,7 +62,7 @@ public class ListaEstudiante implements IListaEstudiante {
                 return e;
             }
         }
-        return null;
+        throw new RuntimeException("No existe el estudiante con ese correo");
     }
 
     @Override

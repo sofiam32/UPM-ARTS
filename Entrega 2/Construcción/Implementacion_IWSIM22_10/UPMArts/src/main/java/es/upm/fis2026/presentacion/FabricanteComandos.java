@@ -1,27 +1,26 @@
 package es.upm.fis2026.presentacion;
 
 public class FabricanteComandos implements FabricanteComandosParametrizada{
+
+    @Override
     public ICommand getComando (CommandNames tipo) {
-        ICommand comando;
         switch (tipo) {
             case LOGIN:
-                comando = new ComandoLogin();
-                break;
-            case LOGOUT:
-                comando = new ComandoLogout();
-                break;
-            case CREATE_USER:
-                comando = new ComandoCreateUser();
-                break;
-            case CREATE_PLAN:
-                comando = new ComandoCreatePlan();
-                break;
-            case EXIT:
-                comando = new ComandoExit();
-                break;
+                return new ComandoLogin(); // Crea y devuelve el objeto responsable del Login.
+            case CREATE_ADMIN:
+                return new ComandoAddAdministrador(); // Crea y devuelve el objeto responsable de añadir Admin.
+            case CREATE_INSTRUCTOR:
+                return new ComandoAddInstructor();
+            case CREATE_PERSONAL:
+                return new ComandoAddPersonal();
+            case CREATE_EXTERNO:
+                return new ComandoAddExterno();
+            case CREATE_ESTUDIANTE:
+                return new ComandoAddEstudiante();
+            case HELP:
+                return new ComandoHelp();
             default:
-                comando = null;
+                return null; // Si por algún motivo no coincide, devuelve null.
         }
-        return comando;
     }
 }

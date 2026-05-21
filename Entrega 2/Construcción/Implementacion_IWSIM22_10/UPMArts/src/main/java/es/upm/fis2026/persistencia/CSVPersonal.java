@@ -69,7 +69,7 @@ public class CSVPersonal implements ICSVPersonal
             String contrasenia = parametrosPersonal[3];
             String tarjeta = parametrosPersonal[4];
             String dni = parametrosPersonal[5];
-            Date antiguedad = new Date(parametrosPersonal[6]);
+            String antiguedad = parametrosPersonal[6];
 
             return new Personal(nick, nombre, correo, contrasenia, tarjeta, dni, antiguedad);
         } catch (Exception e) {

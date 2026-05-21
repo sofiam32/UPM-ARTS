@@ -29,6 +29,10 @@ public class CSVListaAdministradores implements ICSVListaAdministradores
         this.csvAdministrador = csvAdministrador;
     }
 
+    public CSVListaAdministradores() {
+        this.csvAdministrador = new CSVAdministrador();
+    }
+
     /** */
     public void grabar(List<IAdministrador> list, FileWriter fw)
     {

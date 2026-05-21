@@ -34,8 +34,6 @@ public interface IListaAdministradores
 
     public void aniadirAdministrador(IAdministrador administrador);
 
-    public void eliminarAdministrador(String correo);
-
     public String listaAdministradores();
 
     public IAdministrador getAdministrador(String correo);

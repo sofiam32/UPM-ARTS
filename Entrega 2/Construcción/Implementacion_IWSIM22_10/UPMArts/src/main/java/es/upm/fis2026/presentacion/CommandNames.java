@@ -19,7 +19,7 @@ public enum CommandNames {
 
     public static CommandNames fromValue(String value) {
         for (CommandNames command : CommandNames.values()) {
-            if (command.getComando().equals(value)) {
+            if (command.getComando().equalsIgnoreCase(value)) {
                 return command;
             }
         }

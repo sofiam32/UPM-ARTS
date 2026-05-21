@@ -22,11 +22,14 @@ public class CSVListaInstructores implements ICSVListaInstructores {
 
     private CSVInstructor csvInstructor;
 
-    public CSVListaInstructores(CSVInstructor csvInstructor)
-    {
+    public CSVListaInstructores(CSVInstructor csvInstructor) {
         if (csvInstructor == null)
             throw new IllegalArgumentException("El csvInstructor no puede ser null");
         this.csvInstructor = csvInstructor;
+    }
+
+    public CSVListaInstructores() {
+        this.csvInstructor = new CSVInstructor();
     }
 
     public void grabar(List<IInstructor> list, FileWriter fw)

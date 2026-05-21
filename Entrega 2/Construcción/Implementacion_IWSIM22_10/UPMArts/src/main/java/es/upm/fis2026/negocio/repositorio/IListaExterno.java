@@ -15,6 +15,7 @@ import es.upm.fis2026.negocio.model.IExterno;
 
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.List;
 
 public interface IListaExterno {
 
@@ -25,5 +26,9 @@ public interface IListaExterno {
     void cargar(FileReader fr);
 
     String listaExternos();
+
+    List<IExterno> getExternos();
+
+    IExterno getExterno(String correo);
 
 }

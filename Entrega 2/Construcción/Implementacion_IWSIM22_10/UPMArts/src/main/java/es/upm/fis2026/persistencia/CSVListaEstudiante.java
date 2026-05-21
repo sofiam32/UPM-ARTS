@@ -27,6 +27,12 @@ public class CSVListaEstudiante implements ICSVListaEstudiante {
         this.csvEstudiante = csvEstudiante;
     }
 
+    public CSVListaEstudiante() {
+        this.csvEstudiante = new CSVEstudiante();
+    }
+
+
+
     public void grabarFichero(List<IEstudiante> list, FileWriter fw) {
         try (BufferedWriter bw = new BufferedWriter(fw)) {
             for (IEstudiante est : list) {

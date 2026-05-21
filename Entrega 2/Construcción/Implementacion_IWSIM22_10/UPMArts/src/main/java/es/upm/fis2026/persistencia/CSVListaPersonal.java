@@ -24,6 +24,12 @@ public class CSVListaPersonal implements ICSVListaPersonal
 
     private CSVPersonal csvPersonal;
 
+    public CSVListaPersonal() {
+        this.csvPersonal = new CSVPersonal();
+    }
+
+
+
     /** */
     public void grabar(List<IPersonal> list, FileWriter fw)
     {

@@ -10,74 +10,179 @@ package es.upm.fis2026.sistema;//
 //
 
 
+import es.upm.fis2026.negocio.UserManagerFactory;
+import es.upm.fis2026.negocio.model.*;
 import es.upm.fis2026.negocio.repositorio.*;
 import es.upm.fis2026.presentacion.*;
 
-import java.util.Scanner;
+import java.io.FileWriter;
 
 public class Sistema {
-    private IListaAdministradores controllerAdministrador;
-    private IListaInstructor controllerInstructor;
-    private IListaEstudiante controllerEstudiante;
-    private IListaPersonal controllerPersonal;
-    private IListaExterno controllerExterno;
-    private GUIListaInstructores guiInstructores;
-    private GUIInstructor guiInstructor;
-    private GUIListaAdministradores guiAdministradores;
-    private GUIAdministrador guiAdministrador;
-    private GUIListaPersonal guiListaPersonal;
-    private GUIPersonal guiPersonal;
-    private GUIEstudiante guiEstudiante;
-    private GUIListaEstudiantes guiEstudiantes;
-    private GUIParticipante guiParticipante;
-    public GUIListaExterno guiExternos;
-    private GUIExterno guiExterno;
-    private GUISistema guiSistema;
-    private Scanner sc;
+    private final IListaAdministradores controllerAdministrador;
+    private final IListaInstructor controllerInstructor;
+    private final IListaEstudiante controllerEstudiante;
+    private final IListaPersonal controllerPersonal;
+    private final IListaExterno controllerExterno;
+    private final GUIInstructor guiInstructor;
+    private final GUIAdministrador guiAdministrador;
+    private final GUIPersonal guiPersonal;
+    private final GUIEstudiante guiEstudiante;
+    private final GUIExterno guiExterno;
+    private final UserManagerFactory userManagerFactory;
+
+    public Sistema(){
+        this.controllerAdministrador = new ListaAdministradores();
+        this.controllerPersonal = new ListaPersonal();
+        this.controllerInstructor = new ListaInstructor();
+        this.controllerEstudiante = new ListaEstudiante();
+        this.controllerExterno = new ListaExterno();
+        this.guiInstructor = new GUIInstructor();
+        this.guiAdministrador = new GUIAdministrador();
+        this.guiPersonal = new GUIPersonal();
+        this.guiExterno = new GUIExterno();
+        this.guiEstudiante = new GUIEstudiante();
+        this.userManagerFactory = new UserManagerFactory();
+    }
 
     public void start() {
-        guiSistema = new GUISistema();
+        GUISistema guiSistema = new GUISistema(this);
         guiSistema.runCommands();
     }
-    
-    /** */
-    public boolean darAltaInstructor() {
 
+    public boolean darAltaInstructor(String parametros) {
+        try {
+            IInstructor nuevoInstructor = (IInstructor) userManagerFactory.creadorUsuario("Instructor", parametros);
+
+            controllerInstructor.aniadirInstructor(nuevoInstructor);
+            controllerInstructor.grabar(new FileWriter("Instructor"));
+            guiInstructor.mostrarInformacion(nuevoInstructor);
+
+            return true;
+
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Faltan datos en la cadena. Se esperaban 6 campos separados por coma.");
+            return false;
+        } catch (Exception e) {
+            System.out.println("Error interno al crear el instructor: " + e.getMessage());
+            return false;
+        }
     }
 
-    
-    /** */
-    public boolean altaParticipante() {
-    
-    }
-    
 
-    public boolean autenticacionSistema() {
-    
+    public boolean logging(String parametros) {
+        if (parametros == null || parametros.trim().isEmpty()) {
+            System.out.println("Error: Debes introducir correo y contraseña. Formato esperado: login correo,contrasenia");
+            return false;
+        }
+
+        // 2. Parseamos la cadena
+        String[] partes = parametros.split(",");
+        if (partes.length != 2) {
+            System.out.println("Error: Formato incorrecto. Has introducido " + partes.length + " campos y se esperan 2. Formato: login correo,contrasenia");
+            return false;
+        }
+
+        String correo = partes[0].trim();
+        String contrasenia = partes[1].trim();
+
+        if (correo.endsWith("@alumnos.upm.es")) {
+            IEstudiante e = controllerEstudiante.getEstudiante(correo);
+            return e.getContrasenia().equals(contrasenia);
+
+        } else if (correo.endsWith("@upm.es")) {
+            IPersonal p = controllerPersonal.getPersonal(correo);
+            return p.getContrasenia().equals(contrasenia);
+
+        } else if (correo.endsWith("@instructor.es")) {
+           IInstructor i =  controllerInstructor.getInstructor(correo);
+           return i.getContrasenia().equals(contrasenia);
+
+        } else if(correo.endsWith("@administrador.es")){
+            IAdministrador a = controllerAdministrador.getAdministrador(correo);
+            return a.getContrasenia().equals(contrasenia);
+
+        } else {
+           IExterno ex = controllerExterno.getExterno(correo);
+           return ex.getContrasenia().equals(contrasenia);
+        }
     }
 
-    public boolean altaPersonal() {
-    
+    public boolean altaPersonal(String parametros) {
+        try {
+            IPersonal nuevoPersonal = (IPersonal) userManagerFactory.creadorUsuario("Personal", parametros);
+
+            controllerPersonal.aniadirPersonal(nuevoPersonal);
+            controllerPersonal.grabar(new FileWriter("Personal"));
+            guiPersonal.mostrarpersonal(nuevoPersonal);
+
+            return true;
+
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Faltan datos en la cadena. Se esperaban 7 campos separados por coma.");
+            return false;
+        } catch (Exception e) {
+            System.out.println("Error interno al crear el personal: " + e.getMessage());
+            return false;
+        }
     }
-    
-    /** */
-    public boolean altaExterno() {
-    
+
+    public boolean altaExterno(String parametros) {
+        try {
+            IExterno nuevoExterno = (IExterno) userManagerFactory.creadorUsuario("Externo", parametros);
+
+            controllerExterno.aniadirExterno(nuevoExterno);
+            controllerExterno.grabar(new FileWriter("Externo"));
+            guiExterno.mostrarExterno(nuevoExterno);
+
+            return true;
+
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Faltan datos en la cadena. Se esperaban 6 campos separados por coma.");
+            return false;
+        } catch (Exception e) {
+            System.out.println("Error interno al crear el administrador: " + e.getMessage());
+            return false;
+        }
     }
-    
-    /** */
-    public boolean altaMiembro(){
-    
+
+
+    public boolean altaAdministrador(String parametros) {
+        try {
+            IAdministrador nuevoAdministrador = (IAdministrador) userManagerFactory.creadorUsuario("Administrador", parametros);
+
+            controllerAdministrador.aniadirAdministrador(nuevoAdministrador);
+            controllerAdministrador.grabar(new FileWriter("Administrador"));
+            guiAdministrador.mostrarInformacion(nuevoAdministrador);
+
+            return true;
+
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Faltan datos en la cadena. Se esperaban 5 campos separados por coma.");
+            return false;
+        } catch (Exception e) {
+            System.out.println("Error interno al crear el administrador: " + e.getMessage());
+            return false;
+        }
     }
-    
-    /** */
-    public boolean altaUsuario(){
-    
-    }
-    
-    /** */
-    public boolean asignacionDatos(){
-    
+
+
+    public boolean altaEstudiante(String parametros) {
+        try {
+            IEstudiante nuevoEstudiante = (IEstudiante) userManagerFactory.creadorUsuario("Estudiante", parametros);
+
+            controllerEstudiante.aniadirEstudiante(nuevoEstudiante);
+            controllerEstudiante.grabar(new FileWriter("Estudiante"));
+            guiEstudiante.mostrarEstudiante(nuevoEstudiante);
+
+            return true;
+
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Faltan datos en la cadena. Se esperaban 7 campos separados por coma.");
+            return false;
+        } catch (Exception e) {
+            System.out.println("Error interno al crear el estudiante: " + e.getMessage());
+            return false;
+        }
     }
 
 

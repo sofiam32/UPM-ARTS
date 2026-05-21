@@ -30,6 +30,10 @@ public class CSVListaExternos implements ICSVListaExternos {
         this.csvExterno = csvExterno;
     }
 
+    public CSVListaExternos() {
+        this.csvExterno = new CSVExterno();
+    }
+
     public void grabar(List<IExterno> list, FileWriter fw) {
         try (BufferedWriter bw = new BufferedWriter(fw)) {
             for (IExterno externo : list)

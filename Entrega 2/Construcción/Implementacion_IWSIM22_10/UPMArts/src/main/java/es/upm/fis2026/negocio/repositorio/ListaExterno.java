@@ -10,12 +10,9 @@
 //
 package es.upm.fis2026.negocio.repositorio;
 
-
-import es.upm.fis2026.negocio.model.IAdministrador;
-import es.upm.fis2026.negocio.model.IEstudiante;
 import es.upm.fis2026.negocio.model.IExterno;
+import es.upm.fis2026.persistencia.CSVEstudiante;
 import es.upm.fis2026.persistencia.CSVListaExternos;
-import es.upm.fis2026.persistencia.ICSVListaAdministradores;
 import es.upm.fis2026.persistencia.ICSVListaExternos;
 
 import java.io.FileReader;
@@ -28,6 +25,10 @@ public class ListaExterno implements IListaExterno {
     private List<IExterno> externos;
 
     private ICSVListaExternos csvExternos;
+
+    public List<IExterno> getExternos() {
+        return externos;
+    }
 
     public ListaExterno(List<IExterno> externos, ICSVListaExternos csvExternos){
         if(externos==null)
@@ -43,6 +44,12 @@ public class ListaExterno implements IListaExterno {
         if(csvExternos==null)
             throw new NullPointerException("El csvExternos esta vacio");
         this.csvExternos = csvExternos;
+        this.externos = new ArrayList<IExterno>();
+
+    }
+
+    public ListaExterno(){
+        this.csvExternos = new CSVListaExternos();
         this.externos = new ArrayList<IExterno>();
 
     }
@@ -69,4 +76,20 @@ public class ListaExterno implements IListaExterno {
         }
         return sb.toString();
     }
+
+    public IExterno getExterno(String correo) {
+        if (correo == null)
+            throw new IllegalArgumentException("El correo no puede ser null");
+
+        if (this.externos == null)
+            throw new IllegalStateException("La lista de externos no ha sido inicializada");
+
+        for (IExterno externo : this.externos)
+            if (externo.getCorreo().equals(correo))
+                return externo;
+
+        throw new IllegalArgumentException("No existe ningún externo con el correo: " + correo);
+    }
+
+
 }

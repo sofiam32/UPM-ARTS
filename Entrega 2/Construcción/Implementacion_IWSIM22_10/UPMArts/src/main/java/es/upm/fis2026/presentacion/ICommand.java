@@ -1,7 +1,9 @@
 package es.upm.fis2026.presentacion;
 
+import es.upm.fis2026.sistema.Sistema;
+
 public interface ICommand {
 
-    public void ejecutar();
+    String ejecutar(String parametros, Sistema sistema);
 
 }

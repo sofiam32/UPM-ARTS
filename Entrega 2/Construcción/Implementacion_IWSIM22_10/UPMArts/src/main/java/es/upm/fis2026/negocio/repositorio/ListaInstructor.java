@@ -12,6 +12,7 @@ package es.upm.fis2026.negocio.repositorio;
 
 
 import es.upm.fis2026.negocio.model.IInstructor;
+import es.upm.fis2026.persistencia.CSVListaInstructores;
 import es.upm.fis2026.persistencia.ICSVListaInstructores;
 
 import java.io.FileReader;
@@ -42,6 +43,11 @@ public class ListaInstructor implements IListaInstructor {
             throw new NullPointerException("El csvInstructores no puede ser null");
         this.csvInstructores = csvInstructores;
         this.instructores = new ArrayList<>();
+    }
+
+    public ListaInstructor() {
+        this.instructores = new ArrayList<>();
+        this.csvInstructores = new CSVListaInstructores();
     }
 
     public List<IInstructor> getInstructores()

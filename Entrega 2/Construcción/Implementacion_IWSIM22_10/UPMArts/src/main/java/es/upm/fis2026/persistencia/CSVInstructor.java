@@ -20,6 +20,7 @@ import java.io.IOException;
 
 /** */
 public class CSVInstructor implements ICSVInstructor {
+
     /** */
     private static final String SEPARADOR = ";";
 

@@ -111,7 +111,9 @@ public abstract class Usuario implements IUsuario {
             throw new IllegalArgumentException("El correo no puede ser null");
         if (correo.isBlank())
             throw new IllegalArgumentException("El correo no puede estar vacío");
+
         if (!correo.contains("@"))
+
             throw new IllegalArgumentException("El correo no tiene un formato válido");
 
         this.correo = correo;

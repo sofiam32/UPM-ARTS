@@ -15,13 +15,11 @@ import es.upm.fis2026.negocio.model.IPersonal;
 
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.List;
 
 /** */
-public interface IListaPersonal
-{
-    
-    /** */
-    public IPersonal getPersonal(String nick);
+public interface IListaPersonal {
+    public IPersonal getPersonal(String correo);
     
     /** */
     public void aniadirPersonal(IPersonal per);
@@ -34,4 +32,6 @@ public interface IListaPersonal
     
     /** */
     public String mostrarPersonal();
+
+    List<IPersonal> getListaPersonal();
 }

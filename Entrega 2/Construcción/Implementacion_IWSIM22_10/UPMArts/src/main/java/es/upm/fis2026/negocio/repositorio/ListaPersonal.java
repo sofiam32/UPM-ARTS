@@ -13,22 +13,29 @@ package es.upm.fis2026.negocio.repositorio;
 
 import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.negocio.model.IPersonal;
+import es.upm.fis2026.persistencia.CSVListaPersonal;
 import es.upm.fis2026.persistencia.ICSVListaPersonal;
 
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.util.ArrayList;
 import java.util.List;
 
 /** */
-public class ListaPersonal implements IListaPersonal
-{
-    /** */
+public class ListaPersonal implements IListaPersonal {
     private List<IPersonal> listaPersonal;
     private ICSVListaPersonal csvListaPersonal;
 
-    /** */
-    public IPersonal getPersonal(String correo)
-    {
+    public ListaPersonal(){
+        this.listaPersonal = new ArrayList<IPersonal>();
+        this.csvListaPersonal = new CSVListaPersonal();
+    }
+
+    public List<IPersonal> getListaPersonal() {
+        return listaPersonal;
+    }
+
+    public IPersonal getPersonal(String correo) {
         if (correo == null)
             throw new IllegalArgumentException("El correo no puede ser null");
 

@@ -12,6 +12,7 @@ package es.upm.fis2026.negocio.repositorio;
 
 
 import es.upm.fis2026.negocio.model.IAdministrador;
+import es.upm.fis2026.persistencia.CSVListaAdministradores;
 import es.upm.fis2026.persistencia.ICSVListaAdministradores;
 
 import java.io.FileReader;
@@ -41,6 +42,12 @@ public class ListaAdministradores implements IListaAdministradores
         if(csvAdministradores==null)
             throw new NullPointerException("El csvAdministradores esta vacio");
         this.csvAdministradores=csvAdministradores;
+        this.administradores=new ArrayList<IAdministrador>();
+
+    }
+
+    public ListaAdministradores(){
+        this.csvAdministradores= new CSVListaAdministradores();
         this.administradores=new ArrayList<IAdministrador>();
 
     }
