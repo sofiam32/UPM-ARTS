@@ -13,10 +13,24 @@ package es.upm.fis2026.presentacion;
 
 import es.upm.fis2026.negocio.model.IInstructor;
 
+/**
+ * Clase de la capa de presentación para la interfaz de usuario del instructor.
+ * Gestiona la visualización de información relacionada con los instructores.
+ */
 public class GUIInstructor {
+
+    /**
+     * Muestra por consola la información completa de un instructor.
+     *
+     * @param i Instructor cuya información se va a mostrar
+     * @throws NullPointerException si el instructor es null
+     */
     public void mostrarInformacion(IInstructor i) {
+        // Validación: el instructor no puede ser null
         if(i == null)
             throw new NullPointerException("Instructor no encontrado.");
+
+        // Imprime la información del instructor en la consola
         System.out.println(i.mostrar());
     }
 }

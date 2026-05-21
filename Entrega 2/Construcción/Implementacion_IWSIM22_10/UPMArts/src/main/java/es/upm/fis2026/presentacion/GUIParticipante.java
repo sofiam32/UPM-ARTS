@@ -10,18 +10,25 @@
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.model.IParticipante;
 
-/** */
-public class GUIParticipante
-{
-    /** */
-    public void mostrarParticipante(IParticipante p)
-    {
+/**
+ * Clase de la capa de presentación para la interfaz de usuario del participante.
+ * Gestiona la visualización de información relacionada con los participantes.
+ */
+public class GUIParticipante {
+    /**
+     * Muestra por consola la información completa de un participante.
+     *
+     * @param p Participante cuya información se va a mostrar
+     * @throws NullPointerException si el participante es null
+     */
+    public void mostrarParticipante(IParticipante p) {
+        // Validación: el participante no puede ser null
         if(p == null)
             throw new NullPointerException("No existe el Participante");
 
+        // Imprime la información del participante en la consola
         System.out.println(p.mostrar());
     }
 }

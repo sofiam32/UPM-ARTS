@@ -10,7 +10,6 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.Estudiante;
 import es.upm.fis2026.negocio.model.IEstudiante;
 
@@ -18,13 +17,27 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
-/** */
+/**
+ * Implementación concreta de la interfaz ICSVEstudiante.
+ * Gestiona la persistencia en formato CSV de un estudiante individual.
+ */
 public class CSVEstudiante implements ICSVEstudiante {
+
+    /** Separador utilizado en el archivo CSV (punto y coma) */
     private static final String SEPARADOR = ";";
 
+    /**
+     * Guarda un estudiante en un archivo CSV.
+     * Formato de la línea: nick;nombre;correo;contrasenia;dni;tarjeta;numMatricula
+     *
+     * @param estudiante Estudiante a guardar
+     * @param bw BufferedWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
     @Override
     public void grabar(IEstudiante estudiante, BufferedWriter bw) {
         try {
+            // Construye la línea CSV con los datos del estudiante
             String linea = estudiante.getNick() + SEPARADOR
                     + estudiante.getNombre() + SEPARADOR
                     + estudiante.getCorreo() + SEPARADOR
@@ -33,6 +46,7 @@ public class CSVEstudiante implements ICSVEstudiante {
                     + estudiante.getTarjeta() + SEPARADOR
                     + estudiante.getNumMatricula();
 
+            // Escribe la línea en el archivo
             bw.write(linea);
             bw.newLine();
 
@@ -41,21 +55,34 @@ public class CSVEstudiante implements ICSVEstudiante {
         }
     }
 
+    /**
+     * Carga un estudiante desde un archivo CSV.
+     * Lee una línea y la convierte en un objeto Estudiante.
+     *
+     * @param br BufferedReader para leer el archivo
+     * @return Estudiante cargado, o null si la línea está vacía
+     * @throws RuntimeException si el formato CSV es incorrecto o hay error de E/S
+     */
     @Override
     public IEstudiante cargar(BufferedReader br) {
         try {
+            // Lee una línea del archivo
             String linea = br.readLine();
 
+            // Si la línea está vacía, no hay más datos
             if (linea == null || linea.isBlank()) {
                 return null; // Fin de fichero
             }
 
+            // Divide la línea en campos usando el separador
             String[] campos = linea.split(SEPARADOR);
 
+            // Verifica que el número de campos sea correcto (7 campos)
             if (campos.length != 7) {
                 throw new RuntimeException("Formato CSV incorrecto para Estudiante.");
             }
 
+            // Extrae cada campo
             String nick = campos[0];
             String nombre = campos[1];
             String correo = campos[2];
@@ -64,6 +91,7 @@ public class CSVEstudiante implements ICSVEstudiante {
             String tarjeta = campos[5];
             String numMatricula = campos[6];
 
+            // Crea y devuelve el objeto Estudiante
             return new Estudiante(nick, nombre, correo, contrasenia, dni, tarjeta, numMatricula);
 
         } catch (IOException e) {

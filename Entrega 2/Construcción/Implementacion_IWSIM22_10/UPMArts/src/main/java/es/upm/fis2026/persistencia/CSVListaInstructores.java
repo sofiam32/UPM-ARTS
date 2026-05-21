@@ -10,31 +10,53 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IInstructor;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** */
+/**
+ * Implementación concreta de la interfaz ICSVListaInstructores.
+ * Gestiona la persistencia en formato CSV de una lista completa de instructores.
+ */
 public class CSVListaInstructores implements ICSVListaInstructores {
 
+    /** Componente para la persistencia de un instructor individual */
     private CSVInstructor csvInstructor;
 
+    /**
+     * Constructor que recibe un gestor CSV de instructor individual.
+     *
+     * @param csvInstructor Gestor CSV para instructor individual
+     * @throws IllegalArgumentException si el gestor es null
+     */
     public CSVListaInstructores(CSVInstructor csvInstructor) {
         if (csvInstructor == null)
             throw new IllegalArgumentException("El csvInstructor no puede ser null");
         this.csvInstructor = csvInstructor;
     }
 
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV de instructor individual por defecto.
+     */
     public CSVListaInstructores() {
         this.csvInstructor = new CSVInstructor();
     }
 
-    public void grabar(List<IInstructor> list, FileWriter fw)
-    {
+    /**
+     * Guarda una lista de instructores en un archivo CSV.
+     * Escribe cada instructor línea por línea usando el CSVInstructor.
+     *
+     * @param list Lista de instructores a guardar
+     * @param fw FileWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
+    public void grabar(List<IInstructor> list, FileWriter fw) {
+        // Usa try-with-resources para asegurar el cierre del BufferedWriter
         try (BufferedWriter bw = new BufferedWriter(fw)) {
+            // Itera sobre cada instructor y lo escribe en el archivo
             for (IInstructor instructor : list)
                 csvInstructor.grabar(instructor, bw);
         } catch (IOException e) {
@@ -42,11 +64,21 @@ public class CSVListaInstructores implements ICSVListaInstructores {
         }
     }
 
-    public List<IInstructor> cargar(FileReader fr)
-    {
+    /**
+     * Carga una lista de instructores desde un archivo CSV.
+     * Lee línea por línea usando el CSVInstructor hasta el final del archivo.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de instructores cargada desde el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
+    public List<IInstructor> cargar(FileReader fr) {
         List<IInstructor> lista = new ArrayList<>();
+
+        // Usa try-with-resources para asegurar el cierre del BufferedReader
         try (BufferedReader br = new BufferedReader(fr)) {
             IInstructor instructor;
+            // Lee instructores mientras haya datos disponibles
             while ((instructor = csvInstructor.cargar(br)) != null)
                 lista.add(instructor);
         } catch (IOException e) {

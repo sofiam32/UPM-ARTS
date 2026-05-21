@@ -11,16 +11,32 @@
 
 package es.upm.fis2026.negocio.model;
 
+/**
+ * Interfaz que define el contrato para los administradores del sistema.
+ * Extiende la interfaz IUsuario, heredando sus métodos base.
+ */
+public interface IAdministrador extends IUsuario {
 
+    /**
+     * Establece el teléfono corporativo del administrador.
+     *
+     * @param t Número de teléfono corporativo
+     * @throws IllegalArgumentException si el teléfono no cumple el formato requerido
+     */
+    void setTelefonoCoorporativo(String t);
 
-public interface IAdministrador extends IUsuario
-{
+    /**
+     * Obtiene el teléfono corporativo del administrador.
+     *
+     * @return Número de teléfono corporativo como String
+     */
+    String getTelefonoCoorporativo();
 
-     void setTelefonoCoorporativo(String t);
-    
-
-     String getTelefonoCoorporativo();
-
-
-     String mostrar();
+    /**
+     * Devuelve una representación en texto del administrador.
+     * Incluye la información del usuario base más el teléfono corporativo.
+     *
+     * @return Cadena con todos los datos del administrador
+     */
+    String mostrar();
 }

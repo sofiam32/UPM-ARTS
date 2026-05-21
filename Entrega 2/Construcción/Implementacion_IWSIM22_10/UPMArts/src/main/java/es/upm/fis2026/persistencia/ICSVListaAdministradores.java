@@ -10,19 +10,31 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IAdministrador;
 
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
-/** */
-public interface ICSVListaAdministradores
-{
-    /** */
-     void grabar(List<IAdministrador> list, FileWriter fw);
-    
-    /** */
-     List<IAdministrador> cargar(FileReader fr);
+/**
+ * Interfaz para la persistencia CSV de una lista de administradores.
+ * Define las operaciones básicas de grabación y carga de una lista completa
+ * de administradores en formato CSV.
+ */
+public interface ICSVListaAdministradores {
+    /**
+     * Guarda una lista de administradores en un archivo CSV.
+     *
+     * @param list Lista de administradores a guardar
+     * @param fw FileWriter para escribir en el archivo
+     */
+    void grabar(List<IAdministrador> list, FileWriter fw);
+
+    /**
+     * Carga una lista de administradores desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de administradores cargada desde el archivo
+     */
+    List<IAdministrador> cargar(FileReader fr);
 }

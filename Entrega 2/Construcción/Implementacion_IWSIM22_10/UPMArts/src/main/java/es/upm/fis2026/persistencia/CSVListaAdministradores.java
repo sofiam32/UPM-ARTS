@@ -11,17 +11,26 @@
 
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IAdministrador;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** */
+/**
+ * Implementación concreta de la interfaz ICSVListaAdministradores.
+ * Gestiona la persistencia en formato CSV de una lista completa de administradores.
+ */
 public class CSVListaAdministradores implements ICSVListaAdministradores
 {
+    /** Componente para la persistencia de un administrador individual */
     private CSVAdministrador csvAdministrador;
 
+    /**
+     * Constructor que recibe un gestor CSV de administrador individual.
+     *
+     * @param csvAdministrador Gestor CSV para administrador individual
+     * @throws IllegalArgumentException si el gestor es null
+     */
     public CSVListaAdministradores(CSVAdministrador csvAdministrador) {
         if (csvAdministrador == null)
             throw new IllegalArgumentException("El csvAdministrador no puede ser null");
@@ -29,32 +38,52 @@ public class CSVListaAdministradores implements ICSVListaAdministradores
         this.csvAdministrador = csvAdministrador;
     }
 
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV de administrador individual por defecto.
+     */
     public CSVListaAdministradores() {
         this.csvAdministrador = new CSVAdministrador();
     }
 
-    /** */
-    public void grabar(List<IAdministrador> list, FileWriter fw)
-    {
+    /**
+     * Guarda una lista de administradores en un archivo CSV.
+     * Escribe cada administrador línea por línea usando el CSVAdministrador.
+     *
+     * @param list Lista de administradores a guardar
+     * @param fw FileWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
+    public void grabar(List<IAdministrador> list, FileWriter fw) {
+        // Usa try-with-resources para asegurar el cierre del BufferedWriter
         try (BufferedWriter bw = new BufferedWriter(fw)) {
+            // Itera sobre cada administrador y lo escribe en el archivo
             for (IAdministrador admin : list)
-                csvAdministrador.grabar(admin,bw);
+                csvAdministrador.grabar(admin, bw);
         } catch (IOException e) {
             throw new RuntimeException("Error al grabar la lista de administradores", e);
         }
     }
-    
-    /** */
-    public List<IAdministrador> cargar(FileReader fr)
-    {
+
+    /**
+     * Carga una lista de administradores desde un archivo CSV.
+     * Lee línea por línea usando el CSVAdministrador hasta el final del archivo.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de administradores cargada desde el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
+    public List<IAdministrador> cargar(FileReader fr) {
         List<IAdministrador> lista = new ArrayList<>();
 
+        // Usa try-with-resources para asegurar el cierre del BufferedReader
         try (BufferedReader br = new BufferedReader(fr)) {
             IAdministrador admin;
+            // Lee administradores mientras haya datos disponibles
             while ((admin = csvAdministrador.cargar(br)) != null) {
                 lista.add(admin);
             }
-        }catch (IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Error al cargar la lista de administradores", e);
         }
 

@@ -10,18 +10,30 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IAdministrador;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 
-/** */
-public interface ICSVAdministrador
-{
-    /** */
-     void grabar(IAdministrador administrador, BufferedWriter bw);
-    
-    /** */
-     IAdministrador cargar(BufferedReader br);
+/**
+ * Interfaz para la persistencia CSV de un administrador individual.
+ * Define las operaciones básicas de grabación y carga de un administrador
+ * en formato CSV.
+ */
+public interface ICSVAdministrador {
+    /**
+     * Guarda un administrador en un archivo CSV.
+     *
+     * @param administrador Administrador a guardar
+     * @param bw BufferedWriter para escribir en el archivo
+     */
+    void grabar(IAdministrador administrador, BufferedWriter bw);
+
+    /**
+     * Carga un administrador desde un archivo CSV.
+     *
+     * @param br BufferedReader para leer el archivo
+     * @return Administrador cargado desde el archivo
+     */
+    IAdministrador cargar(BufferedReader br);
 }

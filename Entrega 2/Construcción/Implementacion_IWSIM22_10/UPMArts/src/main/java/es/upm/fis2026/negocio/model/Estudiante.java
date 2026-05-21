@@ -10,38 +10,93 @@
 //
 package es.upm.fis2026.negocio.model;
 
+/**
+ * Clase que representa a un estudiante de la UPM.
+ * Extiende la clase Miembro_UPM e implementa la interfaz IEstudiante.
+ * Un estudiante tiene un número de matrícula adicional.
+ */
 public class Estudiante extends Miembro_UPM implements IEstudiante {
 
+    // Atributo específico para el estudiante: número de matrícula
     private String numMatricula;
 
+    /**
+     * Constructor que recibe todos los atributos del estudiante.
+     *
+     * @param nick        Nombre de usuario único
+     * @param nombre      Nombre real del estudiante
+     * @param correo      Correo electrónico
+     * @param contrasenia Contraseña de acceso
+     * @param dni         Documento Nacional de Identidad
+     * @param tarjeta     Número de tarjeta universitaria
+     * @param matricula   Número de matrícula del estudiante
+     */
     public Estudiante(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String matricula) {
-        super(dni,tarjeta,nick,nombre,correo,contrasenia);
-
-        this.setNumMatricula(tarjeta);
+        // Llama al constructor de la clase padre Miembro_UPM
+        super(dni, tarjeta, nick, nombre, correo, contrasenia);
+        this.setNumMatricula(matricula);
     }
 
+    /**
+     * Constructor alternativo que recibe un array de strings con los valores.
+     * Útil para leer datos desde archivos CSV.
+     *
+     * @param valores Array con 7 elementos en orden: [dni, tarjeta, nick, nombre, correo, contrasenia, matricula]
+     */
     public Estudiante(String[] valores){
-        super(valores[0],valores[1],valores[2],valores[3], valores[4], valores[5]);
+        // Pasa los primeros 6 elementos al constructor de Miembro_UPM
+        super(valores[0], valores[1], valores[2], valores[3], valores[4], valores[5]);
+        // Establece el séptimo elemento como número de matrícula
         this.setNumMatricula(valores[6]);
     }
 
+    /**
+     * Establece el número de matrícula del estudiante.
+     *
+     * @param num Número de matrícula a asignar
+     * @throws NullPointerException si el número de matrícula es null
+     */
     @Override
     public void setNumMatricula(String num) {
+        // Validación: el número de matrícula no puede ser null
         if(num == null){
-            throw new NullPointerException("La matricula no puede ser null");
+            throw new IllegalArgumentException("La matrícula no puede ser null");
         }
+        // Asigna el valor al atributo
         this.numMatricula = num;
     }
 
+    /**
+     * Obtiene el número de matrícula del estudiante.
+     *
+     * @return Número de matrícula como String
+     */
     @Override
     public String getNumMatricula() {
         return this.numMatricula;
     }
 
-
+    /**
+     * Devuelve una representación en texto del estudiante.
+     * Incluye la información de la clase padre más el número de matrícula.
+     *
+     * @return Cadena con todos los datos del estudiante
+     */
     @Override
     public String mostrar() {
-        return super.mostrar() + " Matricula: "+this.numMatricula;
+        return super.mostrar() + " Matricula: " + this.numMatricula;
     }
 
+    /**
+    * Establece el correo electrónico del estudiante.
+    * Solo permite correos que terminen en "@alumnos.upm.es".
+    *
+    * @param correo Correo electrónico a asignar
+     */
+    @Override
+    public void setCorreo(String correo) {
+        if (correo.endsWith("@alumnos.upm.es")) {
+            super.setCorreo(correo);
+        }
+    }
 }

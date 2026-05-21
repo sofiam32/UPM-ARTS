@@ -10,19 +10,27 @@
 //
 package es.upm.fis2026.persistencia;
 
-
-import es.upm.fis2026.negocio.model.Externo;
-import es.upm.fis2026.negocio.model.IAdministrador;
 import es.upm.fis2026.negocio.model.IExterno;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementación concreta de la interfaz ICSVListaExternos.
+ * Gestiona la persistencia en formato CSV de una lista completa de usuarios externos.
+ */
 public class CSVListaExternos implements ICSVListaExternos {
 
+    /** Componente para la persistencia de un usuario externo individual */
     private CSVExterno csvExterno;
 
+    /**
+     * Constructor que recibe un gestor CSV de usuario externo individual.
+     *
+     * @param csvExterno Gestor CSV para usuario externo individual
+     * @throws IllegalArgumentException si el gestor es null
+     */
     public CSVListaExternos(CSVExterno csvExterno) {
         if (csvExterno == null) {
             throw new IllegalArgumentException("El csvExterno no puede ser null");
@@ -30,28 +38,52 @@ public class CSVListaExternos implements ICSVListaExternos {
         this.csvExterno = csvExterno;
     }
 
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV de usuario externo individual por defecto.
+     */
     public CSVListaExternos() {
         this.csvExterno = new CSVExterno();
     }
 
+    /**
+     * Guarda una lista de usuarios externos en un archivo CSV.
+     * Escribe cada usuario externo línea por línea usando el CSVExterno.
+     *
+     * @param list Lista de usuarios externos a guardar
+     * @param fw FileWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
     public void grabar(List<IExterno> list, FileWriter fw) {
+        // Usa try-with-resources para asegurar el cierre del BufferedWriter
         try (BufferedWriter bw = new BufferedWriter(fw)) {
+            // Itera sobre cada usuario externo y lo escribe en el archivo
             for (IExterno externo : list)
-                csvExterno.grabar(externo,bw);
+                csvExterno.grabar(externo, bw);
         } catch (IOException e) {
             throw new RuntimeException("Error al grabar la lista de externos", e);
         }
     }
 
+    /**
+     * Carga una lista de usuarios externos desde un archivo CSV.
+     * Lee línea por línea usando el CSVExterno hasta el final del archivo.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de usuarios externos cargada desde el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
     public List<IExterno> cargar(FileReader fr) {
         List<IExterno> lista = new ArrayList<>();
 
+        // Usa try-with-resources para asegurar el cierre del BufferedReader
         try (BufferedReader br = new BufferedReader(fr)) {
             IExterno externo;
+            // Lee usuarios externos mientras haya datos disponibles
             while ((externo = csvExterno.cargar(br)) != null) {
                 lista.add(externo);
             }
-        }catch (IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Error al cargar la lista de externos", e);
         }
 

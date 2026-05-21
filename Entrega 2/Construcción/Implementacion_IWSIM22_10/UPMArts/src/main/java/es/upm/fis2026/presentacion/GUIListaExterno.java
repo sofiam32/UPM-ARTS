@@ -10,14 +10,26 @@
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.repositorio.IListaExterno;
 
+/**
+ * Clase de la capa de presentación para la interfaz de usuario de la lista de usuarios externos.
+ * Gestiona la visualización de la lista completa de usuarios externos.
+ */
 public class GUIListaExterno {
 
+    /**
+     * Muestra por consola la lista completa de usuarios externos.
+     *
+     * @param e Lista de usuarios externos a mostrar
+     * @throws NullPointerException si la lista de usuarios externos es null
+     */
     public void listaExternos(IListaExterno e) {
+        // Validación: la lista de usuarios externos no puede ser null
         if(e == null)
             throw new NullPointerException("ListaExternos no encontrada");
+
+        // Imprime el encabezado y la lista de usuarios externos en la consola
         System.out.println("\n=== Lista de Externos Registrados ===");
         System.out.println(e.listaExternos());
     }

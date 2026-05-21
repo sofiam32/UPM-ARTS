@@ -11,7 +11,6 @@
 package es.upm.fis2026.negocio.repositorio;
 
 import es.upm.fis2026.negocio.model.IExterno;
-import es.upm.fis2026.persistencia.CSVEstudiante;
 import es.upm.fis2026.persistencia.CSVListaExternos;
 import es.upm.fis2026.persistencia.ICSVListaExternos;
 
@@ -20,55 +19,102 @@ import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementación concreta de la interfaz IListaExterno.
+ * Gestiona una lista de usuarios externos con operaciones CRUD y persistencia CSV.
+ */
 public class ListaExterno implements IListaExterno {
 
+    /** Lista interna de usuarios externos */
     private List<IExterno> externos;
 
+    /** Gestor de persistencia CSV para usuarios externos */
     private ICSVListaExternos csvExternos;
 
+    /**
+     * Obtiene la lista de usuarios externos.
+     *
+     * @return Lista de usuarios externos
+     */
     public List<IExterno> getExternos() {
         return externos;
     }
 
-    public ListaExterno(List<IExterno> externos, ICSVListaExternos csvExternos){
-        if(externos==null)
+    /**
+     * Constructor que recibe una lista de externos y un gestor CSV.
+     *
+     * @param externos Lista inicial de usuarios externos
+     * @param csvExternos Gestor CSV para persistencia
+     * @throws NullPointerException si algún parámetro es null
+     */
+    public ListaExterno(List<IExterno> externos, ICSVListaExternos csvExternos) {
+        if(externos == null)
             throw new NullPointerException("La lista de externos esta vacia");
         this.externos = externos;
 
-        if(csvExternos==null)
+        if(csvExternos == null)
             throw new NullPointerException("El csvExternos esta vacio");
         this.csvExternos = csvExternos;
     }
 
-    public ListaExterno(ICSVListaExternos csvExternos){
-        if(csvExternos==null)
+    /**
+     * Constructor que recibe solo un gestor CSV e inicializa la lista vacía.
+     *
+     * @param csvExternos Gestor CSV para persistencia
+     * @throws NullPointerException si el gestor CSV es null
+     */
+    public ListaExterno(ICSVListaExternos csvExternos) {
+        if(csvExternos == null)
             throw new NullPointerException("El csvExternos esta vacio");
         this.csvExternos = csvExternos;
         this.externos = new ArrayList<IExterno>();
-
     }
 
-    public ListaExterno(){
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV por defecto e inicializa la lista vacía.
+     */
+    public ListaExterno() {
         this.csvExternos = new CSVListaExternos();
         this.externos = new ArrayList<IExterno>();
-
     }
 
+    /**
+     * Añade un usuario externo a la lista.
+     *
+     * @param ex Usuario externo a añadir
+     * @throws NullPointerException si el usuario externo es null
+     */
     public void aniadirExterno(IExterno ex) {
-       if (ex == null) {
-           throw new NullPointerException("El externo esta vacio");
-       }
+        if (ex == null) {
+            throw new NullPointerException("El externo esta vacio");
+        }
         externos.add(ex);
     }
 
+    /**
+     * Guarda la lista de usuarios externos en un archivo CSV.
+     *
+     * @param fw FileWriter para escribir el archivo
+     */
     public void grabar(FileWriter fw) {
         csvExternos.grabar(externos, fw);
     }
 
-    public void cargar(FileReader fr) { // ¿public IExterno cargar(BufferedReader br)?
+    /**
+     * Carga la lista de usuarios externos desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     */
+    public void cargar(FileReader fr) {
         this.externos = csvExternos.cargar(fr);
     }
 
+    /**
+     * Devuelve una representación en texto de todos los usuarios externos.
+     *
+     * @return Cadena con todos los usuarios externos separados por salto de línea
+     */
     public String listaExternos() {
         StringBuilder sb = new StringBuilder();
         for (IExterno ex : externos) {
@@ -77,6 +123,14 @@ public class ListaExterno implements IListaExterno {
         return sb.toString();
     }
 
+    /**
+     * Busca un usuario externo por su correo electrónico.
+     *
+     * @param correo Correo del usuario externo a buscar
+     * @return Usuario externo encontrado
+     * @throws IllegalArgumentException si el correo es null o no existe
+     * @throws IllegalStateException si la lista no está inicializada
+     */
     public IExterno getExterno(String correo) {
         if (correo == null)
             throw new IllegalArgumentException("El correo no puede ser null");
@@ -90,6 +144,4 @@ public class ListaExterno implements IListaExterno {
 
         throw new IllegalArgumentException("No existe ningún externo con el correo: " + correo);
     }
-
-
 }

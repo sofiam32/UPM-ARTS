@@ -10,7 +10,6 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.negocio.model.Instructor;
 
@@ -18,21 +17,34 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
-/** */
+/**
+ * Implementación concreta de la interfaz ICSVInstructor.
+ * Gestiona la persistencia en formato CSV de un instructor individual.
+ */
 public class CSVInstructor implements ICSVInstructor {
 
-    /** */
+    /** Separador utilizado en el archivo CSV (punto y coma) */
     private static final String SEPARADOR = ";";
 
-    public void grabar(IInstructor instructor, BufferedWriter bw)
-    {
+    /**
+     * Guarda un instructor en un archivo CSV.
+     * Formato de la línea: nick;nombre;correo;contrasenia;dni;iban
+     *
+     * @param instructor Instructor a guardar
+     * @param bw BufferedWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
+    public void grabar(IInstructor instructor, BufferedWriter bw) {
         try {
+            // Construye la línea CSV con los datos del instructor
             String linea = instructor.getNick() + SEPARADOR
                     + instructor.getNombre() + SEPARADOR
                     + instructor.getCorreo() + SEPARADOR
                     + instructor.getContrasenia() + SEPARADOR
                     + instructor.getDni() + SEPARADOR
                     + instructor.getIban();
+
+            // Escribe la línea en el archivo
             bw.write(linea);
             bw.newLine();
         } catch (IOException e) {
@@ -40,19 +52,31 @@ public class CSVInstructor implements ICSVInstructor {
         }
     }
 
-    public IInstructor cargar(BufferedReader br)
-    {
+    /**
+     * Carga un instructor desde un archivo CSV.
+     * Lee una línea y la convierte en un objeto Instructor.
+     *
+     * @param br BufferedReader para leer el archivo
+     * @return Instructor cargado, o null si la línea está vacía
+     * @throws RuntimeException si el formato CSV es incorrecto o hay error de E/S
+     */
+    public IInstructor cargar(BufferedReader br) {
         try {
+            // Lee una línea del archivo
             String linea = br.readLine();
 
+            // Si la línea está vacía, no hay más datos
             if (linea == null || linea.isEmpty())
                 return null;
 
+            // Divide la línea en campos usando el separador
             String[] campos = linea.split(SEPARADOR);
 
+            // Verifica que el número de campos sea correcto (6 campos)
             if (campos.length != 6)
                 throw new RuntimeException("Formato CSV incorrecto, se esperaban 6 campos pero se encontraron " + campos.length);
 
+            // Crea y devuelve el objeto Instructor
             return new Instructor(campos[0], campos[1], campos[2], campos[3], campos[4], campos[5]);
         } catch (IOException e) {
             throw new RuntimeException("Error al cargar el instructor desde CSV", e);

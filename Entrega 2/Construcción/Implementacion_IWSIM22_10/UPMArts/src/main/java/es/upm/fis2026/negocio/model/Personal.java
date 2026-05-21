@@ -5,7 +5,7 @@
 //  @ Project : UPM Arts
 //  @ File Name : Personal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 
@@ -13,46 +13,105 @@ package es.upm.fis2026.negocio.model;
 
 import es.upm.fis2026.persistencia.ICSVPersonal;
 
-/** */
-public class Personal extends Miembro_UPM implements IPersonal
-{
-    /** */
+/**
+ * Clase que representa al personal (no estudiante) de la UPM.
+ * Extiende la clase Miembro_UPM e implementa la interfaz IPersonal.
+ * El personal tiene un atributo de antigüedad y una referencia para persistencia CSV.
+ */
+public class Personal extends Miembro_UPM implements IPersonal {
+    /**
+     * Años de antigüedad del personal en la institución
+     * Podría almacenarse como String (formato: "5 años" o "2020-05-18")
+     */
     private String antiguedad;
 
-    /** */
+    /**
+     * Interfaz para la persistencia en archivos CSV del personal
+     * Permite guardar y cargar datos específicos de Personal
+     * NOTA: Este atributo está declarado pero nunca se inicializa ni utiliza
+     */
     private ICSVPersonal csvPersonal;
 
-    /** */
-    public Personal(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String antiguedad)
-    {
-        super(dni,tarjeta,nick,nombre,correo,contrasenia);
+    /**
+     * Constructor principal que recibe todos los atributos del personal.
+     *
+     * @param nick        Nombre de usuario único
+     * @param nombre      Nombre real del personal
+     * @param correo      Correo electrónico
+     * @param contrasenia Contraseña de acceso
+     * @param dni         Documento Nacional de Identidad
+     * @param tarjeta     Número de tarjeta universitaria
+     * @param antiguedad  Años de antigüedad o fecha de ingreso
+     */
+    public Personal(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String antiguedad) {
+        // Llama al constructor de la clase padre Miembro_UPM
+        super(dni, tarjeta, nick, nombre, correo, contrasenia);
+        // Establece la antigüedad usando el setter para validación
         this.setAntiguedad(antiguedad);
     }
 
+    /**
+     * Constructor alternativo que recibe un array de strings.
+     * Útil para leer datos desde archivos CSV.
+     *
+     * @param valores Array con 7 elementos en orden:
+     *                [dni, tarjeta, nick, nombre, correo, contrasenia, antiguedad]
+     */
     public Personal(String[] valores){
-        super(valores[0],valores[1],valores[2],valores[3], valores[4], valores[5]);
+        // Pasa los primeros 6 elementos al constructor de Miembro_UPM
+        super(valores[0], valores[1], valores[2], valores[3], valores[4], valores[5]);
+        // Establece el séptimo elemento como antigüedad
         this.setAntiguedad(valores[6]);
     }
 
-    
+    /**
+     * Establece la antigüedad del personal.
+     *
+     * @param antiguedad Valor de antigüedad a asignar
+     * @throws NullPointerException si la antigüedad es null
+     */
     @Override()
-    public void setAntiguedad(String antiguedad)
-    {
-        if(antiguedad==null)
+    public void setAntiguedad(String antiguedad) {
+        // Validación: la antigüedad no puede ser null
+        if(antiguedad == null)
             throw new NullPointerException("Antiguedad vacía");
 
         this.antiguedad = antiguedad;
     }
 
+    /**
+     * Obtiene la antigüedad del personal.
+     *
+     * @return Antigüedad como String
+     */
     @Override()
-    public String getAntiguedad()
-    {
+    public String getAntiguedad() {
         return this.antiguedad;
     }
 
-
+    /**
+     * Devuelve una representación en texto del personal.
+     * Incluye la información de la clase padre más la antigüedad.
+     *
+     * @return Cadena con todos los datos del personal
+     * @note Este método se llama 'mostrarPersonal' en lugar de 'mostrar' como en otras clases,
+     *       lo que puede causar inconsistencia en el polimorfismo.
+     */
     @Override
     public String mostrarPersonal() {
-        return super.mostrar()+ " Antigüedad: " + this.antiguedad;
+        return super.mostrar() + " Antigüedad: " + this.antiguedad;
+    }
+
+    /**
+     * Establece el correo electrónico del personal.
+     * Solo permite correos que terminen en "@upm.es".
+     *
+     * @param correo Correo electrónico a asignar
+     */
+    @Override
+    public void setCorreo(String correo) {
+        if (correo.endsWith("@upm.es")) {
+            super.setCorreo(correo);
+        }
     }
 }

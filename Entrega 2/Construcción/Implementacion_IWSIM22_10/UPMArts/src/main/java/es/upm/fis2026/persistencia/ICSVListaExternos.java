@@ -10,16 +10,32 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IExterno;
 
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
+/**
+ * Interfaz para la persistencia CSV de una lista de usuarios externos.
+ * Define las operaciones básicas de grabación y carga de una lista completa
+ * de usuarios externos en formato CSV.
+ */
 public interface ICSVListaExternos {
 
+    /**
+     * Guarda una lista de usuarios externos en un archivo CSV.
+     *
+     * @param list Lista de usuarios externos a guardar
+     * @param fw FileWriter para escribir en el archivo
+     */
     void grabar(List<IExterno> list, FileWriter fw);
 
+    /**
+     * Carga una lista de usuarios externos desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de usuarios externos cargada desde el archivo
+     */
     List<IExterno> cargar(FileReader fr);
 }

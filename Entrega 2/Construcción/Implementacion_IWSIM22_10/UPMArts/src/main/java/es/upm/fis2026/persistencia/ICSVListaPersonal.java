@@ -5,11 +5,10 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVListaPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 package es.upm.fis2026.persistencia;
-
 
 import es.upm.fis2026.negocio.model.IPersonal;
 
@@ -17,17 +16,26 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
-/** */
+/**
+ * Interfaz para la persistencia CSV de una lista de personal.
+ * Define las operaciones básicas de grabación y carga de una lista completa
+ * de personal en formato CSV.
+ */
 public interface ICSVListaPersonal {
-    /**
-     *
-     */
-     void grabar(List<IPersonal> list, FileWriter fw);
-
 
     /**
+     * Guarda una lista de personal en un archivo CSV.
      *
+     * @param list Lista de personal a guardar
+     * @param fw FileWriter para escribir en el archivo
      */
-     List<IPersonal> cargar(FileReader fr);
+    void grabar(List<IPersonal> list, FileWriter fw);
 
+    /**
+     * Carga una lista de personal desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de personal cargada desde el archivo
+     */
+    List<IPersonal> cargar(FileReader fr);
 }

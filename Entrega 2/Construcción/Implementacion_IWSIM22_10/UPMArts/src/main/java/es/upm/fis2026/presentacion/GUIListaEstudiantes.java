@@ -10,15 +10,26 @@
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.repositorio.IListaEstudiante;
 
-/** */
+/**
+ * Clase de la capa de presentación para la interfaz de usuario de la lista de estudiantes.
+ * Gestiona la visualización de la lista completa de estudiantes.
+ */
 public class GUIListaEstudiantes {
-    /** */
+
+    /**
+     * Muestra por consola la lista completa de estudiantes.
+     *
+     * @param lista Lista de estudiantes a mostrar
+     * @throws NullPointerException si la lista de estudiantes es null
+     */
     public void mostrarEstudiantes(IListaEstudiante lista) {
+        // Validación: la lista de estudiantes no puede ser null
         if(lista == null)
             throw new NullPointerException("ListaEstudiantes no encontrada");
+
+        // Imprime el encabezado y la lista de estudiantes en la consola
         System.out.println("\n=== Lista de Estudiantes Registrados ===");
         System.out.println(lista.mostrarEstudiantes());
     }

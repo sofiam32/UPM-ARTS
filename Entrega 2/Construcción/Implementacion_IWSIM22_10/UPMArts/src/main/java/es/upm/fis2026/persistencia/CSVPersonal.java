@@ -5,32 +5,37 @@
 //  @ Project : UPM Arts
 //  @ File Name : CSVPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 package es.upm.fis2026.persistencia;
-
 
 import es.upm.fis2026.negocio.model.IPersonal;
 import es.upm.fis2026.negocio.model.Personal;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Date;
 
-/** */
-public class CSVPersonal implements ICSVPersonal
-{
-
+/**
+ * Implementación concreta de la interfaz ICSVPersonal.
+ * Gestiona la persistencia en formato CSV de un miembro de personal individual.
+ */
+public class CSVPersonal implements ICSVPersonal {
+    /** Separador utilizado en el archivo CSV (punto y coma) */
     private static final String SEPARADOR = ";";
 
-    /** */
-    public void grabar(IPersonal personal, BufferedWriter bufferedWriter)
-    {
-
+    /**
+     * Guarda un miembro de personal en un archivo CSV.
+     * Formato de la línea: nick;nombre;correo;contrasenia;tarjeta;dni;antiguedad
+     *
+     * @param personal Personal a guardar
+     * @param bufferedWriter BufferedWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
+    public void grabar(IPersonal personal, BufferedWriter bufferedWriter) {
         try {
+            // Construye la línea CSV con los datos del personal
             String siguienteLinea = personal.getNick() + SEPARADOR +
                     personal.getNombre() + SEPARADOR +
                     personal.getCorreo() + SEPARADOR +
@@ -39,30 +44,41 @@ public class CSVPersonal implements ICSVPersonal
                     personal.getDni() + SEPARADOR +
                     personal.getAntiguedad();
 
+            // Escribe la línea en el archivo
             bufferedWriter.write(siguienteLinea);
             bufferedWriter.newLine();
         } catch (IOException e) {
             throw new RuntimeException("ERROR: No se ha podido almacenar el personal en la archivo CSV");
         }
-
     }
-    
-    /** */
-    public IPersonal cargar(BufferedReader bufferedReader)
-    {
+
+    /**
+     * Carga un miembro de personal desde un archivo CSV.
+     * Lee una línea y la convierte en un objeto Personal.
+     *
+     * @param bufferedReader BufferedReader para leer el archivo
+     * @return Personal cargado desde el archivo
+     * @throws RuntimeException si el formato CSV es incorrecto o hay error de E/S
+     */
+    public IPersonal cargar(BufferedReader bufferedReader) {
         try {
+            // Lee una línea del archivo
             String lineaSiguiente = bufferedReader.readLine();
 
+            // Verifica que la línea no esté vacía
             if(lineaSiguiente == null || lineaSiguiente.isBlank()) {
-                throw new RuntimeException("ERROR: El fichero está vacio o no contienen ningún dato");
+                return null;
             }
 
+            // Divide la línea en campos usando el separador
             String[] parametrosPersonal = lineaSiguiente.split(SEPARADOR);
 
+            // Verifica que el número de campos sea correcto (7 campos)
             if(parametrosPersonal.length != 7){
-                throw new RuntimeException(":ERROR: Formato CSV incorrecto");
+                throw new RuntimeException("ERROR: Formato CSV incorrecto para Personal");
             }
 
+            // Extrae cada campo
             String nick = parametrosPersonal[0];
             String nombre = parametrosPersonal[1];
             String correo = parametrosPersonal[2];
@@ -71,6 +87,7 @@ public class CSVPersonal implements ICSVPersonal
             String dni = parametrosPersonal[5];
             String antiguedad = parametrosPersonal[6];
 
+            // Crea y devuelve el objeto Personal
             return new Personal(nick, nombre, correo, contrasenia, tarjeta, dni, antiguedad);
         } catch (Exception e) {
             throw new RuntimeException("ERROR: Error al cargar los personales desde el archivo CSV");

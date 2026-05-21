@@ -10,16 +10,31 @@
 //
 package es.upm.fis2026.persistencia;
 
-
-import es.upm.fis2026.negocio.model.Externo;
 import es.upm.fis2026.negocio.model.IExterno;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 
+/**
+ * Interfaz para la persistencia CSV de un usuario externo individual.
+ * Define las operaciones básicas de grabación y carga de un usuario externo
+ * en formato CSV.
+ */
 public interface ICSVExterno {
 
+    /**
+     * Carga un usuario externo desde un archivo CSV.
+     *
+     * @param br BufferedReader para leer el archivo
+     * @return Usuario externo cargado desde el archivo
+     */
     IExterno cargar(BufferedReader br);
 
+    /**
+     * Guarda un usuario externo en un archivo CSV.
+     *
+     * @param e Usuario externo a guardar
+     * @param bw BufferedWriter para escribir en el archivo
+     */
     void grabar(IExterno e, BufferedWriter bw);
 }

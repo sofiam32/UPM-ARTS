@@ -10,7 +10,6 @@
 //
 package es.upm.fis2026.negocio.repositorio;
 
-
 import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.persistencia.CSVListaInstructores;
 import es.upm.fis2026.persistencia.ICSVListaInstructores;
@@ -20,14 +19,26 @@ import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** */
+/**
+ * Implementación concreta de la interfaz IListaInstructor.
+ * Gestiona una lista de instructores con operaciones CRUD y persistencia CSV.
+ */
 public class ListaInstructor implements IListaInstructor {
 
+    /** Lista interna de instructores */
     private List<IInstructor> instructores;
+
+    /** Gestor de persistencia CSV para instructores */
     private ICSVListaInstructores csvInstructores;
 
-    public ListaInstructor(List<IInstructor> instructores, ICSVListaInstructores csvInstructores)
-    {
+    /**
+     * Constructor que recibe una lista de instructores y un gestor CSV.
+     *
+     * @param instructores Lista inicial de instructores
+     * @param csvInstructores Gestor CSV para persistencia
+     * @throws NullPointerException si algún parámetro es null
+     */
+    public ListaInstructor(List<IInstructor> instructores, ICSVListaInstructores csvInstructores) {
         if (instructores == null)
             throw new NullPointerException("La lista de instructores no puede ser null");
         this.instructores = instructores;
@@ -37,70 +48,121 @@ public class ListaInstructor implements IListaInstructor {
         this.csvInstructores = csvInstructores;
     }
 
-    public ListaInstructor(ICSVListaInstructores csvInstructores)
-    {
+    /**
+     * Constructor que recibe solo un gestor CSV e inicializa la lista vacía.
+     *
+     * @param csvInstructores Gestor CSV para persistencia
+     * @throws NullPointerException si el gestor CSV es null
+     */
+    public ListaInstructor(ICSVListaInstructores csvInstructores) {
         if (csvInstructores == null)
             throw new NullPointerException("El csvInstructores no puede ser null");
         this.csvInstructores = csvInstructores;
         this.instructores = new ArrayList<>();
     }
 
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV por defecto e inicializa la lista vacía.
+     */
     public ListaInstructor() {
         this.instructores = new ArrayList<>();
         this.csvInstructores = new CSVListaInstructores();
     }
 
-    public List<IInstructor> getInstructores()
-    {
+    /**
+     * Obtiene la lista de instructores.
+     *
+     * @return Lista de instructores
+     */
+    public List<IInstructor> getInstructores() {
         return this.instructores;
     }
 
-    public void setInstructores(List<IInstructor> list)
-    {
+    /**
+     * Establece la lista de instructores.
+     *
+     * @param list Nueva lista de instructores
+     * @throws IllegalArgumentException si la lista es null
+     */
+    public void setInstructores(List<IInstructor> list) {
         if (list == null)
             throw new IllegalArgumentException("La lista de instructores no puede ser null");
         this.instructores = list;
     }
 
-    public ICSVListaInstructores getCsvInstructores()
-    {
+    /**
+     * Obtiene el gestor CSV de instructores.
+     *
+     * @return Gestor CSV
+     */
+    public ICSVListaInstructores getCsvInstructores() {
         return this.csvInstructores;
     }
 
-    public void setCsvInstructores(ICSVListaInstructores csvInstructores)
-    {
+    /**
+     * Establece el gestor CSV de instructores.
+     *
+     * @param csvInstructores Nuevo gestor CSV
+     * @throws IllegalArgumentException si el gestor es null
+     */
+    public void setCsvInstructores(ICSVListaInstructores csvInstructores) {
         if (csvInstructores == null)
             throw new IllegalArgumentException("El csvInstructores no puede ser null");
         this.csvInstructores = csvInstructores;
     }
 
-    public void aniadirInstructor(IInstructor instructor)
-    {
+    /**
+     * Añade un instructor a la lista.
+     *
+     * @param instructor Instructor a añadir
+     * @throws IllegalArgumentException si el instructor es null
+     */
+    public void aniadirInstructor(IInstructor instructor) {
         if (instructor == null)
             throw new IllegalArgumentException("El instructor no puede ser null");
         this.getInstructores().add(instructor);
     }
 
-    public void grabar(FileWriter fw)
-    {
+    /**
+     * Guarda la lista de instructores en un archivo CSV.
+     *
+     * @param fw FileWriter para escribir el archivo
+     */
+    public void grabar(FileWriter fw) {
         csvInstructores.grabar(this.getInstructores(), fw);
     }
 
-    public void cargar(FileReader fr)
-    {
+    /**
+     * Carga la lista de instructores desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     */
+    public void cargar(FileReader fr) {
         this.setInstructores(csvInstructores.cargar(fr));
     }
 
-    public String listaInstructores()
-    {
+    /**
+     * Devuelve una representación en texto de todos los instructores.
+     *
+     * @return Cadena con todos los instructores separados por salto de línea
+     */
+    public String listaInstructores() {
         StringBuilder linea = new StringBuilder();
         for (IInstructor instructor : this.getInstructores())
             linea.append(instructor.mostrar()).append("\n ");
         return linea.toString();
     }
 
-    public IInstructor getInstructor(String correo)
-    {
+    /**
+     * Busca un instructor por su correo electrónico.
+     *
+     * @param correo Correo del instructor a buscar
+     * @return Instructor encontrado
+     * @throws IllegalArgumentException si el correo es null o no existe
+     * @throws IllegalStateException si la lista no está inicializada
+     */
+    public IInstructor getInstructor(String correo) {
         if (correo == null)
             throw new IllegalArgumentException("El correo no puede ser null");
 

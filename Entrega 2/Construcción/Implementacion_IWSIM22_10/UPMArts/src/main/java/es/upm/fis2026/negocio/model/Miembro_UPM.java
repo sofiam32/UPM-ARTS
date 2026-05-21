@@ -9,25 +9,58 @@
 //
 //
 
-
 package es.upm.fis2026.negocio.model;
 
-/** */
+/**
+ * Clase abstracta que representa a un miembro de la Universidad Politécnica de Madrid (UPM).
+ * Extiende la clase Participante e implementa la interfaz IMiembroUPM.
+ * Esta clase sirve como base para tipos específicos de miembros como Estudiante y Personal.
+ *
+ * Un miembro UPM es un participante que tiene una afiliación con la universidad.
+ */
 public abstract class Miembro_UPM extends Participante implements IMiembroUPM
 {
-
+    /**
+     * Constructor principal que recibe todos los atributos de un miembro UPM.
+     *
+     * @param nick              Nombre de usuario único
+     * @param nombre            Nombre real del miembro
+     * @param correo            Correo electrónico
+     * @param contrasenia       Contraseña de acceso
+     * @param dni               Documento Nacional de Identidad (8 dígitos + letra)
+     * @param tarjetaDeCredito  Número de tarjeta de crédito (16 dígitos)
+     */
     public Miembro_UPM(String nick, String nombre, String correo, String contrasenia, String dni, String tarjetaDeCredito) {
-        super(nick,nombre,correo,contrasenia,dni,tarjetaDeCredito);
+        // Llama al constructor de la clase padre Participante con todos los parámetros
+        // Participante a su vez llama a Usuario, y así se completa la cadena de herencia
+        super(nick, nombre, correo, contrasenia, dni, tarjetaDeCredito);
     }
 
-    public  Miembro_UPM(String[] valores) {
-        super(valores[0],valores[1],valores[2],valores[3], valores[4], valores[5]);
-
+    /**
+     * Constructor alternativo que recibe un array de strings.
+     * Útil para leer datos desde archivos CSV o interfaces simples.
+     *
+     * @param valores Array con 6 elementos en orden:
+     *                [nick, nombre, correo, contrasenia, dni, tarjetaDeCredito]
+     */
+    public Miembro_UPM(String[] valores) {
+        // Pasa todos los elementos al constructor de Participante
+        // Los valores deben estar en el orden exacto esperado por Participante
+        super(valores[0], valores[1], valores[2], valores[3], valores[4], valores[5]);
     }
 
-
-    /** */
+    /**
+     * Devuelve una representación en texto del miembro UPM.
+     * Actualmente solo delega en el método mostrar() de la clase padre Participante.
+     *
+     * @return Cadena con todos los datos del miembro UPM
+     * @note Este método podría ser opcional, ya que simplemente llama a super.mostrar().
+     *       Las clases hijas (Estudiante, Personal) sobrescribirán este método para
+     *       añadir sus atributos específicos.
+     */
     public String mostrar() {
+        // Delega completamente en la implementación de Participante
+        // Participante.mostrar() incluye: nick, nombre, correo, contraseña, DNI y tarjeta
         return super.mostrar();
     }
 }

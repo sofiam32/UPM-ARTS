@@ -10,17 +10,31 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IEstudiante;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 
-/** */
+/**
+ * Interfaz para la persistencia CSV de un estudiante individual.
+ * Define las operaciones básicas de grabación y carga de un estudiante
+ * en formato CSV.
+ */
 public interface ICSVEstudiante {
 
-     void grabar(IEstudiante estudiante, BufferedWriter bw);
+    /**
+     * Guarda un estudiante en un archivo CSV.
+     *
+     * @param estudiante Estudiante a guardar
+     * @param bw BufferedWriter para escribir en el archivo
+     */
+    void grabar(IEstudiante estudiante, BufferedWriter bw);
 
-     IEstudiante cargar(BufferedReader br);
-
+    /**
+     * Carga un estudiante desde un archivo CSV.
+     *
+     * @param br BufferedReader para leer el archivo
+     * @return Estudiante cargado desde el archivo
+     */
+    IEstudiante cargar(BufferedReader br);
 }

@@ -10,28 +10,45 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.Externo;
 import es.upm.fis2026.negocio.model.IExterno;
 
 import java.io.*;
 
+/**
+ * Implementación concreta de la interfaz ICSVExterno.
+ * Gestiona la persistencia en formato CSV de un usuario externo individual.
+ */
 public class CSVExterno implements ICSVExterno {
 
+    /** Separador utilizado en el archivo CSV (punto y coma) */
     private static final String SEPARADOR = ";";
 
+    /**
+     * Carga un usuario externo desde un archivo CSV.
+     * Lee una línea y la convierte en un objeto Externo.
+     *
+     * @param br BufferedReader para leer el archivo
+     * @return Usuario externo cargado, o null si la línea está vacía
+     * @throws RuntimeException si el formato CSV es incorrecto o hay error de E/S
+     */
     public IExterno cargar(BufferedReader br) {
         try {
+            // Lee una línea del archivo
             String linea = br.readLine();
 
+            // Si la línea está vacía, no hay más datos
             if (linea == null || linea.isBlank())
                 return null;
 
+            // Divide la línea en campos usando el separador
             String[] campos = linea.split(SEPARADOR);
 
+            // Verifica que el número de campos sea correcto (6 campos)
             if (campos.length != 6)
                 throw new RuntimeException("Formato CSV incorrecto, se esperaban 6 campos pero se encontraron " + campos.length);
 
+            // Extrae cada campo
             String nick = campos[0];
             String nombre = campos[1];
             String correo = campos[2];
@@ -39,14 +56,24 @@ public class CSVExterno implements ICSVExterno {
             String dni = campos[4];
             String tarjeta = campos[5];
 
+            // Crea y devuelve el objeto Externo
             return new Externo(nick, nombre, correo, contrasenia, dni, tarjeta);
         } catch (IOException e) {
             throw new RuntimeException("Error al cargar el externo desde CSV", e);
         }
     }
 
+    /**
+     * Guarda un usuario externo en un archivo CSV.
+     * Formato de la línea: nick;nombre;correo;contrasenia;dni;tarjeta
+     *
+     * @param externo Usuario externo a guardar
+     * @param bw BufferedWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
     public void grabar(IExterno externo, BufferedWriter bw) {
         try {
+            // Construye la línea CSV con los datos del usuario externo
             String linea = externo.getNick() + SEPARADOR
                     + externo.getNombre() + SEPARADOR
                     + externo.getCorreo() + SEPARADOR
@@ -54,6 +81,7 @@ public class CSVExterno implements ICSVExterno {
                     + externo.getDni() + SEPARADOR
                     + externo.getTarjeta();
 
+            // Escribe la línea en el archivo
             bw.write(linea);
             bw.newLine();
 

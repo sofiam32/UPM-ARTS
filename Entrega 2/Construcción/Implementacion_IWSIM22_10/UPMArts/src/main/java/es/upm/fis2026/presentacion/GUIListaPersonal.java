@@ -5,22 +5,31 @@
 //  @ Project : UPM Arts
 //  @ File Name : GUIListaPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.repositorio.IListaPersonal;
 
-/** */
+/**
+ * Clase de la capa de presentación para la interfaz de usuario de la lista de personal.
+ * Gestiona la visualización de la lista completa de personal.
+ */
 public class GUIListaPersonal
 {
-    /** */
-    public void mostrarPersonal(IListaPersonal p)
-    {
+    /**
+     * Muestra por consola la lista completa de personal.
+     *
+     * @param p Lista de personal a mostrar
+     * @throws NullPointerException si la lista de personal es null
+     */
+    public void mostrarPersonal(IListaPersonal p) {
+        // Validación: la lista de personal no puede ser null
         if(p == null)
             throw new NullPointerException("ListaPersonal no encontrada");
+
+        // Imprime el encabezado y la lista de personal en la consola
         System.out.println("\n=== Lista de Personal Registrados ===");
         System.out.println(p.mostrarPersonal());
     }

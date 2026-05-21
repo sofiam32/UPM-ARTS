@@ -9,35 +9,45 @@
 //
 //
 
-
 package es.upm.fis2026.negocio.model;
 
-import java.util.ArrayList;
-
-/** */
+/**
+ * Clase abstracta que representa a un usuario genérico del sistema.
+ * Esta clase es la base para todos los tipos de usuarios (Administrador, Miembro_UPM, etc.).
+ * Implementa la interfaz IUsuario.
+ */
 public abstract class Usuario implements IUsuario {
+
     /**
-     *
+     * Nombre de usuario único para identificación en el sistema
      */
     private String nick;
 
     /**
-     *
+     * Nombre real del usuario
      */
     private String nombre;
 
     /**
-     *
+     * Correo electrónico del usuario
      */
     private String correo;
 
     /**
-     *
+     * Contraseña de acceso al sistema
      */
     private String contrasenia;
 
     /**
+     * Constructor principal que recibe todos los atributos del usuario.
+     * Valida cada campo antes de asignarlo.
      *
+     * @param nick        Nombre de usuario único
+     * @param nombre      Nombre real del usuario
+     * @param correo      Correo electrónico
+     * @param contrasenia Contraseña de acceso
+     * @throws IllegalArgumentException si algún campo es null o está vacío,
+     *                                  o si el correo no tiene formato válido
      */
     public Usuario(String nick, String nombre, String correo, String contrasenia) {
         this.setNick(nick);
@@ -46,6 +56,13 @@ public abstract class Usuario implements IUsuario {
         this.setContrasenia(contrasenia);
     }
 
+    /**
+     * Constructor alternativo que recibe un array de strings.
+     * Útil para leer datos desde archivos CSV o interfaces simples.
+     *
+     * @param valores Array con 4 elementos en orden: [nick, nombre, correo, contrasenia]
+     * @throws IllegalArgumentException si algún campo no cumple las validaciones
+     */
     public Usuario(String[] valores){
         this.setNick(valores[0]);
         this.setNombre(valores[1]);
@@ -54,78 +71,123 @@ public abstract class Usuario implements IUsuario {
     }
 
     /**
+     * Obtiene el nombre de usuario (nick).
      *
+     * @return Nick del usuario
      */
     public String getNick() {
         return this.nick;
     }
 
     /**
+     * Obtiene el nombre real del usuario.
      *
+     * @return Nombre del usuario
      */
     public String getNombre() {
         return this.nombre;
     }
 
     /**
+     * Obtiene el correo electrónico del usuario.
      *
+     * @return Correo electrónico
      */
     public String getCorreo() {
         return this.correo;
     }
 
     /**
+     * Obtiene la contraseña del usuario.
      *
+     * @return Contraseña (nota: en producción se debería devolver de forma segura)
      */
     public String getContrasenia() {
         return this.contrasenia;
     }
 
     /**
+     * Establece el nombre de usuario (nick) con validación.
      *
+     * @param nick Nombre de usuario a asignar
+     * @throws IllegalArgumentException si nick es null o está en blanco
      */
-    public void setNick(String nick)
-    {
+    public void setNick(String nick) {
+        // Validación: el nick no puede ser null
         if (nick == null)
             throw new IllegalArgumentException("El nick no puede ser null");
+        // Validación: el nick no puede estar vacío o contener solo espacios
         if (nick.isBlank())
             throw new IllegalArgumentException("El nick no puede estar vacío");
 
         this.nick = nick;
     }
 
-    public void setNombre(String nombre)
-    {
+    /**
+     * Establece el nombre real del usuario con validación.
+     *
+     * @param nombre Nombre real a asignar
+     * @throws IllegalArgumentException si nombre es null o está en blanco
+     */
+    public void setNombre(String nombre) {
+        // Validación: el nombre no puede ser null
         if (nombre == null)
             throw new IllegalArgumentException("El nombre no puede ser null");
+        // Validación: el nombre no puede estar vacío o contener solo espacios
         if (nombre.isBlank())
             throw new IllegalArgumentException("El nombre no puede estar vacío");
 
         this.nombre = nombre;
     }
 
-    public void setCorreo(String correo)
-    {
+    /**
+     * Establece el correo electrónico con validación de formato.
+     *
+     * @param correo Correo electrónico a asignar
+     * @throws IllegalArgumentException si correo es null, está en blanco,
+     *                                  o no contiene el carácter '@'
+     */
+    public void setCorreo(String correo) {
+        // Validación: el correo no puede ser null
         if (correo == null)
             throw new IllegalArgumentException("El correo no puede ser null");
+        // Validación: el correo no puede estar vacío o contener solo espacios
         if (correo.isBlank())
             throw new IllegalArgumentException("El correo no puede estar vacío");
+        // Validación básica de formato de correo (debe contener @)
+        // NOTA: Esta validación es básica, se podría mejorar con una expresión regular más completa
         if (!correo.trim().contains("@"))
             throw new IllegalArgumentException("El correo no tiene un formato válido");
 
         this.correo = correo;
     }
 
-    public void setContrasenia(String contrasenia)
-    {
+    /**
+     * Establece la contraseña del usuario con validación.
+     *
+     * @param contrasenia Contraseña a asignar
+     * @throws IllegalArgumentException si contrasenia es null o está en blanco
+     * @implNote En un sistema real, la contraseña debería ser almacenada de forma segura
+     *           (hash + salt), no en texto plano como se hace aquí.
+     */
+    public void setContrasenia(String contrasenia) {
+        // Validación: la contraseña no puede ser null
         if (contrasenia == null)
             throw new IllegalArgumentException("La contraseña no puede ser null");
+        // Validación: la contraseña no puede estar vacía o contener solo espacios
         if (contrasenia.isBlank())
             throw new IllegalArgumentException("La contraseña no puede estar vacía");
 
         this.contrasenia = contrasenia;
     }
 
+    /**
+     * Devuelve una representación en texto del usuario.
+     * Muestra todos los atributos del usuario.
+     * Las clases hijas deben sobrescribir este método para añadir sus atributos específicos.
+     *
+     * @return Cadena con todos los datos del usuario
+     */
     public String mostrar(){
         return "Nick: " + this.nick + " Nombre: " + this.nombre + " Correo: " + this.correo
                 + " Contrasenia: " + this.contrasenia;

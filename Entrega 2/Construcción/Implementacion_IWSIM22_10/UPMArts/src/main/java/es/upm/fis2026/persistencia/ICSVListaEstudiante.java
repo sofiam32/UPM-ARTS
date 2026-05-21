@@ -10,19 +10,31 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IEstudiante;
 
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
-/** */
-public interface ICSVListaEstudiante
-{
-    /** */
-     void grabarFichero(List<IEstudiante> list, FileWriter fw);
-    
-    /** */
-     List<IEstudiante> cargarFichero(FileReader fr);
+/**
+ * Interfaz para la persistencia CSV de una lista de estudiantes.
+ * Define las operaciones básicas de grabación y carga de una lista completa
+ * de estudiantes en formato CSV.
+ */
+public interface ICSVListaEstudiante {
+    /**
+     * Guarda una lista de estudiantes en un archivo CSV.
+     *
+     * @param list Lista de estudiantes a guardar
+     * @param fw FileWriter para escribir en el archivo
+     */
+    void grabarFichero(List<IEstudiante> list, FileWriter fw);
+
+    /**
+     * Carga una lista de estudiantes desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de estudiantes cargada desde el archivo
+     */
+    List<IEstudiante> cargarFichero(FileReader fr);
 }

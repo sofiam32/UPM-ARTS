@@ -10,19 +10,31 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IInstructor;
 
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
-/** */
-public interface ICSVListaInstructores
-{
-    /** */
-     void grabar(List<IInstructor> list, FileWriter fw);
+/**
+ * Interfaz para la persistencia CSV de una lista de instructores.
+ * Define las operaciones básicas de grabación y carga de una lista completa
+ * de instructores en formato CSV.
+ */
+public interface ICSVListaInstructores {
+    /**
+     * Guarda una lista de instructores en un archivo CSV.
+     *
+     * @param list Lista de instructores a guardar
+     * @param fw FileWriter para escribir en el archivo
+     */
+    void grabar(List<IInstructor> list, FileWriter fw);
 
-    /** */
-     List<IInstructor> cargar(FileReader fr);
+    /**
+     * Carga una lista de instructores desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de instructores cargada desde el archivo
+     */
+    List<IInstructor> cargar(FileReader fr);
 }

@@ -10,25 +10,75 @@
 //
 package es.upm.fis2026.negocio.repositorio;
 
-
 import es.upm.fis2026.negocio.model.IExterno;
 
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.util.List;
 
+/**
+ * Interfaz que define el contrato para la gestión de la lista de usuarios externos.
+ *
+ * Un usuario externo es aquel que participa en actividades de UPM Arts
+ * pero no tiene afiliación con la universidad (público general, invitados, etc.).
+ *
+ * Esta interfaz proporciona operaciones para:
+ * <ul>
+ *   <li>Gestionar la colección de usuarios externos (añadir, obtener, listar)</li>
+ *   <li>Persistencia de datos mediante archivos CSV</li>
+ *   <li>Búsqueda de externos por correo electrónico</li>
+ * </ul>
+ */
 public interface IListaExterno {
 
+    /**
+     * Añade un nuevo usuario externo a la lista.
+     *
+     * @param ex Usuario externo a añadir
+     * @throws IllegalArgumentException si el usuario externo es null
+     * @throws IllegalStateException si ya existe un externo con el mismo correo
+     */
     void aniadirExterno(IExterno ex);
 
+    /**
+     * Guarda la lista de usuarios externos en un archivo CSV.
+     *
+     * @param fw FileWriter configurado para el archivo de destino
+     * @throws IOException si ocurre un error al escribir en el archivo
+     */
     void grabar(FileWriter fw);
 
+    /**
+     * Carga la lista de usuarios externos desde un archivo CSV.
+     *
+     * @param fr FileReader configurado para el archivo de origen
+     * @throws IOException si ocurre un error al leer el archivo
+     * @throws IllegalArgumentException si el formato del CSV es inválido
+     */
     void cargar(FileReader fr);
 
+    /**
+     * Devuelve una representación en texto de todos los usuarios externos.
+     * Útil para depuración y visualización.
+     *
+     * @return Cadena formateada con todos los usuarios externos
+     */
     String listaExternos();
 
+    /**
+     * Obtiene la lista completa de usuarios externos.
+     *
+     * @return Lista de objetos IExterno
+     */
     List<IExterno> getExternos();
 
+    /**
+     * Busca un usuario externo por su correo electrónico.
+     *
+     * @param correo Correo electrónico del externo a buscar
+     * @return Usuario externo encontrado, o null si no existe
+     * @throws IllegalArgumentException si el correo es null o está vacío
+     */
     IExterno getExterno(String correo);
-
 }

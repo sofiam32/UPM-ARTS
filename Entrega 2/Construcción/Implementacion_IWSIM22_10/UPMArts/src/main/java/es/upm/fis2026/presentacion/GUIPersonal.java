@@ -5,24 +5,30 @@
 //  @ Project : UPM Arts
 //  @ File Name : GUIPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.model.IPersonal;
 
-/** */
-public class GUIPersonal
-{
-    /** */
-    public void mostrarpersonal(IPersonal p)
-    {
+/**
+ * Clase de la capa de presentación para la interfaz de usuario del personal.
+ * Gestiona la visualización de información relacionada con los miembros de personal.
+ */
+public class GUIPersonal {
+    /**
+     * Muestra por consola la información completa de un miembro de personal.
+     *
+     * @param p Personal cuya información se va a mostrar
+     * @throws NullPointerException si el personal es null
+     */
+    public void mostrarpersonal(IPersonal p) {
+        // Validación: el personal no puede ser null
         if(p == null)
             throw new NullPointerException("No existe el Personal");
 
+        // Imprime la información del personal en la consola
         System.out.println(p.mostrar());
     }
-
 }

@@ -10,16 +10,26 @@
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.model.IEstudiante;
 
-
+/**
+ * Clase de la capa de presentación para la interfaz de usuario del estudiante.
+ * Gestiona la visualización de información relacionada con los estudiantes.
+ */
 public class GUIEstudiante {
 
+    /**
+     * Muestra por consola la información completa de un estudiante.
+     *
+     * @param e Estudiante cuya información se va a mostrar
+     * @throws NullPointerException si el estudiante es null
+     */
     public void mostrarEstudiante(IEstudiante e) {
+        // Validación: el estudiante no puede ser null
         if(e == null)
             throw new NullPointerException("Estudiante no encontrado.");
+
+        // Imprime la información del estudiante en la consola
         System.out.println(e.mostrar());
     }
-
 }

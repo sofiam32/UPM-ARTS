@@ -11,11 +11,35 @@
 
 package es.upm.fis2026.negocio.model;
 
-public interface IEstudiante extends IMiembroUPM{
+/**
+ * Interfaz que define el contrato para los estudiantes de la UPM.
+ * Extiende la interfaz IMiembroUPM, heredando sus métodos base.
+ *
+ * Un estudiante es un miembro de la UPM que posee un número de matrícula único.
+ */
+public interface IEstudiante extends IMiembroUPM {
+
+    /**
+     * Establece el número de matrícula del estudiante.
+     *
+     * @param num Número de matrícula a asignar
+     * @throws NullPointerException si el número de matrícula es null
+     * @throws IllegalArgumentException si el formato del número no es válido
+     */
     void setNumMatricula(String num);
 
+    /**
+     * Obtiene el número de matrícula del estudiante.
+     *
+     * @return Número de matrícula como String
+     */
     String getNumMatricula();
 
+    /**
+     * Devuelve una representación en texto del estudiante.
+     * Incluye la información del miembro UPM más el número de matrícula.
+     *
+     * @return Cadena con todos los datos del estudiante
+     */
     String mostrar();
-
 }

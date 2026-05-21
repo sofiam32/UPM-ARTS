@@ -9,24 +9,53 @@
 //
 //
 
-
 package es.upm.fis2026.negocio.model;
 
-/** */
-public interface IParticipante extends IUsuario
-{
-    /** */
-     void setDni(String dni);
-    
-    /** */
-     void setTarjeta(String tarjeta);
-    
-    /** */
-     String getDni();
-    
-    /** */
-     String getTarjeta();
+/**
+ * Interfaz que define el contrato para los participantes del sistema UPM Arts.
+ * Extiende la interfaz IUsuario, añadiendo los métodos específicos para gestionar
+ * la identificación personal y los datos de pago.
+ *
+ * Un participante es cualquier persona que puede inscribirse en actividades,
+ * ya sea miembro de la UPM o externo. Todo participante debe proporcionar
+ * un DNI para su identificación y una tarjeta de crédito para realizar pagos.
+ */
+public interface IParticipante extends IUsuario {
+    /**
+     * Establece el DNI (Documento Nacional de Identidad) del participante.
+     *
+     * @param dni DNI a asignar (formato: 8 dígitos seguidos de una letra)
+     * @throws IllegalArgumentException si el DNI es null o no cumple el formato
+     */
+    void setDni(String dni);
 
-    /** */
-     String mostrar();
+    /**
+     * Establece el número de tarjeta de crédito del participante.
+     *
+     * @param tarjeta Número de tarjeta de crédito (16 dígitos numéricos)
+     * @throws IllegalArgumentException si la tarjeta es null o no cumple el formato
+     */
+    void setTarjeta(String tarjeta);
+
+    /**
+     * Obtiene el DNI del participante.
+     *
+     * @return DNI como String
+     */
+    String getDni();
+
+    /**
+     * Obtiene el número de tarjeta de crédito del participante.
+     *
+     * @return Número de tarjeta de crédito como String
+     */
+    String getTarjeta();
+
+    /**
+     * Devuelve una representación en texto del participante.
+     * Incluye la información del usuario base más el DNI y la tarjeta de crédito.
+     *
+     * @return Cadena con todos los datos del participante
+     */
+    String mostrar();
 }

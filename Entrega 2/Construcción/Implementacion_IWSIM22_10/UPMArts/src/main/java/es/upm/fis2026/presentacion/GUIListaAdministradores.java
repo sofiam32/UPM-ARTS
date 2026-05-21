@@ -10,17 +10,25 @@
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.repositorio.IListaAdministradores;
 
-/** */
-public class GUIListaAdministradores
-{
-    /** */
-    public void listaAdministradores(IListaAdministradores a)
-    {
+/**
+ * Clase de la capa de presentación para la interfaz de usuario de la lista de administradores.
+ * Gestiona la visualización de la lista completa de administradores.
+ */
+public class GUIListaAdministradores {
+    /**
+     * Muestra por consola la lista completa de administradores.
+     *
+     * @param a Lista de administradores a mostrar
+     * @throws NullPointerException si la lista de administradores es null
+     */
+    public void listaAdministradores(IListaAdministradores a) {
+        // Validación: la lista de administradores no puede ser null
         if(a == null)
             throw new NullPointerException("ListaAdministradores no encontrada");
+
+        // Imprime el encabezado y la lista de administradores en la consola
         System.out.println("\n=== Lista de Administradores Registrados ===");
         System.out.println(a.listaAdministradores());
     }

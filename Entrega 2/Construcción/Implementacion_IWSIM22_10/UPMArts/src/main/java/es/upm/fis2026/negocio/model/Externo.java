@@ -11,21 +11,69 @@
 
 package es.upm.fis2026.negocio.model;
 
-
-import es.upm.fis2026.persistencia.ICSVExterno;
-
-
+/**
+ * Clase que representa a un usuario externo (no miembro de la UPM) en el sistema.
+ * Extiende la clase Participante e implementa la interfaz IExterno.
+ *
+ * Los usuarios externos son aquellos que participan en actividades de UPM Arts
+ * pero no tienen afiliación directa con la universidad (por ejemplo: público general,
+ * invitados externos, etc.).
+ */
 public class Externo extends Participante implements IExterno {
 
+    /**
+     * Constructor principal que recibe todos los atributos de un usuario externo.
+     *
+     * @param nick        Nombre de usuario único
+     * @param nombre      Nombre real del usuario externo
+     * @param correo      Correo electrónico
+     * @param contrasenia Contraseña de acceso
+     * @param dni         Documento Nacional de Identidad (8 dígitos + letra)
+     * @param tarjeta     Número de tarjeta de crédito (16 dígitos)
+     */
     public Externo(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta) {
+        // Llama al constructor de la clase padre Participante con todos los parámetros
+        // Participante se encarga de validar DNI y tarjeta de crédito
         super(nick, nombre, correo, contrasenia, dni, tarjeta);
     }
 
+    /**
+     * Constructor alternativo que recibe un array de strings.
+     * Útil para leer datos desde archivos CSV.
+     *
+     * @param valores Array con 6 elementos en orden:
+     *                [nick, nombre, correo, contrasenia, dni, tarjeta]
+     */
     public Externo(String[] valores) {
-        super(valores[0],valores[1],valores[2],valores[3], valores[4], valores[5]);
+        // Pasa todos los elementos al constructor de Participante
+        super(valores[0], valores[1], valores[2], valores[3], valores[4], valores[5]);
     }
 
+    /**
+     * Devuelve una representación en texto del usuario externo.
+     * Actualmente solo delega en el método mostrar() de la clase padre Participante.
+     *
+     * @return Cadena con todos los datos del usuario externo
+     * @note Este método se llama 'mostrarExterno' en lugar de 'mostrar',
+     *       lo que puede causar inconsistencia con el polimorfismo.
+     *       Las clases padre (Participante, Usuario) usan 'mostrar()'.
+     */
     public String mostrarExterno() {
+        // Delega completamente en la implementación de Participante
+        // Participante.mostrar() incluye: nick, nombre, correo, contraseña, DNI y tarjeta
         return super.mostrar();
+    }
+
+    /**
+     * Establece el correo electrónico del externo.
+     * Solo permite correos que no terminen en "@administrador.es", "@instructor.es", "@alumnos.upm.es" y "@upm.es".
+     *
+     * @param correo Correo electrónico a asignar
+     */
+    @Override
+    public void setCorreo(String correo) {
+        if (!correo.endsWith("@administrador.es") && !correo.endsWith("@instructor.es") && !correo.endsWith("@alumnos.upm.es") && !correo.endsWith("@upm.es")) {
+            super.setCorreo(correo);
+        }
     }
 }

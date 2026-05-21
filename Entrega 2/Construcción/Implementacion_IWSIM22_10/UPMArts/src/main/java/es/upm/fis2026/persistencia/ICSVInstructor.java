@@ -10,18 +10,30 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IInstructor;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 
-/** */
-public interface ICSVInstructor
-{
-    /** */
-     void grabar(IInstructor instructor, BufferedWriter bw);
+/**
+ * Interfaz para la persistencia CSV de un instructor individual.
+ * Define las operaciones básicas de grabación y carga de un instructor
+ * en formato CSV.
+ */
+public interface ICSVInstructor {
+    /**
+     * Guarda un instructor en un archivo CSV.
+     *
+     * @param instructor Instructor a guardar
+     * @param bw BufferedWriter para escribir en el archivo
+     */
+    void grabar(IInstructor instructor, BufferedWriter bw);
 
-    /** */
-     IInstructor cargar(BufferedReader br);
+    /**
+     * Carga un instructor desde un archivo CSV.
+     *
+     * @param br BufferedReader para leer el archivo
+     * @return Instructor cargado desde el archivo
+     */
+    IInstructor cargar(BufferedReader br);
 }

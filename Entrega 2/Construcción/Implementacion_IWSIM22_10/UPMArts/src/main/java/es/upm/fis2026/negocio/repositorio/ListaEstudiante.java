@@ -10,9 +10,7 @@
 //
 package es.upm.fis2026.negocio.repositorio;
 
-
 import es.upm.fis2026.negocio.model.IEstudiante;
-import es.upm.fis2026.persistencia.CSVEstudiante;
 import es.upm.fis2026.persistencia.CSVListaEstudiante;
 import es.upm.fis2026.persistencia.ICSVListaEstudiante;
 
@@ -21,33 +19,64 @@ import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementación concreta de la interfaz IListaEstudiante.
+ * Gestiona una lista de estudiantes con operaciones CRUD y persistencia CSV.
+ */
 public class ListaEstudiante implements IListaEstudiante {
+
+    /** Lista interna de estudiantes */
     private List<IEstudiante> estudiantes;
+
+    /** Gestor de persistencia CSV para estudiantes (final, no puede cambiarse después de inicializar) */
     private final ICSVListaEstudiante csvListaEstudiante;
 
+    /**
+     * Constructor que recibe un gestor CSV e inicializa la lista vacía.
+     *
+     * @param csvListaEstudiante Gestor CSV para persistencia
+     * @throws RuntimeException si el gestor CSV es null
+     */
     public ListaEstudiante(ICSVListaEstudiante csvListaEstudiante) {
-        if(csvListaEstudiante==null)
+        if(csvListaEstudiante == null)
             throw new RuntimeException("El CSVListaEstudiante esta vacia");
 
         this.estudiantes = new ArrayList<>();
         this.csvListaEstudiante = csvListaEstudiante;
     }
 
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV por defecto e inicializa la lista vacía.
+     */
     public ListaEstudiante() {
         this.estudiantes = new ArrayList<>();
         this.csvListaEstudiante = new CSVListaEstudiante();
     }
 
+    /**
+     * Constructor que recibe una lista de estudiantes y un gestor CSV.
+     *
+     * @param estudiantes Lista inicial de estudiantes
+     * @param csvListaEstudiante Gestor CSV para persistencia
+     * @throws RuntimeException si algún parámetro es null
+     */
     public ListaEstudiante(List<IEstudiante> estudiantes, ICSVListaEstudiante csvListaEstudiante) {
-        if(csvListaEstudiante==null)
+        if(csvListaEstudiante == null)
             throw new RuntimeException("El CSVListaEstudiante esta vacia");
-        if(estudiantes==null)
+        if(estudiantes == null)
             throw new RuntimeException("La lista de estudiantes esta vacia");
 
         this.estudiantes = estudiantes;
         this.csvListaEstudiante = csvListaEstudiante;
     }
 
+    /**
+     * Añade un estudiante a la lista.
+     *
+     * @param est Estudiante a añadir
+     * @throws NullPointerException si el estudiante es null
+     */
     @Override
     public void aniadirEstudiante(IEstudiante est) {
         if (est == null) {
@@ -56,6 +85,13 @@ public class ListaEstudiante implements IListaEstudiante {
         estudiantes.add(est);
     }
 
+    /**
+     * Busca un estudiante por su correo electrónico.
+     *
+     * @param correo Correo del estudiante a buscar
+     * @return Estudiante encontrado
+     * @throws RuntimeException si no existe ningún estudiante con ese correo
+     */
     @Override
     public IEstudiante getEstudiante(String correo) {
         for (IEstudiante e : estudiantes) {
@@ -66,6 +102,11 @@ public class ListaEstudiante implements IListaEstudiante {
         throw new RuntimeException("No existe el estudiante con ese correo");
     }
 
+    /**
+     * Devuelve una representación en texto de todos los estudiantes.
+     *
+     * @return Cadena con todos los estudiantes separados por salto de línea
+     */
     @Override
     public String mostrarEstudiantes() {
         StringBuilder sb = new StringBuilder();
@@ -75,20 +116,30 @@ public class ListaEstudiante implements IListaEstudiante {
         return sb.toString();
     }
 
-
+    /**
+     * Guarda la lista de estudiantes en un archivo CSV.
+     *
+     * @param fw FileWriter para escribir el archivo
+     */
     public void grabar(FileWriter fw) {
         csvListaEstudiante.grabarFichero(estudiantes, fw);
     }
 
-
+    /**
+     * Carga la lista de estudiantes desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     */
     public void cargar(FileReader fr) {
         this.estudiantes = csvListaEstudiante.cargarFichero(fr);
     }
 
-
+    /**
+     * Obtiene la lista de estudiantes.
+     *
+     * @return Lista de estudiantes
+     */
     public List<IEstudiante> getEstudiantes() {
         return this.estudiantes;
     }
-
-
 }

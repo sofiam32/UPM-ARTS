@@ -10,15 +10,26 @@
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.repositorio.IListaInstructor;
 
-/** */
+/**
+ * Clase de la capa de presentación para la interfaz de usuario de la lista de instructores.
+ * Gestiona la visualización de la lista completa de instructores.
+ */
 public class GUIListaInstructores {
-    /** */
+
+    /**
+     * Muestra por consola la lista completa de instructores.
+     *
+     * @param i Lista de instructores a mostrar
+     * @throws NullPointerException si la lista de instructores es null
+     */
     public void listaInstructores(IListaInstructor i) {
+        // Validación: la lista de instructores no puede ser null
         if(i == null)
             throw new NullPointerException("ListaInstructores no encontrada");
+
+        // Imprime el encabezado y la lista de instructores en la consola
         System.out.println("\n=== Lista de Instructores Registrados ===");
         System.out.println(i.listaInstructores());
     }

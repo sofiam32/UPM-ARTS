@@ -1,9 +1,20 @@
 package es.upm.fis2026.presentacion;
 
-public class FabricanteComandos implements FabricanteComandosParametrizada{
+/**
+ * Implementación concreta de la fábrica parametrizada de comandos.
+ * Crea y devuelve comandos según el tipo solicitado.
+ * Implementa el patrón Factory Method para la creación de objetos comando.
+ */
+public class FabricanteComandos implements FabricanteComandosParametrizada {
 
+    /**
+     * Obtiene un comando según el tipo especificado.
+     *
+     * @param tipo Tipo de comando a crear (valor del enum CommandNames)
+     * @return Comando correspondiente al tipo solicitado, o null si no existe
+     */
     @Override
-    public ICommand getComando (CommandNames tipo) {
+    public ICommand getComando(CommandNames tipo) {
         switch (tipo) {
             case LOGIN:
                 return new ComandoLogin(); // Crea y devuelve el objeto responsable del Login.

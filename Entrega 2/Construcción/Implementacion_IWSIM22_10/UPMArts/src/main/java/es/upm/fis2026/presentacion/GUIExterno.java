@@ -10,15 +10,26 @@
 //
 package es.upm.fis2026.presentacion;
 
-
 import es.upm.fis2026.negocio.model.IExterno;
 
-
+/**
+ * Clase de la capa de presentación para la interfaz de usuario del usuario externo.
+ * Gestiona la visualización de información relacionada con los usuarios externos.
+ */
 public class GUIExterno {
 
+    /**
+     * Muestra por consola la información completa de un usuario externo.
+     *
+     * @param externo Usuario externo cuya información se va a mostrar
+     * @throws NullPointerException si el usuario externo es null
+     */
     public void mostrarExterno(IExterno externo) {
+        // Validación: el usuario externo no puede ser null
         if(externo == null)
             throw new NullPointerException("Externo no encontrado.");
+
+        // Imprime la información del usuario externo en la consola
         System.out.println(externo.mostrar());
     }
 }

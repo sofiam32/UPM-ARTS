@@ -5,13 +5,11 @@
 //  @ Project : UPM Arts
 //  @ File Name : ListaPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 package es.upm.fis2026.negocio.repositorio;
 
-
-import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.negocio.model.IPersonal;
 import es.upm.fis2026.persistencia.CSVListaPersonal;
 import es.upm.fis2026.persistencia.ICSVListaPersonal;
@@ -21,20 +19,44 @@ import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** */
+/**
+ * Implementación concreta de la interfaz IListaPersonal.
+ * Gestiona una lista de personal con operaciones CRUD y persistencia CSV.
+ */
 public class ListaPersonal implements IListaPersonal {
+
+    /** Lista interna de personal */
     private List<IPersonal> listaPersonal;
+
+    /** Gestor de persistencia CSV para personal */
     private ICSVListaPersonal csvListaPersonal;
 
-    public ListaPersonal(){
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV por defecto e inicializa la lista vacía.
+     */
+    public ListaPersonal() {
         this.listaPersonal = new ArrayList<IPersonal>();
         this.csvListaPersonal = new CSVListaPersonal();
     }
 
+    /**
+     * Obtiene la lista de personal.
+     *
+     * @return Lista de personal
+     */
     public List<IPersonal> getListaPersonal() {
         return listaPersonal;
     }
 
+    /**
+     * Busca personal por su correo electrónico.
+     *
+     * @param correo Correo del personal a buscar
+     * @return Personal encontrado
+     * @throws IllegalArgumentException si el correo es null o no existe
+     * @throws IllegalStateException si la lista no está inicializada
+     */
     public IPersonal getPersonal(String correo) {
         if (correo == null)
             throw new IllegalArgumentException("El correo no puede ser null");
@@ -48,31 +70,43 @@ public class ListaPersonal implements IListaPersonal {
 
         throw new IllegalArgumentException("No existe ningún personal con correo: " + correo);
     }
-    
-    /** */
-    public void aniadirPersonal(IPersonal per)
-    {
+
+    /**
+     * Añade personal a la lista.
+     *
+     * @param per Personal a añadir
+     * @throws IllegalArgumentException si el personal es null
+     */
+    public void aniadirPersonal(IPersonal per) {
         if (per == null)
             throw new IllegalArgumentException("El personal no puede ser null");
         this.listaPersonal.add(per);
     }
 
-    
-    /** */
-    public void grabar(FileWriter fw)
-    {
-        this.csvListaPersonal.grabar(this.listaPersonal,fw);
+    /**
+     * Guarda la lista de personal en un archivo CSV.
+     *
+     * @param fw FileWriter para escribir el archivo
+     */
+    public void grabar(FileWriter fw) {
+        this.csvListaPersonal.grabar(this.listaPersonal, fw);
     }
-    
-    /** */
-    public void cargar(FileReader fr)
-    {
+
+    /**
+     * Carga la lista de personal desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     */
+    public void cargar(FileReader fr) {
         this.listaPersonal = this.csvListaPersonal.cargar(fr);
     }
-    
-    /** */
-    public String mostrarPersonal()
-    {
+
+    /**
+     * Devuelve una representación en texto de todo el personal.
+     *
+     * @return Cadena con todo el personal separado por salto de línea
+     */
+    public String mostrarPersonal() {
         StringBuilder linea = new StringBuilder();
         for (IPersonal personal : this.listaPersonal)
             linea.append(personal.mostrar()).append("\n ");

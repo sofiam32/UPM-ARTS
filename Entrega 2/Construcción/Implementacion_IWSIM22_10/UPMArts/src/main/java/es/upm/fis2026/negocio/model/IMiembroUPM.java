@@ -11,11 +11,24 @@
 
 package es.upm.fis2026.negocio.model;
 
-
-/** */
+/**
+ * Interfaz que define el contrato para los miembros de la Universidad Politécnica de Madrid (UPM).
+ * Extiende la interfaz IParticipante, heredando todos sus métodos.
+ *
+ * Un miembro UPM es un participante que tiene una afiliación con la universidad,
+ * ya sea como estudiante, personal docente, personal de administración, etc.
+ *
+ * Esta interfaz sirve como marcador de tipo para distinguir a los miembros de la UPM
+ * de otros tipos de participantes (como los externos).
+ */
 public interface IMiembroUPM extends IParticipante
 {
-    /** */
-     String mostrar();
-
+    /**
+     * Devuelve una representación en texto del miembro UPM.
+     * Incluye toda la información relevante del miembro (datos personales,
+     * información de contacto, DNI, tarjeta de crédito, etc.).
+     *
+     * @return Cadena con todos los datos del miembro UPM
+     */
+    String mostrar();
 }

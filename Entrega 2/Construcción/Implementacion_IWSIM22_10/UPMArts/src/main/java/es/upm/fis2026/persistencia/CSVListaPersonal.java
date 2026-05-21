@@ -5,37 +5,47 @@
 //  @ Project : UPM Arts
 //  @ File Name : CSVListaPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 package es.upm.fis2026.persistencia;
 
-
-import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.negocio.model.IPersonal;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** */
+/**
+ * Implementación concreta de la interfaz ICSVListaPersonal.
+ * Gestiona la persistencia en formato CSV de una lista completa de personal.
+ */
 public class CSVListaPersonal implements ICSVListaPersonal
 {
-
+    /** Componente para la persistencia de un miembro de personal individual */
     private CSVPersonal csvPersonal;
 
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV de personal individual por defecto.
+     */
     public CSVListaPersonal() {
         this.csvPersonal = new CSVPersonal();
     }
 
-
-
-    /** */
-    public void grabar(List<IPersonal> list, FileWriter fw)
-    {
+    /**
+     * Guarda una lista de personal en un archivo CSV.
+     * Escribe cada miembro de personal línea por línea usando el CSVPersonal.
+     *
+     * @param list Lista de personal a guardar
+     * @param fw FileWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
+    public void grabar(List<IPersonal> list, FileWriter fw) {
         try {
             BufferedWriter bufferedWriter = new BufferedWriter(fw);
 
+            // Itera sobre cada miembro de personal y lo escribe en el archivo
             for (IPersonal personal : list) {
                 csvPersonal.grabar(personal, bufferedWriter);
             }
@@ -43,14 +53,22 @@ public class CSVListaPersonal implements ICSVListaPersonal
             throw new RuntimeException("Error: error al grabar la lista de personal");
         }
     }
-    
-    /** */
-    public List<IPersonal> cargar(FileReader fr)
-    {
+
+    /**
+     * Carga una lista de personal desde un archivo CSV.
+     * Lee línea por línea usando el CSVPersonal hasta el final del archivo.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de personal cargada desde el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
+    public List<IPersonal> cargar(FileReader fr) {
         List<IPersonal> resultadoListaPersonal = new ArrayList<>();
 
+        // Usa try-with-resources para asegurar el cierre del BufferedReader
         try (BufferedReader br = new BufferedReader(fr)) {
             IPersonal personal;
+            // Lee personal mientras haya datos disponibles
             while ((personal = csvPersonal.cargar(br)) != null)
                 resultadoListaPersonal.add(personal);
         } catch (IOException e) {

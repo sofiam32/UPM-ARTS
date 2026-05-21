@@ -5,11 +5,10 @@
 //  @ Project : UPM Arts
 //  @ File Name : IListaPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 package es.upm.fis2026.negocio.repositorio;
-
 
 import es.upm.fis2026.negocio.model.IPersonal;
 
@@ -17,21 +16,53 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
-/** */
+/**
+ * Interfaz que define el contrato para la gestión de la lista de personal.
+ *
+ * @author David Fidalgo Jiménez
+ */
 public interface IListaPersonal {
-     IPersonal getPersonal(String correo);
-    
-    /** */
-     void aniadirPersonal(IPersonal per);
 
-    /** */
-     void grabar(FileWriter fw);
-    
-    /** */
-     void cargar(FileReader fr);
-    
-    /** */
-     String mostrarPersonal();
+    /**
+     * Busca personal por su correo electrónico.
+     *
+     * @param correo Correo electrónico del personal a buscar
+     * @return Personal encontrado, o null si no existe
+     */
+    IPersonal getPersonal(String correo);
 
+    /**
+     * Añade nuevo personal a la lista.
+     *
+     * @param per Personal a añadir
+     */
+    void aniadirPersonal(IPersonal per);
+
+    /**
+     * Guarda la lista de personal en un archivo CSV.
+     *
+     * @param fw FileWriter configurado para el archivo de destino
+     */
+    void grabar(FileWriter fw);
+
+    /**
+     * Carga la lista de personal desde un archivo CSV.
+     *
+     * @param fr FileReader configurado para el archivo de origen
+     */
+    void cargar(FileReader fr);
+
+    /**
+     * Devuelve una representación en texto de todo el personal.
+     *
+     * @return Cadena formateada con todos los datos del personal
+     */
+    String mostrarPersonal();
+
+    /**
+     * Obtiene la lista completa de personal.
+     *
+     * @return Lista de objetos IPersonal
+     */
     List<IPersonal> getListaPersonal();
 }

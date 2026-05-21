@@ -10,26 +10,72 @@
 //
 package es.upm.fis2026.negocio.repositorio;
 
-
 import es.upm.fis2026.negocio.model.IEstudiante;
 
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.util.List;
 
+/**
+ * Interfaz que define el contrato para la gestión de la lista de estudiantes.
+ *
+ * Esta interfaz proporciona operaciones para:
+ * <ul>
+ *   <li>Gestionar la colección de estudiantes (añadir, obtener, listar)</li>
+ *   <li>Persistencia de datos mediante archivos CSV</li>
+ *   <li>Búsqueda de estudiantes por correo electrónico</li>
+ * </ul>
+ */
 public interface IListaEstudiante {
 
+    /**
+     * Añade un nuevo estudiante a la lista.
+     *
+     * @param est Estudiante a añadir
+     * @throws IllegalArgumentException si el estudiante es null
+     * @throws IllegalStateException si ya existe un estudiante con el mismo correo
+     */
     void aniadirEstudiante(IEstudiante est);
 
+    /**
+     * Busca un estudiante por su correo electrónico.
+     *
+     * @param correo Correo electrónico del estudiante a buscar
+     * @return Estudiante encontrado, o null si no existe
+     * @throws IllegalArgumentException si el correo es null o está vacío
+     */
     IEstudiante getEstudiante(String correo);
 
+    /**
+     * Devuelve una representación en texto de todos los estudiantes.
+     * Útil para depuración y visualización.
+     *
+     * @return Cadena formateada con todos los estudiantes
+     */
     String mostrarEstudiantes();
 
+    /**
+     * Guarda la lista de estudiantes en un archivo CSV.
+     *
+     * @param fw FileWriter configurado para el archivo de destino
+     * @throws IOException si ocurre un error al escribir en el archivo
+     */
     void grabar(FileWriter fw);
 
+    /**
+     * Carga la lista de estudiantes desde un archivo CSV.
+     *
+     * @param fr FileReader configurado para el archivo de origen
+     * @throws IOException si ocurre un error al leer el archivo
+     * @throws IllegalArgumentException si el formato del CSV es inválido
+     */
     void cargar(FileReader fr);
 
+    /**
+     * Obtiene la lista completa de estudiantes.
+     *
+     * @return Lista de objetos IEstudiante
+     */
     List<IEstudiante> getEstudiantes();
-
-
 }

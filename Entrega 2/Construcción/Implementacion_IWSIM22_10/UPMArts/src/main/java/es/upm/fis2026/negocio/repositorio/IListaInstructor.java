@@ -10,7 +10,6 @@
 //
 package es.upm.fis2026.negocio.repositorio;
 
-
 import es.upm.fis2026.negocio.model.IInstructor;
 import es.upm.fis2026.persistencia.ICSVListaInstructores;
 
@@ -18,24 +17,72 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.List;
 
-/** */
+/**
+ * Interfaz que define el contrato para la gestión de la lista de instructores.
+ */
 public interface IListaInstructor {
 
-     List<IInstructor> getInstructores();
+    /**
+     * Obtiene la lista completa de instructores.
+     *
+     * @return Lista de objetos IInstructor
+     */
+    List<IInstructor> getInstructores();
 
-     void setInstructores(List<IInstructor> list);
+    /**
+     * Establece la lista completa de instructores.
+     *
+     * @param list Nueva lista de instructores a asignar
+     */
+    void setInstructores(List<IInstructor> list);
 
-     ICSVListaInstructores getCsvInstructores();
+    /**
+     * Obtiene el gestor de persistencia CSV para instructores.
+     *
+     * @return Objeto ICSVListaInstructores
+     */
+    ICSVListaInstructores getCsvInstructores();
 
-     void setCsvInstructores(ICSVListaInstructores csvInstructores);
+    /**
+     * Establece el gestor de persistencia CSV para instructores.
+     *
+     * @param csvInstructores Gestor CSV a utilizar
+     */
+    void setCsvInstructores(ICSVListaInstructores csvInstructores);
 
-     void grabar(FileWriter fw);
+    /**
+     * Guarda la lista de instructores en un archivo CSV.
+     *
+     * @param fw FileWriter configurado para el archivo de destino
+     */
+    void grabar(FileWriter fw);
 
-     void cargar(FileReader fr);
+    /**
+     * Carga la lista de instructores desde un archivo CSV.
+     *
+     * @param fr FileReader configurado para el archivo de origen
+     */
+    void cargar(FileReader fr);
 
-     void aniadirInstructor(IInstructor instructor);
+    /**
+     * Añade un nuevo instructor a la lista.
+     *
+     * @param instructor Instructor a añadir
+     */
+    void aniadirInstructor(IInstructor instructor);
 
-    public String listaInstructores();
+    /**
+     * Devuelve una representación en texto de todos los instructores.
+     *
+     * @return Cadena formateada con todos los instructores
+     */
+    String listaInstructores();
 
-    public IInstructor getInstructor(String dni);
+    /**
+     * Busca un instructor por su DNI.
+     *
+     * @param dni DNI del instructor a buscar
+     * @return Instructor encontrado, o null si no existe
+     */
+    IInstructor getInstructor(String dni);
 }

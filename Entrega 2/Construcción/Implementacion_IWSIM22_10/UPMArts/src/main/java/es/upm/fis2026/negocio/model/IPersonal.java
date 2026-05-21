@@ -5,26 +5,52 @@
 //  @ Project : UPM Arts
 //  @ File Name : IPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
-
 
 package es.upm.fis2026.negocio.model;
 
-import java.io.FileWriter;
-import java.util.Date;
+/**
+ * Interfaz que define el contrato para el personal de la UPM (no estudiantes).
+ * Extiende la interfaz IMiembroUPM, heredando todos los métodos de participante
+ * y miembro de la UPM.
+ *
+ * El personal incluye a todos los empleados de la universidad que no son estudiantes,
+ * como Personal Docente e Investigador (PDI), Personal de Administración y Servicios (PAS),
+ * y otros roles administrativos.
+ */
+public interface IPersonal extends IMiembroUPM {
+    /**
+     * Establece la antigüedad del personal en la institución.
+     * La antigüedad puede representarse en diferentes formatos:
+     * <ul>
+     *   <li>Años de servicio (ej: "5", "12")</li>
+     *   <li>Fecha de ingreso (ej: "2020-05-18")</li>
+     *   <li>Formato descriptivo (ej: "5 años y 3 meses")</li>
+     * </ul>
+     *
+     * @param antiguedad Antigüedad del personal (años, fecha, o descripción)
+     * @throws IllegalArgumentException si la antigüedad es null o está vacía
+     */
+    void setAntiguedad(String antiguedad);
 
-/** */
-public interface IPersonal extends IMiembroUPM
-{
-    
+    /**
+     * Obtiene la antigüedad del personal en la institución.
+     *
+     * @return Antigüedad como String
+     */
+    String getAntiguedad();
 
-     void setAntiguedad(String antiguedad);
-    
-    /** */
-     String getAntiguedad();
-    
-    /** */
-     String mostrarPersonal();
+    /**
+     * Devuelve una representación en texto del personal.
+     * Incluye la información del miembro UPM más la antigüedad.
+     *
+     * @return Cadena con todos los datos del personal
+     * @note Este método se llama 'mostrarPersonal' en lugar de 'mostrar',
+     *       lo que puede causar inconsistencia con el polimorfismo.
+     *       Se recomienda usar {@code mostrar()} en su lugar.
+     * @deprecated Usar {@link #mostrar()} en su lugar para consistencia
+     */
+    String mostrarPersonal();
 }

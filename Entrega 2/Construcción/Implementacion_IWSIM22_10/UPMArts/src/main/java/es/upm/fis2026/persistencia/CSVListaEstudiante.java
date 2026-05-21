@@ -10,31 +10,53 @@
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IEstudiante;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** */
+/**
+ * Implementación concreta de la interfaz ICSVListaEstudiante.
+ * Gestiona la persistencia en formato CSV de una lista completa de estudiantes.
+ */
 public class CSVListaEstudiante implements ICSVListaEstudiante {
+
+    /** Componente para la persistencia de un estudiante individual (final, no puede cambiar) */
     private final ICSVEstudiante csvEstudiante;
 
+    /**
+     * Constructor que recibe un gestor CSV de estudiante individual.
+     *
+     * @param csvEstudiante Gestor CSV para estudiante individual
+     * @throws IllegalArgumentException si el gestor es null
+     */
     public CSVListaEstudiante(ICSVEstudiante csvEstudiante) {
         if (csvEstudiante == null)
             throw new IllegalArgumentException("El csvEstudiante no puede ser null");
         this.csvEstudiante = csvEstudiante;
     }
 
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV de estudiante individual por defecto.
+     */
     public CSVListaEstudiante() {
         this.csvEstudiante = new CSVEstudiante();
     }
 
-
-
+    /**
+     * Guarda una lista de estudiantes en un archivo CSV.
+     * Escribe cada estudiante línea por línea usando el CSVEstudiante.
+     *
+     * @param list Lista de estudiantes a guardar
+     * @param fw FileWriter para escribir en el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
     public void grabarFichero(List<IEstudiante> list, FileWriter fw) {
+        // Usa try-with-resources para asegurar el cierre del BufferedWriter
         try (BufferedWriter bw = new BufferedWriter(fw)) {
+            // Itera sobre cada estudiante y lo escribe en el archivo
             for (IEstudiante est : list) {
                 csvEstudiante.grabar(est, bw);
             }
@@ -43,12 +65,22 @@ public class CSVListaEstudiante implements ICSVListaEstudiante {
         }
     }
 
+    /**
+     * Carga una lista de estudiantes desde un archivo CSV.
+     * Lee línea por línea usando el CSVEstudiante hasta el final del archivo.
+     *
+     * @param fr FileReader para leer el archivo
+     * @return Lista de estudiantes cargada desde el archivo
+     * @throws RuntimeException si ocurre un error de E/S
+     */
     @Override
-    public List<IEstudiante> cargarFichero (FileReader fr){
+    public List<IEstudiante> cargarFichero(FileReader fr) {
         List<IEstudiante> lista = new ArrayList<>();
 
+        // Usa try-with-resources para asegurar el cierre del BufferedReader
         try (BufferedReader br = new BufferedReader(fr)) {
             IEstudiante est;
+            // Lee estudiantes mientras haya datos disponibles
             while ((est = csvEstudiante.cargar(br)) != null) {
                 lista.add(est);
             }

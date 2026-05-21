@@ -9,63 +9,146 @@
 //
 //
 
-
 package es.upm.fis2026.negocio.model;
 
+/**
+ * Clase que representa a un instructor en el sistema UPM Arts.
+ * Extiende Usuario e implementa la interfaz IInstructor.
+ * Un instructor tiene un DNI y un número IBAN para gestionar pagos.
+ */
 public class Instructor extends Usuario implements IInstructor
 {
+    /** Documento Nacional de Identidad (formato: 8 dígitos + letra) */
     private String dni;
+
+    /** Número de cuenta bancaria IBAN (International Bank Account Number) */
     private String iban;
 
+    /**
+     * Constructor principal que recibe todos los atributos del instructor.
+     *
+     * @param nick        Nombre de usuario único
+     * @param nombre      Nombre real del instructor
+     * @param correo      Correo electrónico
+     * @param contrasenia Contraseña de acceso
+     * @param dni         Documento Nacional de Identidad (8 dígitos + letra)
+     * @param iban        Número IBAN de la cuenta bancaria
+     * @throws IllegalArgumentException si el DNI o IBAN no cumplen los formatos
+     */
     public Instructor(String nick, String nombre, String correo, String contrasenia, String dni, String iban) {
+        // Llama al constructor de la clase padre Usuario
         super(nick, nombre, correo, contrasenia);
-
         this.setDni(dni);
-        this.setDni(iban);
+        this.setIban(iban);
     }
 
+    /**
+     * Constructor alternativo que recibe un array de strings.
+     * Útil para leer datos desde archivos CSV.
+     *
+     * @param valores Array con 6 elementos en orden: [nick, nombre, correo, contrasenia, dni, iban]
+     */
     public Instructor(String[] valores){
-        super(valores[0],valores[1],valores[2],valores[3]);
+        // Pasa los primeros 4 elementos al constructor de Usuario
+        super(valores[0], valores[1], valores[2], valores[3]);
+        // Establece el quinto elemento como DNI
         this.setDni(valores[4]);
+        // Establece el sexto elemento como IBAN
         this.setIban(valores[5]);
     }
 
+    /**
+     * Establece el DNI del instructor con validación de formato.
+     *
+     * @param dni DNI a asignar (formato: 8 dígitos + letra)
+     * @throws IllegalArgumentException si el DNI es null, no tiene 9 caracteres,
+     *                                  o no cumple el formato 8 dígitos + letra
+     */
     public void setDni(String dni) {
+        // Validación: el DNI no puede ser null
         if (dni == null)
             throw new IllegalArgumentException("El DNI no puede ser null");
 
+        // Elimina espacios en blanco al inicio y final
         dni = dni.trim();
 
+        // Validación: debe tener exactamente 9 caracteres (8 dígitos + 1 letra)
         if (dni.length() != 9)
             throw new IllegalArgumentException("El DNI debe tener exactamente una longitud de 9, " + "pero se recibió " + dni.length());
 
+        // Validación del formato: 8 dígitos seguidos de una letra (mayúscula o minúscula)
         if (!dni.matches("\\d{8}[A-Za-z]"))
             throw new IllegalArgumentException("El DNI debe tener 8 dígitos seguidos de una letra");
 
+        // Asigna el DNI validado
         this.dni = dni;
     }
 
+    /**
+     * Obtiene el DNI del instructor.
+     *
+     * @return DNI como String
+     */
     public String getDni() {
         return this.dni;
     }
 
+    /**
+     * Establece el IBAN del instructor con validación básica.
+     *
+     * @param iban Número IBAN a asignar
+     * @throws IllegalArgumentException si el IBAN es null o está vacío
+     * @implNote La validación actual es básica. Se recomienda añadir validación
+     *           específica del formato IBAN para España u otros países.
+     */
     public void setIban(String iban) {
+        // Validación: el IBAN no puede ser null
         if (iban == null)
             throw new IllegalArgumentException("El IBAN no puede ser null");
 
+        // Elimina espacios en blanco al inicio y final
         iban = iban.trim();
 
+        // Validación: el IBAN no puede estar vacío después de limpiar espacios
         if (iban.isEmpty())
             throw new IllegalArgumentException("El IBAN no puede estar vacío");
 
+        // Asigna el IBAN validado
+        // NOTA: Se recomienda añadir validación de formato específico para IBAN
         this.iban = iban;
     }
 
+    /**
+     * Obtiene el IBAN del instructor.
+     *
+     * @return Número IBAN como String
+     */
     public String getIban() {
         return this.iban;
     }
 
+    /**
+     * Devuelve una representación en texto del instructor.
+     * Incluye la información del usuario padre más el DNI y el IBAN.
+     *
+     * @return Cadena con todos los datos del instructor
+     * @warning El IBAN se muestra en texto plano por razones de depuración.
+     *          En producción, considerar ocultar parcialmente el IBAN.
+     */
     public String mostrar() {
         return super.mostrar() + " DNI: " + this.dni + " IBAN: " + this.iban;
+    }
+
+    /**
+     * Establece el correo electrónico del instructor.
+     * Solo permite correos que terminen en "@instructor.es".
+     *
+     * @param correo Correo electrónico a asignar
+     */
+    @Override
+    public void setCorreo(String correo) {
+        if (correo.endsWith("@instructor.es")) {
+            super.setCorreo(correo);
+        }
     }
 }

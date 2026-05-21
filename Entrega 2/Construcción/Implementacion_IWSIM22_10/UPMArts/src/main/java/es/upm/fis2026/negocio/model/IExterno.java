@@ -11,19 +11,62 @@
 
 package es.upm.fis2026.negocio.model;
 
+/**
+ * Interfaz que define el contrato para los usuarios externos del sistema.
+ * Extiende la interfaz IUsuario, heredando sus métodos base.
+ *
+ * Un usuario externo es aquel que participa en actividades de UPM Arts
+ * pero no tiene afiliación con la universidad (público general, invitados, etc.).
+ */
 public interface IExterno extends IUsuario {
 
+    /**
+     * Obtiene el nombre de usuario (nick).
+     *
+     * @return Nick del usuario externo
+     */
     String getNick();
 
+    /**
+     * Obtiene el nombre real del usuario externo.
+     *
+     * @return Nombre del usuario externo
+     */
     String getNombre();
 
+    /**
+     * Obtiene el correo electrónico del usuario externo.
+     *
+     * @return Correo electrónico
+     */
     String getCorreo();
 
+    /**
+     * Obtiene la contraseña del usuario externo.
+     *
+     * @return Contraseña de acceso
+     */
     String getContrasenia();
 
+    /**
+     * Obtiene el DNI del usuario externo.
+     *
+     * @return DNI (formato: 8 dígitos + letra)
+     */
     String getDni();
 
+    /**
+     * Obtiene el número de tarjeta de crédito del usuario externo.
+     *
+     * @return Número de tarjeta de crédito (16 dígitos)
+     */
     String getTarjeta();
 
+    /**
+     * Devuelve una representación en texto del usuario externo.
+     * Incluye toda la información del usuario externo.
+     *
+     * @return Cadena con todos los datos del usuario externo
+     */
     String mostrarExterno();
 }

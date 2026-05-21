@@ -11,21 +11,52 @@
 
 package es.upm.fis2026.negocio.model;
 
-/** */
+/**
+ * Interfaz que define el contrato para los instructores del sistema.
+ * Extiende la interfaz IUsuario, heredando sus métodos base.
+ *
+ * Un instructor es un usuario que imparte actividades y cursos en UPM Arts,
+ * y necesita proporcionar información bancaria (IBAN) para recibir pagos,
+ * además de su identificación personal (DNI).
+ */
 public interface IInstructor extends IUsuario {
 
-    /** */
-     void setIban(String iban);
+    /**
+     * Establece el número IBAN (International Bank Account Number) del instructor.
+     * Esta información es necesaria para realizar pagos por las actividades impartidas.
+     *
+     * @param iban Número IBAN de la cuenta bancaria
+     * @throws IllegalArgumentException si el IBAN es null o no tiene un formato válido
+     */
+    void setIban(String iban);
 
-    /** */
-     void setDni(String dni);
+    /**
+     * Establece el DNI (Documento Nacional de Identidad) del instructor.
+     *
+     * @param dni DNI del instructor (8 dígitos + letra)
+     * @throws IllegalArgumentException si el DNI es null o no cumple el formato
+     */
+    void setDni(String dni);
 
-    /** */
-     String getIban();
+    /**
+     * Obtiene el número IBAN del instructor.
+     *
+     * @return Número IBAN como String
+     */
+    String getIban();
 
-    /** */
-     String getDni();
+    /**
+     * Obtiene el DNI del instructor.
+     *
+     * @return DNI como String
+     */
+    String getDni();
 
-    /** */
-     String mostrar();
+    /**
+     * Devuelve una representación en texto del instructor.
+     * Incluye la información del usuario base más DNI e IBAN.
+     *
+     * @return Cadena con todos los datos del instructor
+     */
+    String mostrar();
 }

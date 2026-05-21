@@ -11,72 +11,137 @@
 
 package es.upm.fis2026.negocio.model;
 
-
-/** */
-public abstract class Participante extends Usuario implements IParticipante
-{
-    /** */
+/**
+ * Clase abstracta que representa a un participante en el sistema UPM Arts.
+ * Extiende Usuario e implementa IParticipante.
+ * Esta clase sirve como base para Miembro_UPM y posiblemente otros tipos de participantes.
+ * Un participante tiene DNI y tarjeta de crédito asociados.
+ */
+public abstract class Participante extends Usuario implements IParticipante {
+    /**
+     * Documento Nacional de Identidad (DNI)
+     * Formato: 8 dígitos seguidos de una letra (ej: 12345678Z)
+     */
     private String dni;
-    
-    /** */
+
+    /**
+     * Número de tarjeta de crédito
+     * Formato: 16 dígitos numéricos
+     */
     private String tarjetaDeCredito;
 
+    /**
+     * Constructor principal que recibe todos los atributos del participante.
+     *
+     * @param nick              Nombre de usuario único
+     * @param nombre            Nombre real del participante
+     * @param correo            Correo electrónico
+     * @param contrasenia       Contraseña de acceso
+     * @param dni               Documento Nacional de Identidad (8 dígitos + letra)
+     * @param tarjetaDeCredito  Número de tarjeta de crédito (16 dígitos)
+     * @throws IllegalArgumentException si el DNI o la tarjeta no cumplen el formato
+     */
     public Participante(String nick, String nombre, String correo, String contrasenia, String dni, String tarjetaDeCredito) {
-        super(nick,nombre,correo,contrasenia);
+        // Llama al constructor de la clase padre Usuario
+        super(nick, nombre, correo, contrasenia);
 
+        // Establece el DNI y la tarjeta usando los setters para validación
         this.setDni(dni);
         this.setTarjeta(tarjetaDeCredito);
-
     }
 
+    /**
+     * Constructor alternativo que recibe un array de strings.
+     * Útil para leer datos desde archivos CSV.
+     *
+     * @param valores Array con 6 elementos en orden:
+     *                [nick, nombre, correo, contrasenia, dni, tarjetaDeCredito]
+     * @throws IllegalArgumentException si el DNI o la tarjeta no cumplen el formato
+     */
     public Participante(String[] valores){
-        super(valores[0],valores[1],valores[2],valores[3]);
+        // Pasa los primeros 4 elementos al constructor de Usuario
+        super(valores[0], valores[1], valores[2], valores[3]);
+        // Establece el quinto elemento como DNI
         this.setDni(valores[4]);
+        // Establece el sexto elemento como tarjeta de crédito
         this.setTarjeta(valores[5]);
     }
-    /** */
-    public void setDni(String dni)
-    {
+
+    /**
+     * Establece el DNI del participante con validación de formato.
+     *
+     * @param dni DNI a asignar (formato: 8 dígitos + 1 letra)
+     * @throws IllegalArgumentException si el DNI es null o no cumple el formato
+     * @implNote La letra no se valida contra los dígitos (algoritmo del DNI español)
+     *           Solo se verifica que sea una letra.
+     */
+    public void setDni(String dni) {
+        // Validación: el DNI no puede ser null
         if (dni == null)
             throw new IllegalArgumentException("El DNI no puede ser null");
 
+        // Elimina espacios en blanco al inicio y final
         dni = dni.trim();
 
+        // Validación del formato: exactamente 8 dígitos seguidos de una letra (mayúscula o minúscula)
+        // \d{8}  -> 8 dígitos
+        // [A-Za-z] -> una letra (mayúscula o minúscula)
         if (!dni.matches("\\d{8}[A-Za-z]"))
             throw new IllegalArgumentException("El DNI debe tener 8 dígitos seguidos de una letra");
 
+        // Asigna el DNI validado
         this.dni = dni;
     }
-    
-    /** */
-    public void setTarjeta(String tarjeta)
-    {
+
+    /**
+     * Establece el número de tarjeta de crédito con validación.
+     *
+     * @param tarjeta Número de tarjeta a asignar (16 dígitos)
+     * @throws IllegalArgumentException si la tarjeta es null o no tiene exactamente 16 dígitos
+     * @implNote Solo valida el formato básico, no implementa el algoritmo de Luhn
+     *           que verificaría si el número es válido.
+     */
+    public void setTarjeta(String tarjeta) {
+        // Validación: la tarjeta no puede ser null
         if (tarjeta == null)
             throw new IllegalArgumentException("La tarjeta de crédito no puede ser null");
 
+        // Elimina espacios en blanco al inicio y final
         tarjeta = tarjeta.trim();
 
+        // Validación: debe tener exactamente 16 dígitos numéricos
         if (!tarjeta.matches("\\d{16}"))
             throw new IllegalArgumentException("La tarjeta de crédito debe tener exactamente 16 dígitos");
 
+        // Asigna la tarjeta validada
         this.tarjetaDeCredito = tarjeta;
     }
-    
-    /** */
-    public String getDni()
-    {
+
+    /**
+     * Obtiene el DNI del participante.
+     *
+     * @return DNI como String
+     */
+    public String getDni() {
         return this.dni;
     }
-    
-    /** */
-    public String getTarjeta()
-    {
+
+    /**
+     * Obtiene el número de tarjeta de crédito.
+     *
+     * @return Número de tarjeta como String (16 dígitos)
+     */
+    public String getTarjeta() {
         return this.tarjetaDeCredito;
     }
-    
-    /** */
-    public String mostrar()
-    {
-        return super.mostrar()+ " DNI: "+ this.dni+ " Tarjeta: "+ this.tarjetaDeCredito;
+
+    /**
+     * Devuelve una representación en texto del participante.
+     * Incluye la información del usuario padre más el DNI y tarjeta de crédito.
+     *
+     * @return Cadena con todos los datos del participante
+     */
+    public String mostrar() {
+        return super.mostrar() + " DNI: " + this.dni + " Tarjeta: " + this.tarjetaDeCredito;
     }
 }

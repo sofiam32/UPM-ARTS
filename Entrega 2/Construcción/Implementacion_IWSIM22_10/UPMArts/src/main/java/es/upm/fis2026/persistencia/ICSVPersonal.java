@@ -5,25 +5,35 @@
 //  @ Project : UPM Arts
 //  @ File Name : ICSVPersonal.java
 //  @ Date : 18/05/2026
-//  @ Author : 
+//  @ Author : David Fidalgo Jiménez
 //
 //
 package es.upm.fis2026.persistencia;
 
-
 import es.upm.fis2026.negocio.model.IPersonal;
-import es.upm.fis2026.negocio.model.Personal;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.FileWriter;
 
-/** */
-public interface ICSVPersonal
-{
-    /** */
-     void grabar(IPersonal personal, BufferedWriter bufferedWriter);
-    
-    /** */
-     IPersonal cargar(BufferedReader bufferedReader);
+/**
+ * Interfaz para la persistencia CSV de un miembro de personal individual.
+ * Define las operaciones básicas de grabación y carga de un miembro de personal
+ * en formato CSV.
+ */
+public interface ICSVPersonal {
+    /**
+     * Guarda un miembro de personal en un archivo CSV.
+     *
+     * @param personal Personal a guardar
+     * @param bufferedWriter BufferedWriter para escribir en el archivo
+     */
+    void grabar(IPersonal personal, BufferedWriter bufferedWriter);
+
+    /**
+     * Carga un miembro de personal desde un archivo CSV.
+     *
+     * @param bufferedReader BufferedReader para leer el archivo
+     * @return Personal cargado desde el archivo
+     */
+    IPersonal cargar(BufferedReader bufferedReader);
 }

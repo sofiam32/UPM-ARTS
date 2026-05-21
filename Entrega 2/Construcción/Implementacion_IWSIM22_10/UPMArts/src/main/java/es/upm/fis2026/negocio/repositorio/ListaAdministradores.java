@@ -10,7 +10,6 @@
 //
 package es.upm.fis2026.negocio.repositorio;
 
-
 import es.upm.fis2026.negocio.model.IAdministrador;
 import es.upm.fis2026.persistencia.CSVListaAdministradores;
 import es.upm.fis2026.persistencia.ICSVListaAdministradores;
@@ -20,96 +19,153 @@ import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** */
+/**
+ * Implementación concreta de la interfaz IListaAdministradores.
+ * Gestiona una lista de administradores con operaciones CRUD y persistencia CSV.
+ */
 public class ListaAdministradores implements IListaAdministradores
 {
+    /** Lista interna de administradores */
     private List<IAdministrador> administradores;
 
-    /** */
+    /** Gestor de persistencia CSV para administradores */
     private ICSVListaAdministradores csvAdministradores;
 
-    public ListaAdministradores(List<IAdministrador> administradores,ICSVListaAdministradores csvAdministradores){
-        if(administradores==null)
+    /**
+     * Constructor que recibe una lista de administradores y un gestor CSV.
+     *
+     * @param administradores Lista inicial de administradores
+     * @param csvAdministradores Gestor CSV para persistencia
+     * @throws NullPointerException si algún parámetro es null
+     */
+    public ListaAdministradores(List<IAdministrador> administradores, ICSVListaAdministradores csvAdministradores){
+        if(administradores == null)
             throw new NullPointerException("La lista de administradores esta vacia");
-        this.administradores=administradores;
+        this.administradores = administradores;
 
-        if(csvAdministradores==null)
+        if(csvAdministradores == null)
             throw new NullPointerException("El csvAdministradores esta vacio");
-        this.csvAdministradores=csvAdministradores;
+        this.csvAdministradores = csvAdministradores;
     }
 
+    /**
+     * Constructor que recibe solo un gestor CSV e inicializa la lista vacía.
+     *
+     * @param csvAdministradores Gestor CSV para persistencia
+     * @throws NullPointerException si el gestor CSV es null
+     */
     public ListaAdministradores(ICSVListaAdministradores csvAdministradores){
-        if(csvAdministradores==null)
+        if(csvAdministradores == null)
             throw new NullPointerException("El csvAdministradores esta vacio");
-        this.csvAdministradores=csvAdministradores;
-        this.administradores=new ArrayList<IAdministrador>();
-
+        this.csvAdministradores = csvAdministradores;
+        this.administradores = new ArrayList<IAdministrador>();
     }
 
-    public ListaAdministradores(){
-        this.csvAdministradores= new CSVListaAdministradores();
-        this.administradores=new ArrayList<IAdministrador>();
-
+    /**
+     * Constructor por defecto.
+     * Crea un gestor CSV por defecto e inicializa la lista vacía.
+     */
+    public ListaAdministradores() {
+        this.csvAdministradores = new CSVListaAdministradores();
+        this.administradores = new ArrayList<IAdministrador>();
     }
 
-    public List<IAdministrador> getAdministradores()
-    {
+    /**
+     * Obtiene la lista de administradores.
+     *
+     * @return Lista de administradores
+     */
+    public List<IAdministrador> getAdministradores() {
         return this.administradores;
     }
 
-    public void setAdministradores(List<IAdministrador> list)
-    {
+    /**
+     * Establece la lista de administradores.
+     *
+     * @param list Nueva lista de administradores
+     * @throws IllegalArgumentException si la lista es null
+     */
+    public void setAdministradores(List<IAdministrador> list) {
         if (list == null)
             throw new IllegalArgumentException("La lista de administradores no puede ser null");
         this.administradores = list;
     }
 
-    public ICSVListaAdministradores getCsvAdministradores()
-    {
+    /**
+     * Obtiene el gestor CSV de administradores.
+     *
+     * @return Gestor CSV
+     */
+    public ICSVListaAdministradores getCsvAdministradores() {
         return this.csvAdministradores;
     }
 
-    public void setCsvAdministradores(ICSVListaAdministradores csvAdministradores)
-    {
+    /**
+     * Establece el gestor CSV de administradores.
+     *
+     * @param csvAdministradores Nuevo gestor CSV
+     * @throws IllegalArgumentException si el gestor es null
+     */
+    public void setCsvAdministradores(ICSVListaAdministradores csvAdministradores) {
         if (csvAdministradores == null)
             throw new IllegalArgumentException("El csvAdministradores no puede ser null");
 
         this.csvAdministradores = csvAdministradores;
     }
 
-    public void aniadirAdministrador(IAdministrador administrador){
+    /**
+     * Añade un administrador a la lista.
+     *
+     * @param administrador Administrador a añadir
+     * @throws IllegalArgumentException si el administrador es null
+     */
+    public void aniadirAdministrador(IAdministrador administrador) {
         if(administrador == null)
             throw new IllegalArgumentException("La lista de administradores no puede ser null");
 
         this.getAdministradores().add(administrador);
     }
 
-
-    /** */
-    public void grabar(FileWriter fw)
-    {
-        csvAdministradores.grabar(this.getAdministradores(),fw);
+    /**
+     * Guarda la lista de administradores en un archivo CSV.
+     *
+     * @param fw FileWriter para escribir el archivo
+     */
+    public void grabar(FileWriter fw) {
+        csvAdministradores.grabar(this.getAdministradores(), fw);
     }
-    
-    /** */
-    public void cargar(FileReader fr)
-    {
+
+    /**
+     * Carga la lista de administradores desde un archivo CSV.
+     *
+     * @param fr FileReader para leer el archivo
+     */
+    public void cargar(FileReader fr) {
         this.setAdministradores(csvAdministradores.cargar(fr));
     }
-    
-    /** */
-    public String listaAdministradores()
-    {
+
+    /**
+     * Devuelve una representación en texto de todos los administradores.
+     *
+     * @return Cadena con todos los administradores separados por salto de línea
+     */
+    public String listaAdministradores() {
         StringBuilder linea = new StringBuilder();
         for(IAdministrador administrador : this.getAdministradores()){
             linea.append(administrador.mostrar()).append("\n ");
         }
         return linea.toString();
     }
-    
-    /** */
-    public IAdministrador getAdministrador(String correo)
-    {
+
+    /**
+     * Busca un administrador por su correo electrónico.
+     *
+     * @param correo Correo del administrador a buscar
+     * @return Administrador encontrado
+     * @throws IllegalArgumentException si el correo es null o no existe
+     * @throws IllegalStateException si la lista no está inicializada
+     */
+    public IAdministrador getAdministrador(String correo) {
         if (correo == null)
             throw new IllegalArgumentException("El correo no puede ser null");
 
