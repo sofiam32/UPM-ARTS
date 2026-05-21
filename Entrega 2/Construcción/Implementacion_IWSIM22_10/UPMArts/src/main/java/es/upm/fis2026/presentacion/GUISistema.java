@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class GUISistema {
 
     /** Fábrica para crear comandos según el tipo solicitado */
-    private FabricanteComandos factoria;
+    private FabricanteComandosParametrizada factoria;
 
     /** Referencia al sistema principal que ejecuta la lógica de negocio */
     private Sistema sistema;
