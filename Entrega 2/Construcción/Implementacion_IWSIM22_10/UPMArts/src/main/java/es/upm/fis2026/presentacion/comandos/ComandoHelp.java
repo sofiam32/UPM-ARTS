@@ -1,5 +1,7 @@
-package es.upm.fis2026.presentacion;
+package es.upm.fis2026.presentacion.comandos;
 
+import es.upm.fis2026.presentacion.CommandNames;
+import es.upm.fis2026.presentacion.ICommand;
 import es.upm.fis2026.sistema.Sistema;
 
 /**

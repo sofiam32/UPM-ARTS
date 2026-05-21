@@ -1,5 +1,7 @@
 package es.upm.fis2026.presentacion;
 
+import es.upm.fis2026.presentacion.comandos.*;
+
 /**
  * Implementación concreta de la fábrica parametrizada de comandos.
  * Crea y devuelve comandos según el tipo solicitado.
