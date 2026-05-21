@@ -22,8 +22,8 @@ import java.io.FileWriter;
 public interface ICSVPersonal
 {
     /** */
-    public void grabar(IPersonal personal, BufferedWriter bufferedWriter);
+     void grabar(IPersonal personal, BufferedWriter bufferedWriter);
     
     /** */
-    public IPersonal cargar(BufferedReader bufferedReader);
+     IPersonal cargar(BufferedReader bufferedReader);
 }

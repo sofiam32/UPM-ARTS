@@ -26,9 +26,7 @@ public class Personal extends Miembro_UPM implements IPersonal
     public Personal(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String antiguedad)
     {
         super(dni,tarjeta,nick,nombre,correo,contrasenia);
-        if(antiguedad==null)
-            throw new NullPointerException("antiguedad");
-        this.antiguedad=antiguedad;
+        this.setAntiguedad(antiguedad);
     }
 
     public Personal(String[] valores){
@@ -41,7 +39,7 @@ public class Personal extends Miembro_UPM implements IPersonal
     public void setAntiguedad(String antiguedad)
     {
         if(antiguedad==null)
-            throw new NullPointerException("antiguedad");
+            throw new NullPointerException("Antiguedad vacía");
 
         this.antiguedad = antiguedad;
     }

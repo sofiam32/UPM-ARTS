@@ -20,21 +20,21 @@ import java.util.List;
 /** */
 public interface IListaAdministradores
 {
-    public List<IAdministrador> getAdministradores();
+     List<IAdministrador> getAdministradores();
 
-    public void setAdministradores(List<IAdministrador> list);
+     void setAdministradores(List<IAdministrador> list);
 
-    public ICSVListaAdministradores getCsvAdministradores();
+     ICSVListaAdministradores getCsvAdministradores();
 
-    public void setCsvAdministradores(ICSVListaAdministradores csvAdministradores);
+     void setCsvAdministradores(ICSVListaAdministradores csvAdministradores);
 
-    public void grabar(FileWriter fw);
+     void grabar(FileWriter fw);
 
-    public void cargar(FileReader fr);
+     void cargar(FileReader fr);
 
-    public void aniadirAdministrador(IAdministrador administrador);
+     void aniadirAdministrador(IAdministrador administrador);
 
-    public String listaAdministradores();
+     String listaAdministradores();
 
-    public IAdministrador getAdministrador(String correo);
+     IAdministrador getAdministrador(String correo);
 }

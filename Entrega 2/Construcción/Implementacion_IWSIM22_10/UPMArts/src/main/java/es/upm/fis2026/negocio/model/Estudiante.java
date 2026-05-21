@@ -16,15 +16,13 @@ public class Estudiante extends Miembro_UPM implements IEstudiante {
 
     public Estudiante(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String matricula) {
         super(dni,tarjeta,nick,nombre,correo,contrasenia);
-        if(matricula == null){
-            throw new NullPointerException("La matricula no puede ser null");
-        }
-        this.numMatricula = matricula;
+
+        this.setNumMatricula(tarjeta);
     }
 
     public Estudiante(String[] valores){
         super(valores[0],valores[1],valores[2],valores[3], valores[4], valores[5]);
-        this.setNumMatricula(valores[4]);
+        this.setNumMatricula(valores[6]);
     }
 
     @Override

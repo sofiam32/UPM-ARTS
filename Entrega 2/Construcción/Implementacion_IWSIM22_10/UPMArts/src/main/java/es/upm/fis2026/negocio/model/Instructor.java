@@ -20,23 +20,8 @@ public class Instructor extends Usuario implements IInstructor
     public Instructor(String nick, String nombre, String correo, String contrasenia, String dni, String iban) {
         super(nick, nombre, correo, contrasenia);
 
-        if (dni == null)
-            throw new IllegalArgumentException("El DNI no puede ser null");
-
-        if (dni.length() != 9)
-            throw new IllegalArgumentException("El DNI debe tener exactamente una longitud de 9, " + "pero se recibió " + dni.length());
-
-        if (!dni.matches("\\d{8}[A-Za-z]"))
-            throw new IllegalArgumentException("El DNI debe tener 8 dígitos seguidos de una letra");
-
-        if (iban == null)
-            throw new IllegalArgumentException("El IBAN no puede ser null");
-
-        if (iban.isEmpty())
-            throw new IllegalArgumentException("El IBAN no puede estar vacío");
-
-        this.dni = dni;
-        this.iban = iban;
+        this.setDni(dni);
+        this.setDni(iban);
     }
 
     public Instructor(String[] valores){
@@ -49,10 +34,10 @@ public class Instructor extends Usuario implements IInstructor
         if (dni == null)
             throw new IllegalArgumentException("El DNI no puede ser null");
 
+        dni = dni.trim();
+
         if (dni.length() != 9)
-            throw new IllegalArgumentException(
-                    "El DNI debe tener exactamente 9 caracteres, " +
-                            "pero se recibieron " + dni.length());
+            throw new IllegalArgumentException("El DNI debe tener exactamente una longitud de 9, " + "pero se recibió " + dni.length());
 
         if (!dni.matches("\\d{8}[A-Za-z]"))
             throw new IllegalArgumentException("El DNI debe tener 8 dígitos seguidos de una letra");
@@ -67,6 +52,8 @@ public class Instructor extends Usuario implements IInstructor
     public void setIban(String iban) {
         if (iban == null)
             throw new IllegalArgumentException("El IBAN no puede ser null");
+
+        iban = iban.trim();
 
         if (iban.isEmpty())
             throw new IllegalArgumentException("El IBAN no puede estar vacío");

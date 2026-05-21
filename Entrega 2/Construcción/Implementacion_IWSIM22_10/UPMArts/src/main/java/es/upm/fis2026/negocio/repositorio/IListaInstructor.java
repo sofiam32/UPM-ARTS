@@ -21,19 +21,19 @@ import java.util.List;
 /** */
 public interface IListaInstructor {
 
-    public List<IInstructor> getInstructores();
+     List<IInstructor> getInstructores();
 
-    public void setInstructores(List<IInstructor> list);
+     void setInstructores(List<IInstructor> list);
 
-    public ICSVListaInstructores getCsvInstructores();
+     ICSVListaInstructores getCsvInstructores();
 
-    public void setCsvInstructores(ICSVListaInstructores csvInstructores);
+     void setCsvInstructores(ICSVListaInstructores csvInstructores);
 
-    public void grabar(FileWriter fw);
+     void grabar(FileWriter fw);
 
-    public void cargar(FileReader fr);
+     void cargar(FileReader fr);
 
-    public void aniadirInstructor(IInstructor instructor);
+     void aniadirInstructor(IInstructor instructor);
 
     public String listaInstructores();
 

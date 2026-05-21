@@ -16,17 +16,17 @@ package es.upm.fis2026.negocio.model;
 public interface IParticipante extends IUsuario
 {
     /** */
-    public void setDni(String dni);
+     void setDni(String dni);
     
     /** */
-    public void setTarjeta(String tarjeta);
+     void setTarjeta(String tarjeta);
     
     /** */
-    public String getDni();
+     String getDni();
     
     /** */
-    public String getTarjeta();
+     String getTarjeta();
 
     /** */
-    public String mostrar();
+     String mostrar();
 }

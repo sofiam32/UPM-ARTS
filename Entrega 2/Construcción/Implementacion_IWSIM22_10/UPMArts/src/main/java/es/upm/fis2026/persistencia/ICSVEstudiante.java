@@ -18,6 +18,9 @@ import java.io.BufferedWriter;
 
 /** */
 public interface ICSVEstudiante {
-    public void grabar(IEstudiante estudiante, BufferedWriter bw);
-    public IEstudiante cargar(BufferedReader br);
+
+     void grabar(IEstudiante estudiante, BufferedWriter bw);
+
+     IEstudiante cargar(BufferedReader br);
+
 }

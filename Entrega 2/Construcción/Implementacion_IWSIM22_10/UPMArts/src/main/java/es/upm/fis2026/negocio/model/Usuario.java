@@ -47,7 +47,6 @@ public abstract class Usuario implements IUsuario {
     }
 
     public Usuario(String[] valores){
-
         this.setNick(valores[0]);
         this.setNombre(valores[1]);
         this.setCorreo(valores[2]);
@@ -111,9 +110,7 @@ public abstract class Usuario implements IUsuario {
             throw new IllegalArgumentException("El correo no puede ser null");
         if (correo.isBlank())
             throw new IllegalArgumentException("El correo no puede estar vacío");
-
-        if (!correo.contains("@"))
-
+        if (!correo.trim().contains("@"))
             throw new IllegalArgumentException("El correo no tiene un formato válido");
 
         this.correo = correo;

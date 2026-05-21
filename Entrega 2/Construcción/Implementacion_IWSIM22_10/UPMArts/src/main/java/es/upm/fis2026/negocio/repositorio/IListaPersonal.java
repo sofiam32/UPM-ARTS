@@ -19,19 +19,19 @@ import java.util.List;
 
 /** */
 public interface IListaPersonal {
-    public IPersonal getPersonal(String correo);
+     IPersonal getPersonal(String correo);
     
     /** */
-    public void aniadirPersonal(IPersonal per);
+     void aniadirPersonal(IPersonal per);
 
     /** */
-    public void grabar(FileWriter fw);
+     void grabar(FileWriter fw);
     
     /** */
-    public void cargar(FileReader fr);
+     void cargar(FileReader fr);
     
     /** */
-    public String mostrarPersonal();
+     String mostrarPersonal();
 
     List<IPersonal> getListaPersonal();
 }

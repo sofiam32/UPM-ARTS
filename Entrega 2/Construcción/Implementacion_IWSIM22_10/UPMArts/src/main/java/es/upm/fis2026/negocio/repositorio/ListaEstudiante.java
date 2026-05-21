@@ -50,9 +50,10 @@ public class ListaEstudiante implements IListaEstudiante {
 
     @Override
     public void aniadirEstudiante(IEstudiante est) {
-        if (est != null && getEstudiante(est.getNumMatricula()) == null) {
-            estudiantes.add(est);
+        if (est == null) {
+            throw new NullPointerException("El estudiante esta vacio");
         }
+        estudiantes.add(est);
     }
 
     @Override

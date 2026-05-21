@@ -15,17 +15,17 @@ package es.upm.fis2026.negocio.model;
 public interface IInstructor extends IUsuario {
 
     /** */
-    public void setIban(String iban);
+     void setIban(String iban);
 
     /** */
-    public void setDni(String dni);
+     void setDni(String dni);
 
     /** */
-    public String getIban();
+     String getIban();
 
     /** */
-    public String getDni();
+     String getDni();
 
     /** */
-    public String mostrar();
+     String mostrar();
 }

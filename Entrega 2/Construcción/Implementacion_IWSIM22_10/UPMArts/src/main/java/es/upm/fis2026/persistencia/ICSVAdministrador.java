@@ -20,8 +20,8 @@ import java.io.BufferedWriter;
 public interface ICSVAdministrador
 {
     /** */
-    public void grabar(IAdministrador administrador, BufferedWriter bw);
+     void grabar(IAdministrador administrador, BufferedWriter bw);
     
     /** */
-    public IAdministrador cargar(BufferedReader br);
+     IAdministrador cargar(BufferedReader br);
 }

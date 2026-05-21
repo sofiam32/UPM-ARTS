@@ -16,6 +16,6 @@ package es.upm.fis2026.negocio.model;
 public interface IMiembroUPM extends IParticipante
 {
     /** */
-    public String mostrar();
+     String mostrar();
 
 }

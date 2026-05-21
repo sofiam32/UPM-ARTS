@@ -1,20 +1,22 @@
 package es.upm.fis2026.presentacion;
 
 public enum CommandNames {
-    LOGIN("login"),
-    CREATE_ADMIN("addAdministrador"),
-    CREATE_INSTRUCTOR("addInstructor"),
-    CREATE_PERSONAL("addPersonal"),
-    CREATE_EXTERNO("addExterno"),
-    CREATE_ESTUDIANTE("addEstudiante"),
-    EXIT("exit"),
-    HELP("help");
+    LOGIN("login", " Uso: login correo,contrasenia"),
+    CREATE_ADMIN("addAdministrador", " Uso: addAdministrador nick,nombre,correo,contrasenia,telefonoCorporativo"),
+    CREATE_INSTRUCTOR("addInstructor", " Uso: addInstructor nick,nombre,correo,contrasenia,dni,iban"),
+    CREATE_PERSONAL("addPersonal", " Uso: addPersonal nick,nombre,correo,contrasenia,dni,tarjeta,antiguedad"),
+    CREATE_EXTERNO("addExterno", " Uso: addExterno nick,nombre,correo,contrasenia,dni,tarjeta"),
+    CREATE_ESTUDIANTE("addEstudiante", " Uso: addEstudiante nick,nombre,correo,contrasenia,dni,tarjeta,matricula"),
+    EXIT("exit", " Uso: exit"),
+    HELP("help", " Uso: help");
 
 
     private final String comando;
+    private final String uso;
 
-    CommandNames (String comando) {
+    CommandNames (String comando, String uso) {
         this.comando = comando;
+        this.uso = uso;
     }
 
     public static CommandNames fromValue(String value) {
@@ -28,6 +30,10 @@ public enum CommandNames {
 
     public String getComando() {
         return this.comando;
+    }
+
+    public String getUso() {
+        return this.uso;
     }
 
 }

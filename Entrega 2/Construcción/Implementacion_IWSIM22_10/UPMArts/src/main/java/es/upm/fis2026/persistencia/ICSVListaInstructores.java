@@ -21,8 +21,8 @@ import java.util.List;
 public interface ICSVListaInstructores
 {
     /** */
-    public void grabar(List<IInstructor> list, FileWriter fw);
+     void grabar(List<IInstructor> list, FileWriter fw);
 
     /** */
-    public List<IInstructor> cargar(FileReader fr);
+     List<IInstructor> cargar(FileReader fr);
 }

@@ -12,16 +12,15 @@
 package es.upm.fis2026.negocio.model;
 
 
-/** */
+
 public interface IAdministrador extends IUsuario
 {
+
+     void setTelefonoCoorporativo(String t);
     
-    /** */
-    public void setTelefonoCoorporativo(String t);
-    
-    /** */
-    public String getTelefonoCoorporativo();
+
+     String getTelefonoCoorporativo();
 
 
-    public String mostrar();
+     String mostrar();
 }

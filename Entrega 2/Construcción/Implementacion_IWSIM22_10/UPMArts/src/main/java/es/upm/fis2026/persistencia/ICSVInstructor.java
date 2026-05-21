@@ -20,8 +20,8 @@ import java.io.BufferedWriter;
 public interface ICSVInstructor
 {
     /** */
-    public void grabar(IInstructor instructor, BufferedWriter bw);
+     void grabar(IInstructor instructor, BufferedWriter bw);
 
     /** */
-    public IInstructor cargar(BufferedReader br);
+     IInstructor cargar(BufferedReader br);
 }

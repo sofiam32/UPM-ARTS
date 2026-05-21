@@ -11,31 +11,19 @@ package es.upm.fis2026.negocio.model;
 //
 //
 
-/** */
+
 public class Administrador extends Usuario implements IAdministrador
 {
-    /** */
+
     private String telefonoCorporativo;
 
 
-    /** */
+
     public Administrador(String nick, String nombre, String correo, String contrasenia, String telefonoCorporativo)
     {
         super(nick,nombre,correo,contrasenia);
 
-        if (telefonoCorporativo == null)
-            throw new IllegalArgumentException("El teléfono corporativo no puede ser null");
-
-        if (telefonoCorporativo.length() != 9)
-            throw new IllegalArgumentException(
-                    "El teléfono corporativo debe tener exactamente " + 9 + " dígitos, " +
-                            "pero se recibieron " + telefonoCorporativo.length()
-            );
-
-        if (!telefonoCorporativo.matches("\\d{9}"))
-            throw new IllegalArgumentException("El teléfono corporativo debe contener solo dígitos");
-
-        this.telefonoCorporativo = telefonoCorporativo;
+        this.setTelefonoCoorporativo(telefonoCorporativo);
     }
 
     public Administrador(String[] valores){
@@ -44,11 +32,13 @@ public class Administrador extends Usuario implements IAdministrador
     }
 
     
-    /** */
+
     public void setTelefonoCoorporativo(String telefono)
     {
         if (telefono == null)
             throw new IllegalArgumentException("El teléfono corporativo no puede ser null");
+
+        telefono=telefono.trim();
 
         if (telefono.length() != 9)
             throw new IllegalArgumentException(
@@ -60,7 +50,7 @@ public class Administrador extends Usuario implements IAdministrador
         this.telefonoCorporativo = telefono;
     }
     
-    /** */
+
     public String getTelefonoCoorporativo()
     {
         return this.telefonoCorporativo;

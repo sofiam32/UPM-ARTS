@@ -19,12 +19,12 @@ import java.util.Date;
 public interface IPersonal extends IMiembroUPM
 {
     
-    /** */
-    public void setAntiguedad(String antiguedad);
+
+     void setAntiguedad(String antiguedad);
     
     /** */
-    public String getAntiguedad();
+     String getAntiguedad();
     
     /** */
-    public String mostrarPersonal();
+     String mostrarPersonal();
 }

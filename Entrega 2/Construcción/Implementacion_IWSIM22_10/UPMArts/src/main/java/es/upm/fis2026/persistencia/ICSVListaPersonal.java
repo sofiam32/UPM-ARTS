@@ -22,11 +22,12 @@ public interface ICSVListaPersonal {
     /**
      *
      */
-    public void grabar(List<IPersonal> list, FileWriter fw);
+     void grabar(List<IPersonal> list, FileWriter fw);
 
 
     /**
      *
      */
-    public List<IPersonal> cargar(FileReader fr);
+     List<IPersonal> cargar(FileReader fr);
+
 }

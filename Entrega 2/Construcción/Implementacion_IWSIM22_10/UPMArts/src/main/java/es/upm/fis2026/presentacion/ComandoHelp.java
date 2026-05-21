@@ -7,7 +7,7 @@ public class ComandoHelp implements ICommand {
     public String ejecutar(String parametros, Sistema sistema) {
         StringBuilder sb = new StringBuilder("Lista de comandos:\n");
         for (CommandNames cmd : CommandNames.values()) {
-            sb.append("  - ").append(cmd.getComando()).append("\n");
+            sb.append("  - ").append(cmd.getComando()).append(cmd.getUso()).append("\n");
         }
         return sb.toString();
     }

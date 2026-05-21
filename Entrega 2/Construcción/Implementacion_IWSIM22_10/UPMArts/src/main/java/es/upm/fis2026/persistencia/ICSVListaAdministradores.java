@@ -21,8 +21,8 @@ import java.util.List;
 public interface ICSVListaAdministradores
 {
     /** */
-    public void grabar(List<IAdministrador> list, FileWriter fw);
+     void grabar(List<IAdministrador> list, FileWriter fw);
     
     /** */
-    public List<IAdministrador> cargar(FileReader fr);
+     List<IAdministrador> cargar(FileReader fr);
 }

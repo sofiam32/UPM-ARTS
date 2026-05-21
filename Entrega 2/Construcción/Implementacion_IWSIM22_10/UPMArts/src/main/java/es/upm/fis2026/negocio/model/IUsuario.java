@@ -2,22 +2,22 @@ package es.upm.fis2026.negocio.model;
 
 public interface IUsuario {
 
-    public String getNick();
+     String getNick();
 
-    public String getNombre();
+     String getNombre();
 
-    public String getCorreo();
+     String getCorreo();
 
-    public String getContrasenia();
+     String getContrasenia();
 
-    public void setNick(String nick);
+     void setNick(String nick);
 
-    public void setNombre(String nombre);
+     void setNombre(String nombre);
 
-    public void setCorreo(String correo);
+     void setCorreo(String correo);
 
-    public void setContrasenia(String contrasenia);
+     void setContrasenia(String contrasenia);
 
-    public String mostrar();
+     String mostrar();
 
 }
