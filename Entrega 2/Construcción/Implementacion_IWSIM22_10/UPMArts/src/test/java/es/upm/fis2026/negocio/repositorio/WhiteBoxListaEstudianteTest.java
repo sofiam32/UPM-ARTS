@@ -2,20 +2,18 @@ package es.upm.fis2026.negocio.repositorio;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-class ListaPersonalTest {
+class WhiteBoxListaEstudianteTest {
 
     @Test
-    void getListaPersonal() {
+    void aniadirEstudiante() {
     }
 
     @Test
-    void getPersonal() {
+    void getEstudiante() {
     }
 
     @Test
-    void aniadirPersonal() {
+    void mostrarEstudiantes() {
     }
 
     @Test
@@ -27,6 +25,6 @@ class ListaPersonalTest {
     }
 
     @Test
-    void mostrarPersonal() {
+    void getEstudiantes() {
     }
 }

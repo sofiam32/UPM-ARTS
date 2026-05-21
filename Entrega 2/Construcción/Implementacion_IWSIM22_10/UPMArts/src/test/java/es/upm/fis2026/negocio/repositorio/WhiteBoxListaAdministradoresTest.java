@@ -1,8 +1,6 @@
 package es.upm.fis2026.negocio.repositorio;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-class ListaAdministradoresTest {
+class WhiteBoxListaAdministradoresTest {
 
     @org.junit.jupiter.api.Test
     void getAdministradores() {
