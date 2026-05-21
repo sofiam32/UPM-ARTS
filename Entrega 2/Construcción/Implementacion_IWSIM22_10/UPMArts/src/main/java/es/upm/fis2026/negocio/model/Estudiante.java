@@ -33,7 +33,7 @@ public class Estudiante extends Miembro_UPM implements IEstudiante {
      */
     public Estudiante(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String matricula) {
         // Llama al constructor de la clase padre Miembro_UPM
-        super(dni, tarjeta, nick, nombre, correo, contrasenia);
+        super(nick, nombre, correo, contrasenia,dni, tarjeta);
         this.setNumMatricula(matricula);
     }
 

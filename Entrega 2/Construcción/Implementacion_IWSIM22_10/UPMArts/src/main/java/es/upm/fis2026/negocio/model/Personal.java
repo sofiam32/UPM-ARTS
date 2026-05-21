@@ -45,7 +45,7 @@ public class Personal extends Miembro_UPM implements IPersonal {
      */
     public Personal(String nick, String nombre, String correo, String contrasenia, String dni, String tarjeta, String antiguedad) {
         // Llama al constructor de la clase padre Miembro_UPM
-        super(dni, tarjeta, nick, nombre, correo, contrasenia);
+        super(nick, nombre, correo, contrasenia,dni, tarjeta);
         // Establece la antigüedad usando el setter para validación
         this.setAntiguedad(antiguedad);
     }
