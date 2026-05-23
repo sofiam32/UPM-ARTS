@@ -62,23 +62,18 @@ public class CSVPersonal implements ICSVPersonal {
      */
     public IPersonal cargar(BufferedReader bufferedReader) {
         try {
-            // Lee una línea del archivo
             String lineaSiguiente = bufferedReader.readLine();
 
-            // Verifica que la línea no esté vacía
-            if(lineaSiguiente == null || lineaSiguiente.isBlank()) {
+            if (lineaSiguiente == null || lineaSiguiente.isBlank()) {
                 return null;
             }
 
-            // Divide la línea en campos usando el separador
             String[] parametrosPersonal = lineaSiguiente.split(SEPARADOR);
 
-            // Verifica que el número de campos sea correcto (7 campos)
-            if(parametrosPersonal.length != 7){
+            if (parametrosPersonal.length != 7) {
                 throw new RuntimeException("ERROR: Formato CSV incorrecto para Personal");
             }
 
-            // Extrae cada campo
             String nick = parametrosPersonal[0];
             String nombre = parametrosPersonal[1];
             String correo = parametrosPersonal[2];
@@ -87,8 +82,8 @@ public class CSVPersonal implements ICSVPersonal {
             String dni = parametrosPersonal[5];
             String antiguedad = parametrosPersonal[6];
 
-            // Crea y devuelve el objeto Personal
-            return new Personal(nick, nombre, correo, contrasenia, tarjeta, dni, antiguedad);
+            return new Personal(nick, nombre, correo, contrasenia, dni, tarjeta, antiguedad);
+
         } catch (Exception e) {
             throw new RuntimeException("ERROR: Error al cargar los personales desde el archivo CSV");
         }
