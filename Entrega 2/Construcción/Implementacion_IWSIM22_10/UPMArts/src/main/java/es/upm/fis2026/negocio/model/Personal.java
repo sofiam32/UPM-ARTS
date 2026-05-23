@@ -112,6 +112,8 @@ public class Personal extends Miembro_UPM implements IPersonal {
     public void setCorreo(String correo) {
         if (correo.endsWith("@upm.es")) {
             super.setCorreo(correo);
+        } else {
+            throw new IllegalArgumentException("El correo del personal debe terminar en @upm.es");
         }
     }
 }

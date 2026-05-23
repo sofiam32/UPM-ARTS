@@ -74,6 +74,8 @@ public class Externo extends Participante implements IExterno {
     public void setCorreo(String correo) {
         if (!correo.endsWith("@administrador.es") && !correo.endsWith("@instructor.es") && !correo.endsWith("@alumnos.upm.es") && !correo.endsWith("@upm.es")) {
             super.setCorreo(correo);
+        } else {
+            throw new IllegalArgumentException("Un usuario externo no puede usar un correo con dominio de la UPM");
         }
     }
 }

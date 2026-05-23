@@ -97,6 +97,8 @@ public class Estudiante extends Miembro_UPM implements IEstudiante {
     public void setCorreo(String correo) {
         if (correo.endsWith("@alumnos.upm.es")) {
             super.setCorreo(correo);
+        }else {
+            throw new IllegalArgumentException("El correo del estudiante debe terminar en @alumnos.upm.es");
         }
     }
 }

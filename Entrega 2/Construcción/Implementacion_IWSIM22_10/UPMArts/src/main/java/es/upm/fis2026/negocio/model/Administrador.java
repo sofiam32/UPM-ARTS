@@ -107,6 +107,8 @@ public class Administrador extends Usuario implements IAdministrador {
     public void setCorreo(String correo) {
         if (correo.endsWith("@administrador.es")) {
             super.setCorreo(correo);
+        }else {
+            throw new IllegalArgumentException("El correo debe terminar en @administrador.es");
         }
     }
 }

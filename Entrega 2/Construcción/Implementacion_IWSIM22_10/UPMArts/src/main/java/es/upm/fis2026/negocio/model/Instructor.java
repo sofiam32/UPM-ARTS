@@ -149,6 +149,8 @@ public class Instructor extends Usuario implements IInstructor
     public void setCorreo(String correo) {
         if (correo.endsWith("@instructor.es")) {
             super.setCorreo(correo);
+        }else {
+            throw new IllegalArgumentException("El correo del instructor debe terminar en @instructor.es");
         }
     }
 }
