@@ -46,6 +46,9 @@ public class ListaPersonal implements IListaPersonal {
      * @return Lista de personal
      */
     public List<IPersonal> getListaPersonal() {
+        if (this.listaPersonal == null)
+            throw new IllegalStateException("La lista de personal no ha sido inicializada");
+
         return listaPersonal;
     }
 
@@ -89,6 +92,15 @@ public class ListaPersonal implements IListaPersonal {
      * @param fw FileWriter para escribir el archivo
      */
     public void grabar(FileWriter fw) {
+        if (fw == null)
+            throw new IllegalArgumentException("El FileWriter no puede ser null");
+
+        if (this.csvListaPersonal == null)
+            throw new IllegalStateException("El gestor CSV de personal no ha sido inicializado");
+
+        if (this.listaPersonal == null)
+            throw new IllegalStateException("La lista de personal no ha sido inicializada");
+
         this.csvListaPersonal.grabar(this.listaPersonal, fw);
     }
 
@@ -98,6 +110,15 @@ public class ListaPersonal implements IListaPersonal {
      * @param fr FileReader para leer el archivo
      */
     public void cargar(FileReader fr) {
+        if (fr == null)
+            throw new IllegalArgumentException("El FileReader no puede ser null");
+
+        if (this.csvListaPersonal == null)
+            throw new IllegalStateException("El gestor CSV de personal no ha sido inicializado");
+
+        if (this.listaPersonal == null)
+            throw new IllegalStateException("La lista de personal no ha sido inicializada");
+
         this.listaPersonal = this.csvListaPersonal.cargar(fr);
     }
 
@@ -107,9 +128,14 @@ public class ListaPersonal implements IListaPersonal {
      * @return Cadena con todo el personal separado por salto de línea
      */
     public String mostrarPersonal() {
+        if (this.listaPersonal == null)
+            throw new IllegalStateException("La lista de personal no ha sido inicializada");
+
         StringBuilder linea = new StringBuilder();
+
         for (IPersonal personal : this.listaPersonal)
             linea.append(personal.mostrar()).append("\n ");
+
         return linea.toString();
     }
 }
