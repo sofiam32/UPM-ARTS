@@ -42,13 +42,12 @@ public class CSVListaPersonal implements ICSVListaPersonal
      * @throws RuntimeException si ocurre un error de E/S
      */
     public void grabar(List<IPersonal> list, FileWriter fw) {
-        try {
-            BufferedWriter bufferedWriter = new BufferedWriter(fw);
+        try (BufferedWriter bufferedWriter = new BufferedWriter(fw)) {
 
-            // Itera sobre cada miembro de personal y lo escribe en el archivo
             for (IPersonal personal : list) {
                 csvPersonal.grabar(personal, bufferedWriter);
             }
+
         } catch (Exception e) {
             throw new RuntimeException("Error: error al grabar la lista de personal");
         }
