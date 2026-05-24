@@ -29,7 +29,7 @@ public class ComandoLogin implements ICommand {
         if (exito) {
             return "-> Login correcto";
         } else {
-            return "-> Error al hacer login. Revisa los datos introducidos.";
+            return "-> Error al hacer login. Revisa los datos introducidos (Puede ser que no exista ese usuario)";
         }
     }
 }

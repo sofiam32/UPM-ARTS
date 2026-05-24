@@ -261,13 +261,11 @@ public class Sistema {
      * @return true si las credenciales son correctas, false en caso contrario
      */
     public boolean logging(String parametros) {
-        // VALIDACIÓN 1: Parámetros no vacíos
         if (parametros == null || parametros.trim().isEmpty()) {
             System.out.println("Error: Debes introducir correo y contraseña.");
             return false;
         }
 
-        // VALIDACIÓN 2: Formato correcto (correo,contrasenia)
         String[] partes = parametros.split(",");
         if (partes.length != 2) {
             System.out.println("Error: Formato incorrecto. Uso: login correo,contrasenia");
@@ -277,22 +275,30 @@ public class Sistema {
         String correo = partes[0].trim();
         String contrasenia = partes[1].trim();
 
-        // Según el dominio del correo, buscamos en el repositorio correspondiente
-        if (correo.endsWith("@alumnos.upm.es")) {
-            IEstudiante e = controllerEstudiante.getEstudiante(correo);
-            return e.getContrasenia().equals(contrasenia);
-        } else if (correo.endsWith("@upm.es")) {
-            IPersonal p = controllerPersonal.getPersonal(correo);
-            return p.getContrasenia().equals(contrasenia);
-        } else if (correo.endsWith("@instructor.es")) {
-            IInstructor i = controllerInstructor.getInstructor(correo);
-            return i.getContrasenia().equals(contrasenia);
-        } else if (correo.endsWith("@administrador.es")) {
-            IAdministrador a = controllerAdministrador.getAdministrador(correo);
-            return a.getContrasenia().equals(contrasenia);
-        } else {
-            IExterno ex = controllerExterno.getExterno(correo);
-            return ex.getContrasenia().equals(contrasenia);
+        return autenticar(correo, contrasenia);
+    }
+
+    private boolean autenticar(String correo, String contrasenia) {
+        String contraseniaAlmacenada = obtenerContrasenia(correo);
+        if (contraseniaAlmacenada == null) return false;
+        return contraseniaAlmacenada.equals(contrasenia);
+    }
+
+    private String obtenerContrasenia(String correo) {
+        try {
+            if (correo.endsWith("@alumnos.upm.es")) {
+                return controllerEstudiante.getEstudiante(correo).getContrasenia();
+            } else if (correo.endsWith("@upm.es")) {
+                return controllerPersonal.getPersonal(correo).getContrasenia();
+            } else if (correo.endsWith("@instructor.es")) {
+                return controllerInstructor.getInstructor(correo).getContrasenia();
+            } else if (correo.endsWith("@administrador.es")) {
+                return controllerAdministrador.getAdministrador(correo).getContrasenia();
+            } else {
+                return controllerExterno.getExterno(correo).getContrasenia();
+            }
+        } catch (IllegalArgumentException e) {
+            return null;
         }
     }
 
